@@ -550,6 +550,13 @@
   display: none;
   color: var(--noite);
 }
+/* Nada escolhido ainda: a folha mostra um convite; some assim que uma alternativa é marcada. */
+.respVazia {
+  color: var(--noite);
+}
+.radio:checked ~ .respostas .respVazia {
+  display: none;
+}
 .radio[value="a"]:checked ~ .respostas .resp_a,
 .radio[value="b"]:checked ~ .respostas .resp_b,
 .radio[value="c"]:checked ~ .respostas .resp_c,
@@ -1105,25 +1112,6 @@
   .respostaTexto {
     margin: 1.2vw 0 1.8vw;
     font-size: max(17px, 1.3vw);
-  }
-}
-
-/* Movimento só onde o navegador sabe ligar à rolagem e a pessoa aceita movimento. */
-@supports (animation-timeline: scroll()) {
-  @media (min-width: 900px) and (min-height: 501px) and (prefers-reduced-motion: no-preference) {
-    .gigante {
-      animation: foge linear both;
-      animation-timeline: scroll(root);
-      animation-range: 0 100vh;
-    }
-    @keyframes foge {
-      from {
-        translate: 0 0;
-      }
-      to {
-        translate: -7vw 0;
-      }
-    }
   }
 }
 
@@ -3126,42 +3114,6 @@
   .rpGig {
     margin-top: 1.4vw;
     font-size: calc((100vw - 2 * var(--m2)) / 4.6);
-  }
-}
-
-/* ───────── Movimento: a folha "assenta" ao entrar (só onde o navegador liga à rolagem) ───────── */
-
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .svItem,
-    .passoPapel,
-    .conversa,
-    .sbFolha,
-    .sbFoto,
-    .sbPessoaFolha,
-    .pgLista,
-    .prNotaFolha {
-      animation: assenta linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 50%;
-    }
-    @media (min-width: 900px) and (min-height: 501px) {
-      .peca {
-        animation: assenta linear both;
-        animation-timeline: view();
-        animation-range: entry 0% entry 50%;
-      }
-    }
-    @keyframes assenta {
-      from {
-        scale: 1.035;
-        translate: 0 -10px;
-      }
-      to {
-        scale: 1;
-        translate: 0 0;
-      }
-    }
   }
 }
 

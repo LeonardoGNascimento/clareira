@@ -539,7 +539,6 @@ export default function Cartaz() {
                   name="trava"
                   id={`t-${a.id}`}
                   value={a.id}
-                  defaultChecked={a.id === "b"}
                 />
               ))}
 
@@ -582,6 +581,11 @@ export default function Cartaz() {
 
               <div className={styles.respostas} aria-live="polite">
                 <div className={styles.respostaFolha} style={v("--rasgo", R.resposta)}>
+                  <div className={styles.respVazia}>
+                    <p className={styles.respostaQuem}>A agência responde</p>
+                    <p className={styles.respostaTitulo}>Escolha uma alternativa.</p>
+                    <p className={styles.respostaTexto}>A resposta para o que trava o seu perfil aparece aqui.</p>
+                  </div>
                   {ALTERNATIVAS.map((a) => (
                     <article key={a.id} className={`${styles.resposta} ${styles[`resp_${a.id}` as keyof typeof styles]}`}>
                       <p className={styles.respostaQuem}>A agência responde · {a.servico}</p>

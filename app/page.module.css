@@ -186,7 +186,16 @@
   font-weight: 500;
 }
 
+/* h1 = identificação + slogan; o wrapper zera o estilo padrão do h1 e cada parte mantém o seu. */
+.h1Grupo {
+  margin: 0;
+  font: inherit;
+}
+.id {
+  display: block;
+}
 .h1 {
+  display: block;
   margin: 0;
   font-family: var(--font-body);
   font-weight: 700;
@@ -334,6 +343,12 @@
   rotate: -8deg;
   pointer-events: none;
   user-select: none;
+}
+.padraoCheio::before,
+.padraoVazado::before,
+.gigante::before,
+.rpGig::before {
+  content: attr(data-t);
 }
 .padraoCheio,
 .padraoVazado {

@@ -1,16 +1,10 @@
 import { Fragment, type CSSProperties } from "react";
-import type { Metadata } from "next";
 import Image from "next/image";
 import styles from "./page.module.css";
 import { rasgo } from "./rasgo";
 import { ZapFlutuante } from "./ZapFlutuante";
 import { agencia, quiz, waLink } from "./agencia";
-
-export const metadata: Metadata = {
-  title: "Studio Clareira · Agência de marketing digital em Curitiba",
-  description:
-    "Agência de marketing digital em Curitiba. Marketing digital, design gráfico e design de landing pages para marcas que querem ser encontradas e lembradas.",
-};
+import { abs } from "./site";
 
 const WHATS = waLink();
 const FONE = agencia.whatsappVisivel;
@@ -378,9 +372,59 @@ const LINKS = [
   { href: "#perguntas", rotulo: "Perguntas" },
 ];
 
+
+/* Dados estruturados (schema.org): negócio local + perguntas. Só usa o que está confirmado em agencia.ts. */
+function jsonLd() {
+  const home = abs("/");
+  const id = (frag: string) => (home ? `${home}#${frag}` : `#${frag}`);
+  const sameAs = [agencia.instagram].filter(Boolean);
+  const negocio = {
+    "@type": "ProfessionalService",
+    "@id": id("agencia"),
+    name: agencia.nome,
+    description:
+      "Agência de marketing digital em Curitiba: marketing digital, design gráfico e design de landing pages.",
+    ...(home ? { url: home, logo: abs("/icon.svg"), image: abs("/opengraph-image.jpg") } : {}),
+    telephone: `+${agencia.whatsapp}`,
+    ...(agencia.email ? { email: agencia.email } : {}),
+    address: { "@type": "PostalAddress", addressLocality: "Curitiba", addressRegion: "PR", addressCountry: "BR" },
+    areaServed: [
+      { "@type": "City", name: "Curitiba" },
+      { "@type": "Country", name: "Brasil" },
+    ],
+    knowsAbout: [...agencia.servicos],
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: "Serviços",
+      itemListElement: agencia.servicos.map((nome) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: nome } })),
+    },
+    ...(sameAs.length ? { sameAs } : {}),
+  };
+  const faq = {
+    "@type": "FAQPage",
+    "@id": id("perguntas"),
+    mainEntity: PERGUNTAS.map((p) => ({
+      "@type": "Question",
+      name: p.q,
+      acceptedAnswer: { "@type": "Answer", text: p.a },
+    })),
+  };
+  const site = {
+    "@type": "WebSite",
+    "@id": id("site"),
+    name: agencia.nome,
+    inLanguage: "pt-BR",
+    publisher: { "@id": id("agencia") },
+    ...(home ? { url: home } : {}),
+  };
+  // `<` escapado: evita fechar o <script> com texto vindo dos dados.
+  return JSON.stringify({ "@context": "https://schema.org", "@graph": [negocio, site, faq] }).replace(/</g, "\\u003c");
+}
+
 export default function Cartaz() {
   return (
     <div className={styles.root}>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd() }} />
       <header className={styles.topo}>
         <a href="#titulo" className={styles.tag} style={v("--rasgo", R.tag)} aria-label="Studio Clareira, início">
           <Logo />
@@ -402,26 +446,28 @@ export default function Cartaz() {
       <main>
         {/* ───────── Hero: o cartaz ───────── */}
         <section className={styles.hero} aria-labelledby="titulo" data-zap-esconde>
-          <p className={styles.gigante} aria-hidden>
-            Lembrado
-          </p>
+          {/* Texto decorativo via CSS (data-t): não entra no texto indexável da página. */}
+          <p className={styles.gigante} aria-hidden data-t="Lembrado" />
 
           <div className={styles.folhaWrap}>
             <div className={styles.folha} style={v("--rasgo", R.folha)}>
-              {/* identificação: diz o que a empresa é (CONTEUDO.md, seção 1) */}
-              <p className={styles.id}>
-                <strong>
-                  {agencia.publico
-                    ? `Agência de marketing digital em Curitiba para ${agencia.publico}`
-                    : "Agência de marketing digital em Curitiba"}
-                </strong>
-                <span>marketing digital, design gráfico e landing pages</span>
-              </p>
-              <h1 id="titulo" className={styles.h1}>
-                <span className={styles.h1Linha}>Presença</span>
-                <span className={styles.h1Linha}>não é só postar,</span>
-                <span className={styles.marca} style={v("--rasgo", R.marca)}>
-                  <span className={styles.marcaTxt}>é ser lembrado</span>
+              {/* O h1 leva a identificação (palavra-chave) + o slogan; o visual é o mesmo de antes. */}
+              <h1 id="titulo" className={styles.h1Grupo}>
+                {/* identificação: diz o que a empresa é (CONTEUDO.md, seção 1) */}
+                <span className={styles.id}>
+                  <strong>
+                    {agencia.publico
+                      ? `Agência de marketing digital em Curitiba para ${agencia.publico}`
+                      : "Agência de marketing digital em Curitiba"}
+                  </strong>
+                  <span>marketing digital, design gráfico e landing pages</span>
+                </span>
+                <span className={styles.h1}>
+                  <span className={styles.h1Linha}>Presença</span>
+                  <span className={styles.h1Linha}>não é só postar,</span>
+                  <span className={styles.marca} style={v("--rasgo", R.marca)}>
+                    <span className={styles.marcaTxt}>é ser lembrado</span>
+                  </span>
                 </span>
               </h1>
               {/* RASCUNHO (R1): promessa do resultado */}
@@ -465,9 +511,11 @@ export default function Cartaz() {
         <section className={styles.trava} aria-labelledby="pergunta" data-zap-esconde>
           <div className={styles.padrao} aria-hidden>
             {Array.from({ length: 6 }, (_, i) => (
-              <span key={i} className={i % 2 ? styles.padraoVazado : styles.padraoCheio}>
-                Conteúdo Conteúdo Conteúdo
-              </span>
+              <span
+                key={i}
+                className={i % 2 ? styles.padraoVazado : styles.padraoCheio}
+                data-t="Conteúdo Conteúdo Conteúdo"
+              />
             ))}
           </div>
 
@@ -949,9 +997,7 @@ export default function Cartaz() {
           </address>
         </div>
         <p className={styles.rpCopy}>© 2026 Studio Clareira</p>
-        <p className={styles.rpGig} aria-hidden>
-          Clareira
-        </p>
+        <p className={styles.rpGig} aria-hidden data-t="Clareira" />
       </footer>
 
       <ZapFlutuante href={WHATS} />

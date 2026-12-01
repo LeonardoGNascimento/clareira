@@ -56,17 +56,29 @@ npm install
 npm run dev     # http://localhost:3000
 ```
 
+## SEO
+- `title`, `description`, canonical, Open Graph e Twitter Card no [`app/layout.tsx`](app/layout.tsx); a imagem de
+  compartilhamento é [`app/opengraph-image.jpg`](app/opengraph-image.jpg) (1200×630, print do hero).
+- `robots.txt` e `sitemap.xml` gerados por [`app/robots.ts`](app/robots.ts) e [`app/sitemap.ts`](app/sitemap.ts).
+- JSON-LD (`ProfessionalService` em Curitiba, `WebSite` e `FAQPage`) na [`app/page.tsx`](app/page.tsx), só com dados
+  confirmados em `app/agencia.ts` (Instagram e e-mail entram em `sameAs`/`email` quando forem preenchidos).
+- O h1 leva "Agência de marketing digital em Curitiba" + o slogan. Os textos decorativos gigantes ("LEMBRADO",
+  "CONTEÚDO", "CLAREIRA") vêm do CSS (`data-t` + `::before`) e não entram no texto indexável.
+- Tudo que precisa de URL absoluta lê **`SITE_URL`** no build (ver abaixo). Sem ela, o site funciona, mas sem
+  canonical/sitemap e com `og:image` errada.
+
 ## Docker / Dokploy
 A imagem usa o `output: "standalone"` do Next (só `server.js` e os `node_modules` usados) em `node:22-alpine`, roda como
 usuário sem root e escuta na porta **3000**.
 
 ```bash
-docker build -t clareira .
+docker build --build-arg SITE_URL=https://seu-dominio -t clareira .
 docker run -p 3000:3000 clareira
 ```
 
 No Dokploy: aplicação com **Build Type = Dockerfile**, Dockerfile Path `Dockerfile`, contexto `.`, domínio apontando para a
-porta **3000**. Não precisa de variável de ambiente. O build baixa a Poppins do Google Fonts, então o servidor precisa de
-internet na hora do build. O container tem `HEALTHCHECK` em `/`.
+porta **3000**. Em **Environment → Build-time Arguments**, defina `SITE_URL=https://<domínio do site>` (sem barra no fim).
+Trocou o domínio, faça um novo deploy. O build baixa a Poppins do Google Fonts, então o servidor precisa de internet na
+hora do build. O container tem `HEALTHCHECK` em `/`.
 
 Feito em Next 16 (App Router) com CSS Modules, sem biblioteca de UI.

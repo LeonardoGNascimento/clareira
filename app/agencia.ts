@@ -1,8 +1,8 @@
 /*
- * Dados da agência que as três landing pages (cartaz, brasa, colagem) usam.
+ * Dados da agência que a landing page usa.
  *
  * Regra: o que ainda não foi confirmado pelo Alisson fica `null` (ou lista vazia) e a página
- * NÃO mostra nada no lugar: nem placeholder, nem "[a confirmar]". Preencheu aqui, aparece nas três.
+ * NÃO mostra nada no lugar: nem placeholder, nem "[a confirmar]". Preencheu aqui, aparece na página.
  */
 
 export type Case = {

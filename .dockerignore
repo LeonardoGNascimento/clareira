@@ -1,0 +1,16 @@
+node_modules
+.next
+.git
+.gitignore
+Dockerfile
+.dockerignore
+npm-debug.log*
+.env*
+*.tsbuildinfo
+next-env.d.ts
+prints
+README.md
+BRIEFING.md
+CONTEUDO.md
+MOBILE.md
+AGENTS.md

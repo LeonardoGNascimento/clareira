@@ -4,8 +4,8 @@
 **marketing digital, design gráfico e design de landing pages.** "Studio Clareira" é o nome da marca e não muda; no texto
 descritivo, chame de **agência** (não "estúdio de design"). Ex.: "a agência responde", "o trabalho da agência".
 
-Fonte única de texto para as direções B (Cartaz), C (Brasa) e D (Colagem). As três dizem as mesmas coisas, cada uma
-no seu visual. Os trechos marcados **[RASCUNHO]** foram deduzidos do material ou escritos por nós e precisam de
+Fonte única de texto da landing page. Escrito quando havia três direções (B Cartaz, C Brasa, D Colagem); desde
+2026-12-01 só a Cartaz ficou, na raiz `/`, e as menções a Brasa e Colagem abaixo são histórico. Os trechos marcados **[RASCUNHO]** foram deduzidos do material ou escritos por nós e precisam de
 aprovação do dono. No código, cada bloco de texto rascunho leva o comentário `{/* RASCUNHO: … */}`.
 
 **Proibido inventar** (BRIEFING.md): números, depoimentos, clientes, prêmios, prazos, preços, anos de mercado.
@@ -140,8 +140,8 @@ botão, alternativa do quiz nem o rodapé.
 # REVISÃO DE PERSUASÃO (2026-11-24): vale por cima de tudo acima
 
 Origem: avaliação de psicologia de marketing (nota 4,5–5,1/10). Gargalo = prova. Os dados que dependem do Alisson
-moram em `app/m/_comum/agencia.ts`; **tudo que estiver `null`/vazio lá não aparece na página** (nada de placeholder,
-nada de "[a confirmar]" visível ao visitante). Os links de WhatsApp das três páginas passam a usar `waLink()` desse arquivo.
+moram em `app/agencia.ts`; **tudo que estiver `null`/vazio lá não aparece na página** (nada de placeholder,
+nada de "[a confirmar]" visível ao visitante). Os links de WhatsApp da página passam a usar `waLink()` desse arquivo.
 
 ## R1. Hero: prometer o resultado (coerência com "Da marca ao clique")
 O h1 "Presença não é só postar, é ser lembrado" fica. A frase de apoio vira a promessa:

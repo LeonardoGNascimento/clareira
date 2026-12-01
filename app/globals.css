@@ -3,7 +3,8 @@
   /* Paleta oficial */
   --noite: #000e1c;      /* azul-escuro: fundos e contraste */
   --floresta: #006241;   /* verde: apoio */
-  --brasa: #ff3f00;      /* laranja: cor principal, destaque */
+  --brasa: #ff3f00;      /* laranja: cor principal, destaque. Sobre --linho dá 3,0:1: só em texto
+                            grande (24px+, ou 19px+ em negrito); texto pequeno vai em --noite. */
   --linho: #f9ece1;      /* bege: base neutra, respiro */
   /* Variações do manual (impressão/digital) */
   --brasa-manual: #ff4103;

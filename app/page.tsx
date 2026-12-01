@@ -460,7 +460,6 @@ export default function Cartaz() {
                       ? `Agência de marketing digital em Curitiba para ${agencia.publico}`
                       : "Agência de marketing digital em Curitiba"}
                   </strong>
-                  <span>marketing digital, design gráfico e landing pages</span>
                 </span>
                 <span className={styles.h1}>
                   <span className={styles.h1Linha}>Presença</span>
@@ -500,11 +499,6 @@ export default function Cartaz() {
             <Fita rasgoCss={R.fitaC} className={styles.fitaPrint} />
           </figure>
 
-          <ul className={styles.servicos}>
-            <li>Marketing digital</li>
-            <li>Design gráfico</li>
-            <li>Design de landing pages</li>
-          </ul>
         </section>
 
         {/* ───────── Seção: o que trava o perfil ───────── */}

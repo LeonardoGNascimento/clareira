@@ -103,7 +103,7 @@
 }
 .fitaInsta {
   right: 12%;
-  margin-top: -26px;
+  margin-top: -24px;
   width: 84px;
   height: 24px;
   rotate: 5deg;
@@ -219,7 +219,7 @@
 .legenda {
   position: absolute;
   left: -6px;
-  bottom: -18px;
+  bottom: -16px;
   max-width: 92%;
   padding: 8px 14px 8px 12px;
   background: var(--linho);

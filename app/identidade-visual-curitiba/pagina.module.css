@@ -82,7 +82,7 @@
   border-top: 2px solid rgb(249 236 225 / 0.4);
 }
 .entrega {
-  padding: 22px 0 24px;
+  padding: 24px 0;
   border-bottom: 2px solid rgb(249 236 225 / 0.4);
 }
 .entrega .h3 {
@@ -185,7 +185,7 @@
   flex-direction: column;
   justify-content: flex-end;
   min-height: 132px;
-  padding: 18px 16px;
+  padding: 16px;
   clip-path: var(--rasgo);
 }
 .cor:nth-child(odd) {
@@ -408,7 +408,7 @@
   column-gap: 16px;
   align-items: center;
   min-height: 72px;
-  padding: 18px 28px 18px 24px;
+  padding: 16px 28px 16px 24px;
   background: var(--noite);
   color: var(--linho);
   clip-path: var(--rasgo);

@@ -36,21 +36,12 @@ const PERGUNTAS = [
     a: "O perfil mostra a marca; a landing page explica a oferta e leva a pessoa a chamar. É para onde apontam a bio, os anúncios e os links que você manda.",
   },
   {
-    q: "Landing page para pequenas empresas: faz sentido?",
-    a: "Faz. Uma landing page é uma página só, e por isso cabe em negócio pequeno. O tamanho dela é combinado na conversa, conforme o que você vende.",
-  },
-  {
     q: "Dá para usar a landing page com o WhatsApp?",
     a: "Dá. O botão de WhatsApp faz parte da página e a mensagem pode ir escrita, com o assunto que trouxe a pessoa até lá. É assim que funciona a landing page da própria agência.",
   },
   {
     q: "Quanto tempo leva?",
     a: "Cada projeto tem um cronograma combinado no planejamento, antes de começar a produzir.",
-  },
-  {
-    /* RASCUNHO: atendimento fora de Curitiba é hipótese, confirmar com o dono. */
-    q: "Vocês criam landing page para quem não é de Curitiba?",
-    a: "Sim, o trabalho é feito online, com conversas por vídeo e WhatsApp.",
   },
 ];
 
@@ -87,27 +78,27 @@ const ENTREGAS = [
   {
     nome: "Estrutura e texto da página",
     texto:
-      "Antes de desenhar, a página ganha uma ordem: o que aparece primeiro, o que convence, onde fica o botão. O texto é escrito junto, na voz da sua marca, porque layout bonito com texto genérico não faz ninguém chamar.",
+      "A ordem da página, do que convence ao botão, com o texto escrito junto na voz da marca.",
   },
   {
     nome: "Design próprio, no visual da marca",
     texto:
-      "A página usa a paleta, a tipografia e o jeito da sua identidade, para quem chega pelo perfil reconhecer a marca do outro lado do link.",
+      "Paleta, tipografia e jeito da sua identidade, para a marca ser reconhecida do outro lado do link.",
   },
   {
     nome: "Versão para celular",
     texto:
-      "O link da bio e a conversa no WhatsApp abrem no celular. A página é pensada para a tela pequena e conferida em vários tamanhos.",
+      "Pensada para a tela pequena, onde abrem o link da bio e o WhatsApp.",
   },
   {
     nome: "Botão de WhatsApp e formulário de contato",
     texto:
-      "Dois caminhos para chamar: o botão que abre a conversa já com uma mensagem escrita e o formulário, para quem prefere deixar os dados.",
+      "O botão abre a conversa com a mensagem escrita; o formulário serve a quem prefere deixar os dados.",
   },
   {
     nome: "Página no ar, pronta para anúncios e links da bio",
     texto:
-      "A entrega é a página funcionando, pronta para receber o link da bio e, se você anunciar, o destino dos anúncios. Endereço e hospedagem entram na conversa e na proposta.",
+      "A página funcionando, pronta para o link da bio e para anúncios. Endereço e hospedagem entram na proposta.",
   },
 ];
 

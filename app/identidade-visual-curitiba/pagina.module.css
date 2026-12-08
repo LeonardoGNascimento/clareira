@@ -339,27 +339,36 @@
   rotate: -2deg;
 }
 
-/* ───────── 4. como funciona ───────── */
+/* ───────── 4. manual de marca ───────── */
 
-.comoLide {
+.manualLide {
   margin: 20px 0 0;
   max-width: 48ch;
   font-size: var(--t-lead);
   line-height: 1.55;
   font-weight: 500;
 }
-.passos {
+.manualLista {
   display: grid;
-  gap: 32px;
+  gap: 28px;
   margin: 44px 0 0;
   padding: 0;
   list-style: none;
 }
-.passo {
+.manualItem {
   filter: drop-shadow(0 12px 16px rgba(0, 14, 28, 0.4));
 }
-.passoFolha {
-  padding: 28px 24px 32px;
+.manualItem:nth-child(odd) {
+  width: 92%;
+  rotate: -1deg;
+}
+.manualItem:nth-child(even) {
+  width: 94%;
+  margin-left: auto;
+  rotate: 1deg;
+}
+.manualFolha {
+  padding: 26px 24px 30px;
   background-color: var(--linho);
   background-image: url("/textures/papel.jpg");
   background-size: cover;
@@ -367,32 +376,15 @@
   color: var(--noite);
   clip-path: var(--rasgo);
 }
-.passoFolha p {
+.manualFolha p {
   margin: 0;
   max-width: 40ch;
   font-size: var(--t-body);
   line-height: 1.6;
 }
-.passoN {
-  display: block;
-  margin-bottom: 12px;
-  font-family: var(--font-display);
-  font-size: 72px;
-  line-height: 0.85;
+.manualFolha h3 {
+  margin: 0 0 10px;
   color: var(--floresta);
-}
-.passo1 {
-  width: 90%;
-  rotate: -1.4deg;
-}
-.passo2 {
-  width: 92%;
-  margin-left: auto;
-  rotate: 1.2deg;
-}
-.passo3 {
-  width: 96%;
-  rotate: -0.6deg;
 }
 
 /* ───────── 5. sinais ───────── */
@@ -774,40 +766,33 @@
     top: -0.9vw;
   }
 
-  /* 4. como funciona */
-  .comoTopo {
+  /* 4. manual de marca */
+  .manualTopo {
     max-width: 56vw;
   }
-  .comoLide {
+  .manualLide {
     margin-top: 1.6vw;
   }
-  .passos {
+  .manualLista {
     grid-template-columns: repeat(12, minmax(0, 1fr));
     column-gap: 2vw;
+    row-gap: 2.4vw;
     align-items: start;
     margin-top: 5vw;
   }
-  .passoFolha {
-    padding: 2.4vw 2.2vw 2.8vw;
+  .manualFolha {
+    padding: 2.2vw 2.2vw 2.6vw;
   }
-  .passoN {
-    margin-bottom: 1vw;
-    font-size: 6.4vw;
-  }
-  .passo1 {
-    grid-column: 1 / 5;
+  .manualItem:nth-child(n) {
+    grid-column: span 4;
     width: auto;
-    margin: 0;
+    margin-left: 0;
   }
-  .passo2 {
-    grid-column: 5 / 9;
-    width: auto;
-    margin: 5vw 0 0;
+  .manualItem:nth-child(3n + 2) {
+    margin-top: 3vw;
   }
-  .passo3 {
-    grid-column: 9 / 13;
-    width: auto;
-    margin: 10vw 0 0;
+  .manualItem:nth-child(3n) {
+    margin-top: 6vw;
   }
 
   /* 5. sinais */

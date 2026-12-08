@@ -34,7 +34,7 @@ export const agencia = {
   /** E-mail de contato. */
   email: null as string | null,
   /** Domínio do site, ex.: "studioclareira.com.br" (aparece na moldura de navegador do serviço de LP). */
-  dominio: null as string | null,
+  dominio: "studioclareira.com.br" as string | null,
   /** Para quem é, em poucas palavras, ex.: "negócios locais e prestadores de serviço". Entra no hero. */
   publico: null as string | null,
   /** Foto do Alisson em /public, ex.: "/alisson.jpg". */

@@ -8,7 +8,7 @@
   align-items: center;
   padding: 112px var(--margem) 72px;
   background-color: var(--brasa);
-  background-image: url("/textures/papel.jpg");
+  background-image: url("/textures/papel.webp");
   background-size: cover;
   background-blend-mode: multiply;
 }

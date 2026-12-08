@@ -308,7 +308,7 @@ export default function Page() {
                 alt="Post do feed da agência: O que você acha que pode travar seu perfil? A. Constância de postar. B. Estratégia e ideias de conteúdo. C. Criatividade para criar. D. Tempo para produzir."
                 width={1080}
                 height={1350}
-                sizes="(min-width: 900px) 24vw, 80vw"
+                sizes="(min-width: 900px) 28vw, (min-width: 600px) 55vw, 72vw"
               />
             </div>
             <Fita rasgoCss={R.pecaFita[0]} className={s.pecaFita} />
@@ -321,7 +321,7 @@ export default function Page() {
                 alt="Post do feed da agência: O que o seu negócio precisa é de uma ponte, entre quem você é e quem precisa te encontrar. Um lobo atravessa uma ponte suspensa sob um feixe de luz."
                 width={1080}
                 height={1350}
-                sizes="(min-width: 900px) 20vw, 60vw"
+                sizes="(min-width: 900px) 22vw, (min-width: 600px) 43vw, 57vw"
               />
             </div>
             <Fita rasgoCss={R.pecaFita[1]} className={s.pecaFita} />
@@ -334,7 +334,7 @@ export default function Page() {
                 alt="Post do feed da agência: Studio Clareira, quem somos? Retrato de um lobo de olhos alaranjados diante de uma lua."
                 width={1080}
                 height={1350}
-                sizes="(min-width: 900px) 16vw, 50vw"
+                sizes="(min-width: 900px) 22vw, (min-width: 600px) 34vw, 44vw"
               />
             </div>
             <Fita rasgoCss={R.pecaFita[2]} className={s.pecaFita} />

@@ -49,7 +49,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="pt-BR" className={`${chunk.variable} ${poppins.variable}`}>
       <head>
         {/* Textura de fundo da folha do hero (elemento do LCP): fundo CSS só é descoberto depois do CSS. */}
-        <link rel="preload" href="/textures/papel.jpg" as="image" fetchPriority="high" />
+        <link rel="preload" href="/textures/papel.webp" as="image" type="image/webp" fetchPriority="high" />
       </head>
       <body>{children}</body>
     </html>

@@ -167,7 +167,11 @@ export function Cabeca({
   botao?: { texto: string; mensagem: string };
   micro?: ReactNode;
   /** Imagem colada ao lado da folha (desktop) / abaixo (celular). */
-  figura?: { src: string; w: number; h: number; alt: string; prioridade?: boolean };
+  /**
+   * Imagem colada ao lado da folha. Carrega já (está na primeira tela), mas sem prioridade alta: o LCP é a folha
+   * (textura pré-carregada no layout) e as duas não devem disputar banda. `qualidade` 70 para foto sem texto.
+   */
+  figura?: { src: string; w: number; h: number; alt: string; qualidade?: 70 | 75 };
 }) {
   return (
     <section className={c.cabeca} aria-labelledby="titulo" data-zap-esconde>
@@ -212,8 +216,9 @@ export function Cabeca({
                 alt={figura.alt}
                 width={figura.w}
                 height={figura.h}
-                sizes="(min-width: 900px) 36vw, 90vw"
-                priority={figura.prioridade ?? true}
+                sizes="(min-width: 900px) 36vw, (min-width: 600px) 96vw, 92vw"
+                quality={figura.qualidade ?? 75}
+                loading="eager"
               />
             </div>
             <Fita rasgoCss={FITAS[2]} className={c.cabecaFitaFig} />

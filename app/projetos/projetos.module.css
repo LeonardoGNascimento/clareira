@@ -31,7 +31,7 @@
 .papel {
   padding: 10px;
   background-color: var(--papel);
-  background-image: url("/textures/papel.jpg");
+  background-image: url("/textures/papel.webp");
   background-size: cover;
   background-blend-mode: multiply;
   clip-path: var(--rasgo);
@@ -78,7 +78,7 @@
   margin: -28px 8px 0 20px;
   padding: 24px 24px 28px;
   background-color: var(--brasa);
-  background-image: url("/textures/papel.jpg");
+  background-image: url("/textures/papel.webp");
   background-size: cover;
   background-blend-mode: multiply;
   color: var(--noite);
@@ -214,7 +214,7 @@
   margin: 24px 0 0;
   padding: 20px 24px;
   background-color: var(--brasa);
-  background-image: url("/textures/papel.jpg");
+  background-image: url("/textures/papel.webp");
   background-size: cover;
   background-blend-mode: multiply;
   clip-path: var(--rasgo);

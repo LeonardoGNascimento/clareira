@@ -100,6 +100,7 @@ export default function Sobre() {
           src: "/posts/lobo-lua.jpg",
           w: 1076,
           h: 1461,
+          qualidade: 70,
           alt: "Arte da marca: o lobo em meio-tom diante de uma lua laranja",
         }}
       />
@@ -158,7 +159,7 @@ export default function Sobre() {
               alt="Post do feed da agência: Studio Clareira, quem somos, com o lobo em meio-tom diante de uma lua laranja"
               width={1080}
               height={1350}
-              sizes="(min-width: 900px) 30vw, 72vw"
+              sizes="(min-width: 900px) 31vw, 66vw"
             />
           </div>
           <Fita rasgoCss={R.fitaPost} className={s.fitaPost} />

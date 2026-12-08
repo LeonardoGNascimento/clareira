@@ -150,7 +150,7 @@ function Navegador() {
         alt="Primeira tela da landing page do Studio Clareira: o título “Presença não é só postar, é ser lembrado” sobre papel rasgado, com o lobo ao lado"
         width={1440}
         height={900}
-        sizes="(min-width: 900px) 44vw, 90vw"
+        sizes="(min-width: 900px) 48vw, 94vw"
       />
     </div>
   );

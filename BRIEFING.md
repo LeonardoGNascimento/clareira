@@ -68,7 +68,7 @@ Dedetizadora, Granja Aluy, Terreiro Temox) — **não usar como case** até o do
 - `posts/` (peças reais publicadas): `post-presenca`, `post-quem-somos`, `post-ponte`, `post-travar-perfil`
   (1080x1350), `lobo-lua` (lobo em meio-tom com lua laranja, arte-chave dos posts), `perfil-lobo` (avatar),
   `capa-laranja` (padrão lobo-chama), `mockup-1..5` (aplicações da marca: tablet, cartão, garrafa, fone, caneca).
-- `textures/papel.jpg` (papel amassado), `textures/chao.jpg`.
+- `textures/papel.webp` (papel amassado; WebP qualidade 85, 33 KB, convertido do JPEG original de 68 KB).
 - `video/studio-clareira-motion.mp4` (2,5 MB, motion oficial da marca; veja antes de decidir usar).
 
 ## O que o dono REJEITA (histórico dele: "cara de IA" = rejeição na hora)

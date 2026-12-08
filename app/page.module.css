@@ -36,7 +36,7 @@
 .card,
 .opcoes {
   background-color: var(--papel);
-  background-image: url("/textures/papel.jpg");
+  background-image: url("/textures/papel.webp");
   background-size: cover;
   background-blend-mode: multiply;
   clip-path: var(--rasgo);
@@ -116,7 +116,7 @@
   flex-direction: column;
   padding: 80px var(--margem) 32px;
   background-color: var(--brasa);
-  background-image: url("/textures/papel.jpg");
+  background-image: url("/textures/papel.webp");
   background-size: cover;
   background-blend-mode: multiply;
 }
@@ -528,7 +528,7 @@
 .respostaFolha {
   padding: 32px 24px 36px;
   background-color: var(--brasa);
-  background-image: url("/textures/papel.jpg");
+  background-image: url("/textures/papel.webp");
   background-size: cover;
   background-blend-mode: multiply;
   clip-path: var(--rasgo);
@@ -624,7 +624,7 @@
     inset: 0;
     z-index: -1;
     background-color: var(--papel);
-    background-image: url("/textures/papel.jpg");
+    background-image: url("/textures/papel.webp");
     background-size: cover;
     background-blend-mode: multiply;
     clip-path: var(--rasgo);
@@ -688,7 +688,7 @@
     margin: 8px -4px 12px;
     padding: 24px 20px 24px;
     background-color: var(--brasa);
-    background-image: url("/textures/papel.jpg");
+    background-image: url("/textures/papel.webp");
     background-size: cover;
     background-blend-mode: multiply;
     clip-path: var(--rasgo);
@@ -1126,7 +1126,7 @@
   color: var(--noite);
   background-color: var(--linho);
   background-image:
-    linear-gradient(rgb(249 236 225 / 0.62), rgb(249 236 225 / 0.62)), url("/textures/papel.jpg");
+    linear-gradient(rgb(249 236 225 / 0.62), rgb(249 236 225 / 0.62)), url("/textures/papel.webp");
   background-size: cover;
 }
 .noite {
@@ -1136,14 +1136,14 @@
 .verde {
   color: var(--linho);
   background-color: var(--floresta);
-  background-image: url("/textures/papel.jpg");
+  background-image: url("/textures/papel.webp");
   background-size: cover;
   background-blend-mode: multiply;
 }
 .laranja {
   color: var(--noite);
   background-color: var(--brasa);
-  background-image: url("/textures/papel.jpg");
+  background-image: url("/textures/papel.webp");
   background-size: cover;
   background-blend-mode: multiply;
 }
@@ -1231,14 +1231,14 @@
 }
 .sv_b .svFolha {
   background-color: var(--brasa);
-  background-image: url("/textures/papel.jpg");
+  background-image: url("/textures/papel.webp");
   background-size: cover;
   background-blend-mode: multiply;
   color: var(--noite);
 }
 .sv_c .svFolha {
   background-color: var(--papel);
-  background-image: url("/textures/papel.jpg");
+  background-image: url("/textures/papel.webp");
   background-size: cover;
   background-blend-mode: multiply;
   color: var(--noite);
@@ -1318,7 +1318,7 @@
 .svPrint {
   padding: 8px;
   background-color: var(--papel);
-  background-image: url("/textures/papel.jpg");
+  background-image: url("/textures/papel.webp");
   background-size: cover;
   background-blend-mode: multiply;
   clip-path: var(--rasgo);
@@ -1482,7 +1482,7 @@
 .conversa {
   padding: 20px 20px 24px;
   background-color: var(--papel);
-  background-image: url("/textures/papel.jpg");
+  background-image: url("/textures/papel.webp");
   background-size: cover;
   background-blend-mode: multiply;
   clip-path: var(--rasgo);
@@ -1637,7 +1637,7 @@
 .pecaPapel {
   padding: 8px;
   background-color: var(--papel);
-  background-image: url("/textures/papel.jpg");
+  background-image: url("/textures/papel.webp");
   background-size: cover;
   background-blend-mode: multiply;
   clip-path: var(--rasgo);
@@ -1676,7 +1676,7 @@
 .prNotaFolha {
   padding: 24px 24px 24px;
   background-color: var(--papel);
-  background-image: url("/textures/papel.jpg");
+  background-image: url("/textures/papel.webp");
   background-size: cover;
   background-blend-mode: multiply;
   color: var(--noite);
@@ -1722,7 +1722,7 @@
 .sbFolha {
   padding: 32px 24px 56px;
   background-color: var(--papel);
-  background-image: url("/textures/papel.jpg");
+  background-image: url("/textures/papel.webp");
   background-size: cover;
   background-blend-mode: multiply;
   color: var(--noite);
@@ -1759,7 +1759,7 @@
 .sbQuadro {
   padding: 10px;
   background-color: var(--papel);
-  background-image: url("/textures/papel.jpg");
+  background-image: url("/textures/papel.webp");
   background-size: cover;
   background-blend-mode: multiply;
   clip-path: var(--rasgo);
@@ -1809,7 +1809,7 @@
   margin: 0;
   padding: 24px 24px 28px;
   background-color: var(--linho);
-  background-image: url("/textures/papel.jpg");
+  background-image: url("/textures/papel.webp");
   background-size: cover;
   background-blend-mode: multiply;
   color: var(--noite);
@@ -1830,7 +1830,7 @@
 .pilar {
   padding: 14px 24px 16px;
   background-color: var(--brasa);
-  background-image: url("/textures/papel.jpg");
+  background-image: url("/textures/papel.webp");
   background-size: cover;
   background-blend-mode: multiply;
   color: var(--noite);
@@ -3191,7 +3191,7 @@
   max-width: 640px;
   padding: 32px 24px 36px;
   background-color: var(--papel);
-  background-image: url("/textures/papel.jpg");
+  background-image: url("/textures/papel.webp");
   background-size: cover;
   background-blend-mode: multiply;
   color: var(--noite);
@@ -3264,7 +3264,7 @@
 .pjPapel {
   padding: 10px;
   background-color: var(--papel);
-  background-image: url("/textures/papel.jpg");
+  background-image: url("/textures/papel.webp");
   background-size: cover;
   background-blend-mode: multiply;
   clip-path: var(--rasgo);
@@ -3289,7 +3289,7 @@
   margin: -28px 8px 0 20px;
   padding: 24px 24px 28px;
   background-color: var(--brasa);
-  background-image: url("/textures/papel.jpg");
+  background-image: url("/textures/papel.webp");
   background-size: cover;
   background-blend-mode: multiply;
   color: var(--noite);

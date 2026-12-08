@@ -250,7 +250,7 @@ function Navegador() {
         alt="Primeira tela da landing page do Studio Clareira: o título “Presença não é só postar, é ser lembrado” sobre papel rasgado, com o lobo ao lado"
         width={1440}
         height={900}
-        sizes="(min-width: 900px) 30vw, 80vw"
+        sizes="(min-width: 900px) 30vw, (min-width: 600px) 70vw, 78vw"
       />
     </div>
   );
@@ -282,6 +282,7 @@ const PASSOS = [
 const PECAS = [
   {
     id: "quem",
+    desk: 29,
     src: "/posts/post-quem-somos.jpg",
     w: 1080,
     h: 1350,
@@ -290,6 +291,7 @@ const PECAS = [
   },
   {
     id: "presenca",
+    desk: 22,
     src: "/posts/post-presenca.jpg",
     w: 1080,
     h: 1350,
@@ -298,6 +300,7 @@ const PECAS = [
   },
   {
     id: "fone",
+    desk: 26,
     src: "/posts/mockup-4.jpg",
     w: 2000,
     h: 1336,
@@ -306,6 +309,7 @@ const PECAS = [
   },
   {
     id: "ponte",
+    desk: 22,
     src: "/posts/post-ponte.jpg",
     w: 1080,
     h: 1350,
@@ -314,6 +318,7 @@ const PECAS = [
   },
   {
     id: "garrafa",
+    desk: 19,
     src: "/posts/mockup-3.jpg",
     w: 1600,
     h: 2000,
@@ -322,6 +327,7 @@ const PECAS = [
   },
   {
     id: "travar",
+    desk: 25,
     src: "/posts/post-travar-perfil.jpg",
     w: 1080,
     h: 1350,
@@ -472,8 +478,9 @@ export default function Cartaz() {
                   src="/posts/lobo-lua.jpg"
                   alt="Lobo em meio-tom diante de uma lua laranja, arte-chave do Studio Clareira"
                   fill
-                  sizes="(min-width: 900px) 31vw, 80vw"
-                  priority
+                  sizes="(min-width: 900px) 31vw, (min-width: 600px) 44vw, 86vw"
+                  quality={70}
+                  loading="eager"
                 />
               </div>
             </div>
@@ -625,7 +632,8 @@ export default function Cartaz() {
                         alt={s.foto.alt}
                         width={s.foto.w}
                         height={s.foto.h}
-                        sizes="(min-width: 900px) 30vw, 80vw"
+                        sizes="(min-width: 900px) 30vw, (min-width: 600px) 66vw, 72vw"
+                        quality={70}
                       />
                     ) : (
                       <Navegador />
@@ -746,7 +754,7 @@ export default function Cartaz() {
                           alt={p.alt}
                           width={p.w}
                           height={p.h}
-                          sizes="(min-width: 900px) 30vw, 72vw"
+                          sizes={`(min-width: 900px) ${p.desk}vw, (min-width: 600px) 40vw, 72vw`}
                         />
                       </div>
                       <Fita rasgoCss={[R.fitaA, R.fitaB, R.fitaC][i % 3]} className={styles.pecaFita} />

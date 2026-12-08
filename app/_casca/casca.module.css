@@ -45,7 +45,7 @@
 /* Folha de papel: textura do papel amassado multiplicada sobre o tom de linho. Recorte em --rasgo. */
 .papel {
   background-color: var(--papel);
-  background-image: url("/textures/papel.jpg");
+  background-image: url("/textures/papel.webp");
   background-size: cover;
   background-blend-mode: multiply;
   clip-path: var(--rasgo);
@@ -283,7 +283,7 @@
   color: var(--noite);
   background-color: var(--linho);
   background-image:
-    linear-gradient(rgb(249 236 225 / 0.62), rgb(249 236 225 / 0.62)), url("/textures/papel.jpg");
+    linear-gradient(rgb(249 236 225 / 0.62), rgb(249 236 225 / 0.62)), url("/textures/papel.webp");
   background-size: cover;
 }
 .noite {
@@ -293,14 +293,14 @@
 .verde {
   color: var(--linho);
   background-color: var(--floresta);
-  background-image: url("/textures/papel.jpg");
+  background-image: url("/textures/papel.webp");
   background-size: cover;
   background-blend-mode: multiply;
 }
 .laranja {
   color: var(--noite);
   background-color: var(--brasa);
-  background-image: url("/textures/papel.jpg");
+  background-image: url("/textures/papel.webp");
   background-size: cover;
   background-blend-mode: multiply;
 }
@@ -312,7 +312,7 @@
   overflow: clip;
   padding: 96px var(--margem) 72px;
   background-color: var(--brasa);
-  background-image: url("/textures/papel.jpg");
+  background-image: url("/textures/papel.webp");
   background-size: cover;
   background-blend-mode: multiply;
 }

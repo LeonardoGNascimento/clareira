@@ -217,7 +217,7 @@
 .tipoFolha {
   padding: 28px 24px 32px;
   background-color: var(--floresta);
-  background-image: url("/textures/papel.jpg");
+  background-image: url("/textures/papel.webp");
   background-size: cover;
   background-blend-mode: multiply;
   color: var(--linho);
@@ -360,7 +360,7 @@
 .manualFolha {
   padding: 28px 24px 32px;
   background-color: var(--linho);
-  background-image: url("/textures/papel.jpg");
+  background-image: url("/textures/papel.webp");
   background-size: cover;
   background-blend-mode: multiply;
   color: var(--noite);
@@ -448,7 +448,7 @@
   position: relative;
   padding: 28px 24px 32px;
   background-color: var(--linho);
-  background-image: url("/textures/papel.jpg");
+  background-image: url("/textures/papel.webp");
   background-size: cover;
   background-blend-mode: multiply;
   color: var(--noite);

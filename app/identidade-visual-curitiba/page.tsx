@@ -222,6 +222,7 @@ export default function IdentidadeVisualCuritiba() {
           src: "/posts/mockup-1.jpg",
           w: 2000,
           h: 1116,
+          qualidade: 70,
           alt: "Mão apoiando um tablet que mostra a marca do Studio Clareira sobre fundo laranja, com o lobo e o logotipo",
         }}
       />
@@ -485,7 +486,8 @@ export default function IdentidadeVisualCuritiba() {
                       alt="Garrafa térmica branca com o logotipo do Studio Clareira, apoiada numa almofada laranja"
                       width={1600}
                       height={2000}
-                      sizes="(min-width: 900px) 24vw, 78vw"
+                      sizes="(min-width: 900px) 29vw, 66vw"
+                      quality={70}
                     />
                   </div>
                 </div>
@@ -503,7 +505,8 @@ export default function IdentidadeVisualCuritiba() {
                       alt="Estojo de fones de ouvido laranja com o lobo e o logotipo do Studio Clareira em branco"
                       width={2000}
                       height={1336}
-                      sizes="(min-width: 900px) 34vw, 86vw"
+                      sizes="(min-width: 900px) 36vw, 88vw"
+                      quality={70}
                     />
                   </div>
                 </div>
@@ -523,7 +526,8 @@ export default function IdentidadeVisualCuritiba() {
                       alt="Duas canecas esmaltadas empilhadas, uma laranja e uma branca, com a marca do Studio Clareira"
                       width={2000}
                       height={1500}
-                      sizes="(min-width: 900px) 30vw, 82vw"
+                      sizes="(min-width: 900px) 22vw, 70vw"
+                      quality={70}
                     />
                   </div>
                 </div>

@@ -275,8 +275,7 @@ export default function Sobre() {
             <p className={s.lead}>
               O Studio Clareira fica em <strong>Curitiba, PR</strong>.
             </p>
-            {/* RASCUNHO: atendimento online fora de Curitiba é hipótese, confirmar com o dono */}
-            <p>O atendimento também pode ser online, com conversas por vídeo e WhatsApp, para marcas de fora da cidade.</p>
+            {/* RASCUNHO: frase sobre atendimento online fora de Curitiba removida do texto corrido até o dono confirmar. */}
             <p>
               O jeito mais rápido de começar é o WhatsApp: <a href={waLink(MENSAGEM)}>{agencia.whatsappVisivel}</a>.
             </p>

@@ -358,7 +358,7 @@
   rotate: 1deg;
 }
 .manualFolha {
-  padding: 26px 24px 30px;
+  padding: 28px 24px 32px;
   background-color: var(--linho);
   background-image: url("/textures/papel.jpg");
   background-size: cover;

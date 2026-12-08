@@ -64,6 +64,23 @@ npm run dev     # http://localhost:3000
   confirmados em `app/agencia.ts` (Instagram e e-mail entram em `sameAs`/`email` quando forem preenchidos).
 - O h1 leva "Agência de marketing digital em Curitiba" + o slogan. Os textos decorativos gigantes ("LEMBRADO",
   "CONTEÚDO", "CLAREIRA") vêm do CSS (`data-t` + `::before`) e não entram no texto indexável.
+- **Páginas internas** (cada uma mira uma busca; a home fica com "agência de marketing digital em Curitiba"):
+
+  | Rota | Busca principal |
+  |---|---|
+  | `/gestao-de-redes-sociais-curitiba` | gestão de redes sociais em Curitiba |
+  | `/identidade-visual-curitiba` | identidade visual em Curitiba |
+  | `/criacao-de-landing-page` | criação de landing page |
+  | `/sobre` | Studio Clareira, Alisson Barros Narloch |
+  | `/conteudo` e `/conteudo/{slug}` | 5 artigos ([`app/conteudo/artigos.ts`](app/conteudo/artigos.ts)), cada um leva a uma página de serviço |
+  | `/projetos` e `/projetos/{slug}` | um case por página; só existem com `agencia.cases` preenchido (hoje 404) |
+  | `/privacidade` | política de privacidade (LGPD) |
+
+  Topo, rodapé, cabeçalho, perguntas, chamada final e os helpers de metadata/JSON-LD moram em
+  [`app/_casca/`](app/_casca). O mapa do site é [`app/_casca/rotas.ts`](app/_casca/rotas.ts): ele alimenta topo,
+  rodapé e sitemap. Página nova = uma linha lá. Todo texto novo está marcado `RASCUNHO` no código para o Alisson aprovar.
+- [`proxy.ts`](proxy.ts) devolve 404 de verdade para slug inexistente em `/conteudo/*` e `/projetos/*` (com
+  `cacheComponents` não existe `dynamicParams = false`, e o `notFound()` da página sairia como soft 404 com status 200).
 - Tudo que precisa de URL absoluta lê **`SITE_URL`** no build (ver abaixo). Sem ela, o site funciona, mas sem
   canonical/sitemap e com `og:image` errada.
 

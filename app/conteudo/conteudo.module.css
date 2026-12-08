@@ -1,0 +1,359 @@
+/* Seção Conteúdo: lista de artigos e página de artigo. Usa as variáveis da casca (--m2, --t-*) e
+   as peças dela (papel, fita, botão). O texto do artigo é para ler: coluna estreita numa folha de papel. */
+
+/* ───────── Lista ───────── */
+
+.lista {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 2px solid var(--noite);
+}
+.item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr);
+  column-gap: 12px;
+  padding: 28px 0 32px;
+  border-bottom: 2px solid var(--noite);
+}
+.num {
+  font-family: var(--font-display);
+  font-size: 48px;
+  line-height: 0.9;
+  color: var(--brasa);
+}
+.itemTitulo {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 26px;
+  line-height: 1.08;
+  letter-spacing: -0.005em;
+  text-wrap: balance;
+}
+.itemTitulo a {
+  text-decoration: none;
+}
+/* O link cobre a linha inteira: alvo de toque grande. */
+.itemTitulo a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.itemTitulo a:focus-visible {
+  outline: none;
+}
+.item:has(a:focus-visible) {
+  outline: 3px solid var(--noite);
+  outline-offset: 4px;
+}
+.itemResumo {
+  margin: 12px 0 0;
+  max-width: 60ch;
+  font-size: var(--t-body);
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+.itemMeta {
+  margin: 14px 0 0;
+  font-size: var(--t-meta);
+  line-height: 1.4;
+  font-weight: 500;
+}
+@media (hover: hover) and (pointer: fine) {
+  .item:hover .itemTitulo a {
+    text-decoration: underline;
+    text-decoration-thickness: 3px;
+    text-underline-offset: 6px;
+  }
+}
+
+/* ───────── Artigo ───────── */
+
+.muro {
+  padding-block: 64px 72px;
+}
+.folhaWrap {
+  --pad: 22px;
+  --corpo: 18px;
+  position: relative;
+  width: 100%;
+  max-width: calc(64ch + 2 * var(--pad));
+  margin-inline: auto;
+  font-size: var(--corpo);
+  filter: drop-shadow(0 14px 22px rgba(0, 0, 0, 0.45));
+}
+.folha {
+  padding: 44px var(--pad) 52px;
+  color: var(--noite);
+}
+.fitaA {
+  width: 96px;
+  height: 28px;
+  top: -12px;
+  left: 14%;
+  rotate: -5deg;
+}
+.fitaB {
+  width: 88px;
+  height: 26px;
+  bottom: -10px;
+  right: 12%;
+  rotate: 4deg;
+}
+.adesivo {
+  display: none;
+}
+
+.texto {
+  font-size: var(--corpo);
+  line-height: 1.65;
+}
+.texto p {
+  margin: 0 0 1.1em;
+  text-wrap: pretty;
+  hyphens: manual;
+  overflow-wrap: break-word;
+}
+.texto h2 {
+  margin: 2.2em 0 0.7em;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--t-h3);
+  line-height: 1.08;
+  letter-spacing: -0.005em;
+  text-wrap: balance;
+}
+.texto > h2:first-child {
+  margin-top: 0;
+}
+.texto h3 {
+  margin: 1.8em 0 0.4em;
+  font-weight: 700;
+  font-size: 1.06em;
+  line-height: 1.35;
+}
+.texto ul {
+  margin: 0 0 1.2em;
+  padding: 0;
+  list-style: none;
+}
+.texto li {
+  position: relative;
+  margin: 0 0 0.6em;
+  padding-left: 28px;
+  text-wrap: pretty;
+  overflow-wrap: break-word;
+}
+.texto li::before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 0.62em;
+  width: 9px;
+  height: 9px;
+  background: var(--noite);
+  rotate: 8deg;
+}
+.texto a {
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+.texto a:focus-visible,
+.saida a:focus-visible {
+  outline: 3px solid var(--noite);
+  outline-offset: 3px;
+}
+
+/* Bloco de saída: o fecho do texto, com a página do serviço. */
+.saida {
+  margin-top: 48px;
+  padding-top: 28px;
+  border-top: 3px solid var(--noite);
+}
+.saidaTitulo {
+  margin: 0 0 12px;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--t-h3);
+  line-height: 1.08;
+  text-wrap: balance;
+}
+.saidaTexto {
+  margin: 0 0 20px;
+  font-size: var(--corpo);
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+.saidaLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 12px 20px;
+  background: var(--noite);
+  color: var(--linho);
+  font-weight: 600;
+  font-size: var(--t-body);
+  line-height: 1.3;
+  text-decoration: none;
+  transition: background-color 160ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.saida .saidaLink:focus-visible {
+  outline: 3px solid var(--noite);
+  outline-offset: 3px;
+}
+@media (hover: hover) {
+  .saidaLink:hover {
+    background: #12263a;
+  }
+}
+
+/* Leia também (no muro escuro). */
+.mais {
+  max-width: calc(64ch + 2 * 22px);
+  margin: 72px auto 0;
+  font-size: 18px;
+  color: var(--linho);
+}
+.maisTitulo {
+  margin: 0 0 8px;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--t-h3);
+  line-height: 1.05;
+}
+.maisLista {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 2px solid var(--linho);
+}
+.maisItem {
+  position: relative;
+  padding: 22px 0 24px;
+  border-bottom: 2px solid var(--linho);
+}
+.maisItem a {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+}
+.maisItem a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.maisItem a:focus-visible {
+  outline: none;
+}
+.maisItem:has(a:focus-visible) {
+  outline: 3px solid var(--linho);
+  outline-offset: 4px;
+}
+.maisNome {
+  display: block;
+  font-family: var(--font-display);
+  font-size: var(--t-h4);
+  line-height: 1.1;
+  text-wrap: balance;
+  transition: color 160ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.maisResumo {
+  display: block;
+  margin-top: 8px;
+  font-size: var(--t-body);
+  line-height: 1.55;
+  max-width: 56ch;
+}
+@media (hover: hover) and (pointer: fine) {
+  .maisItem:hover .maisNome {
+    color: var(--brasa);
+  }
+}
+
+/* ───────── Telas largas ───────── */
+
+@media (min-width: 900px) and (min-height: 501px) {
+  .lista {
+    border-top-width: 3px;
+  }
+  .item {
+    grid-template-columns: 9vw minmax(0, 1fr);
+    column-gap: 2vw;
+    padding: 2.4vw 0 2.8vw;
+    border-bottom-width: 3px;
+  }
+  .num {
+    font-size: max(64px, 6.4vw);
+  }
+  .itemTitulo {
+    font-size: max(32px, 3vw);
+  }
+  .itemResumo {
+    margin-top: 1vw;
+  }
+  .itemMeta {
+    margin-top: 1.2vw;
+  }
+
+  .muro {
+    padding-block: 7vw 8vw;
+  }
+  .folhaWrap {
+    --pad: 3.4vw;
+    --corpo: max(18px, 1.2vw);
+    max-width: calc(64ch + 2 * var(--pad));
+    /* a folha um pouco à esquerda do centro: sobra espaço à direita para o adesivo */
+    margin-left: max(0px, calc((100% - 64ch - 2 * var(--pad)) / 2 - 4vw));
+    margin-right: auto;
+  }
+  .folha {
+    padding: 4vw var(--pad) 4.4vw;
+  }
+  .fitaA {
+    width: 7vw;
+    height: 2vw;
+    top: -0.9vw;
+  }
+  .fitaB {
+    width: 6.4vw;
+    height: 1.9vw;
+    bottom: -0.8vw;
+  }
+  .adesivo {
+    display: block;
+    position: absolute;
+    top: 6vw;
+    left: 100%;
+    width: 10vw;
+    margin-left: 2.4vw;
+    rotate: 8deg;
+    filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.35));
+  }
+  .saida {
+    margin-top: 3.4vw;
+    padding-top: 2vw;
+  }
+  .saidaLink {
+    min-height: max(52px, 3.6vw);
+    padding-inline: max(24px, 2vw);
+  }
+  .mais {
+    --pad: 3.4vw;
+    --corpo: max(18px, 1.2vw);
+    max-width: calc(64ch + 2 * var(--pad));
+    font-size: var(--corpo);
+    margin: 6vw auto 0 max(0px, calc((100% - 64ch - 2 * var(--pad)) / 2 - 4vw));
+  }
+  .maisLista {
+    border-top-width: 3px;
+  }
+  .maisItem {
+    border-bottom-width: 3px;
+  }
+}

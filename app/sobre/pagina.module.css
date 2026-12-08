@@ -1,0 +1,635 @@
+/* Página Sobre: mesma linguagem Cartaz da home (papel rasgado, fita, Chunk + Poppins). */
+
+.h2,
+.h3,
+.servNome,
+.passoNome,
+.pilarNome {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+.h2 {
+  font-size: 40px;
+  line-height: 1;
+}
+.h3 {
+  margin-top: 56px;
+  font-size: 30px;
+  line-height: 1;
+}
+.lead {
+  font-size: var(--t-lead);
+  line-height: 1.5;
+  font-weight: 500;
+}
+.citacao p,
+.pessoa p,
+.passoFolha p,
+.servFolha p,
+.ondeFolha p {
+  margin: 0;
+  font-size: var(--t-body);
+  line-height: 1.6;
+  max-width: 52ch;
+}
+.citacao p + p,
+.pessoa p + p,
+.ondeFolha p + p {
+  margin-top: 14px;
+}
+.citacao .lead,
+.pessoa .lead,
+.ondeFolha .lead {
+  font-size: var(--t-lead);
+  line-height: 1.5;
+}
+.ondeFolha a,
+.voltaHome a {
+  color: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 2px;
+  display: inline-block;
+  min-height: 44px;
+  line-height: 44px;
+}
+
+/* ───────── Por que clareira ───────── */
+.clareira {
+  display: grid;
+  gap: 32px;
+  padding-top: 96px;
+}
+.citacaoWrap {
+  position: relative;
+  filter: drop-shadow(0 12px 16px rgb(0 0 0 / 0.35));
+  rotate: -1deg;
+}
+.citacao {
+  padding: 32px 24px 44px;
+  color: var(--noite);
+}
+.fitaCit {
+  top: -14px;
+  left: -8px;
+  width: 104px;
+  height: 30px;
+  rotate: -26deg;
+}
+.missao {
+  margin: 0;
+  padding: 22px 22px 26px;
+  background-color: var(--brasa);
+  background-image: url("/textures/papel.jpg");
+  background-size: cover;
+  background-blend-mode: multiply;
+  color: var(--noite);
+  clip-path: var(--rasgo);
+  font-size: var(--t-lead);
+  line-height: 1.45;
+  font-weight: 600;
+  rotate: 1deg;
+  max-width: 560px;
+}
+.missao span {
+  display: block;
+  margin-bottom: 8px;
+  font-family: var(--font-display);
+  font-size: var(--t-h4);
+  line-height: 1;
+}
+.adesivoCursor {
+  width: 72px;
+  justify-self: end;
+  rotate: 8deg;
+}
+
+/* ───────── O lobo ───────── */
+.lobo {
+  display: grid;
+  gap: 48px;
+}
+.loboTexto .lead {
+  margin: 20px 0 0;
+  max-width: 44ch;
+}
+.verbos {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+  margin: 28px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.verbo {
+  padding: 14px 24px 16px;
+  background-color: var(--brasa);
+  background-image: url("/textures/papel.jpg");
+  background-size: cover;
+  background-blend-mode: multiply;
+  color: var(--noite);
+  clip-path: var(--rasgo);
+  font-family: var(--font-display);
+  font-size: var(--t-h4);
+  line-height: 1;
+}
+.verbo0 {
+  rotate: -1.5deg;
+}
+.verbo1 {
+  rotate: 1deg;
+  margin-left: 18px;
+}
+.verbo2 {
+  rotate: -0.6deg;
+  margin-left: 6px;
+}
+.postFig {
+  position: relative;
+  width: 72%;
+  margin: 0 0 0 auto;
+  rotate: 2.5deg;
+  filter: drop-shadow(0 14px 18px rgb(0 0 0 / 0.5));
+}
+.post {
+  padding: 10px;
+}
+.post img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.fitaPost {
+  top: -12px;
+  left: 30%;
+  width: 96px;
+  height: 28px;
+  rotate: 5deg;
+}
+.legenda {
+  position: absolute;
+  left: -14px;
+  bottom: -16px;
+  margin: 0;
+  padding: 8px 14px 8px 12px;
+  background: var(--linho);
+  color: var(--noite);
+  font-weight: 600;
+  font-size: var(--t-meta);
+  line-height: 1.25;
+  white-space: nowrap;
+  clip-path: var(--rasgo);
+}
+
+/* ───────── Quem está à frente ───────── */
+.alissonTopo {
+  display: grid;
+  gap: 28px;
+}
+.pessoa {
+  padding: 28px 24px 34px;
+  color: var(--noite);
+  rotate: 0.6deg;
+  filter: none;
+}
+.foto {
+  position: relative;
+  width: 66%;
+  margin: 0 0 0 auto;
+  rotate: 3deg;
+  filter: drop-shadow(0 14px 18px rgb(0 0 0 / 0.3));
+}
+.fotoQuadro {
+  padding: 10px;
+}
+.retrato {
+  position: relative;
+  aspect-ratio: 4 / 5;
+}
+.retrato img {
+  object-fit: cover;
+}
+.fitaFoto {
+  top: -12px;
+  left: 34%;
+  width: 96px;
+  height: 28px;
+  rotate: 6deg;
+}
+.pilares {
+  display: grid;
+  gap: 14px;
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.pilar {
+  position: relative;
+  display: grid;
+  gap: 6px;
+  padding: 20px 24px 22px;
+  color: var(--noite);
+  max-width: 460px;
+}
+.pilarFundo {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-color: var(--brasa);
+  background-image: url("/textures/papel.jpg");
+  background-size: cover;
+  background-blend-mode: multiply;
+  clip-path: var(--rasgo);
+}
+.pilar > :not(.pilarFundo) {
+  position: relative;
+  z-index: 1;
+}
+.pilarNome {
+  font-size: var(--t-h3);
+  line-height: 1;
+}
+.pilarTexto {
+  font-size: var(--t-body);
+  line-height: 1.45;
+  font-weight: 500;
+}
+.pilar0 {
+  rotate: -1.4deg;
+}
+.pilar1 {
+  rotate: 1deg;
+  margin-left: 12px;
+}
+.pilar2 {
+  rotate: -0.6deg;
+}
+
+/* ───────── Método ───────── */
+.metodoLide {
+  margin: 20px 0 0;
+  max-width: 44ch;
+}
+.passos {
+  display: grid;
+  gap: 20px;
+  margin: 36px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.passo {
+  position: relative;
+  padding-top: 12px;
+}
+.passoN {
+  position: absolute;
+  z-index: 0;
+  top: -22px;
+  left: 4px;
+  font-family: var(--font-display);
+  font-size: 88px;
+  line-height: 1;
+  color: var(--noite);
+}
+.passoFolha {
+  position: relative;
+  z-index: 1;
+  padding: 28px 24px 30px;
+  color: var(--noite);
+  filter: none;
+}
+.passoNome {
+  margin-bottom: 8px;
+  font-size: var(--t-h3);
+  line-height: 1;
+}
+.passo0 {
+  margin-right: 14px;
+  rotate: -0.8deg;
+}
+.passo1 {
+  margin-left: 14px;
+  rotate: 0.8deg;
+}
+.passo2 {
+  margin-right: 6px;
+  rotate: -0.4deg;
+}
+
+/* ───────── Serviços ───────── */
+.servList {
+  display: grid;
+  gap: 24px;
+  margin: 32px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.serv {
+  position: relative;
+}
+.servFolha {
+  padding: 30px 24px 30px;
+  color: var(--noite);
+  filter: none;
+}
+.servNome {
+  margin-bottom: 10px;
+  font-size: var(--t-h3);
+  line-height: 1;
+}
+.servLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 14px;
+  color: var(--noite);
+  font-weight: 600;
+  font-size: var(--t-body);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 2px;
+}
+.servLink:focus-visible,
+.ondeFolha a:focus-visible,
+.voltaHome a:focus-visible {
+  outline: 3px solid var(--noite);
+  outline-offset: 3px;
+}
+.serv0 {
+  rotate: -0.8deg;
+  margin-right: 12px;
+}
+.serv1 {
+  rotate: 0.8deg;
+  margin-left: 12px;
+}
+.serv2 {
+  rotate: -0.5deg;
+}
+.fitaServ {
+  top: -12px;
+  left: 40%;
+  width: 92px;
+  height: 26px;
+  rotate: 4deg;
+}
+.voltaHome {
+  margin: 32px 0 0;
+  max-width: 52ch;
+  font-size: var(--t-body);
+  line-height: 1.6;
+}
+
+/* ───────── Onde fica ───────── */
+.ondeGrade {
+  position: relative;
+  margin-top: 28px;
+  max-width: 560px;
+}
+.ondeFolha {
+  padding: 30px 24px 34px;
+  color: var(--noite);
+  rotate: -0.8deg;
+}
+.fitaOnde {
+  top: -12px;
+  left: 12px;
+  width: 100px;
+  height: 28px;
+  rotate: -22deg;
+}
+.adesivoBalao {
+  position: absolute;
+  right: -4px;
+  bottom: -44px;
+  width: 88px;
+  rotate: 7deg;
+}
+.onde {
+  padding-bottom: 104px;
+}
+
+/* ───────── Desktop ───────── */
+@media (min-width: 900px) and (min-height: 501px) {
+  .h2 {
+    font-size: max(48px, 4.6vw);
+  }
+  .h3 {
+    margin-top: 5vw;
+    font-size: max(32px, 2.8vw);
+  }
+  .papel p,
+  .citacao p,
+  .pessoa p,
+  .passoFolha p,
+  .servFolha p,
+  .ondeFolha p {
+    max-width: 50ch;
+  }
+
+  .clareira {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 2vw;
+    row-gap: 3vw;
+    padding-top: 9vw;
+  }
+  .clareira .h2 {
+    grid-column: 1 / 8;
+  }
+  .citacaoWrap {
+    grid-column: 1 / 8;
+    grid-row: 2;
+  }
+  .citacao {
+    padding: 3vw 3vw 3.6vw;
+  }
+  .missao {
+    grid-column: 8 / 13;
+    grid-row: 2;
+    align-self: end;
+    padding: 2vw 2vw 2.4vw;
+    max-width: none;
+    rotate: 1.6deg;
+  }
+  .adesivoCursor {
+    grid-column: 12 / 13;
+    grid-row: 1;
+    width: 6vw;
+    align-self: end;
+  }
+
+  .lobo {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 2vw;
+    align-items: center;
+  }
+  .loboTexto {
+    grid-column: 1 / 8;
+  }
+  .loboTexto .lead {
+    margin-top: 1.6vw;
+  }
+  .verbos {
+    gap: 1vw;
+    margin-top: 2.4vw;
+  }
+  .verbo {
+    padding: 1vw 2vw 1.2vw;
+  }
+  .verbo1 {
+    margin-left: 4vw;
+  }
+  .verbo2 {
+    margin-left: 1.4vw;
+  }
+  .postFig {
+    grid-column: 9 / 13;
+    width: 100%;
+    rotate: 3deg;
+  }
+  .legenda {
+    left: -1.2vw;
+    bottom: -1.2vw;
+  }
+  .fitaPost {
+    width: 8vw;
+    height: 2.2vw;
+    top: -1vw;
+  }
+
+  .alissonTopo {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 2vw;
+    row-gap: 2.4vw;
+    align-items: start;
+  }
+  .alissonTopo .h2 {
+    grid-column: 1 / 13;
+  }
+  .pessoa {
+    grid-column: 1 / 8;
+    padding: 2.6vw 3vw 3vw;
+  }
+  .foto {
+    grid-column: 9 / 13;
+    grid-row: 2;
+    width: 100%;
+    margin: -1vw 0 0;
+  }
+  .fitaFoto {
+    width: 8vw;
+    height: 2.2vw;
+    top: -1vw;
+  }
+  .pilares {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2vw;
+    margin-top: 1.6vw;
+  }
+  .pilar {
+    max-width: none;
+    padding: 1.8vw 2vw 2vw;
+  }
+  .pilar1 {
+    margin: 2vw 0 0;
+  }
+  .pilar2 {
+    margin: -0.6vw 0 0;
+  }
+
+  .metodoLide {
+    margin-top: 1.6vw;
+  }
+  .passos {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2.4vw;
+    margin-top: 4vw;
+    align-items: start;
+  }
+  .passoN {
+    font-size: 9vw;
+    top: -4vw;
+  }
+  .passo {
+    padding-top: 2vw;
+  }
+  .passoFolha {
+    padding: 2.4vw 2vw 2.6vw;
+  }
+  .passo0,
+  .passo1,
+  .passo2 {
+    margin: 0;
+  }
+  .passo1 {
+    margin-top: 3vw;
+  }
+  .passo2 {
+    margin-top: 1vw;
+  }
+
+  .servList {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 2vw;
+    row-gap: 2vw;
+    margin-top: 3vw;
+    align-items: start;
+  }
+  .serv0 {
+    grid-column: 1 / 6;
+    margin: 0;
+  }
+  .serv1 {
+    grid-column: 6 / 10;
+    margin: 4vw 0 0;
+  }
+  .serv2 {
+    grid-column: 8 / 13;
+    grid-row: 2;
+    margin: -1vw 0 0;
+  }
+  .servFolha {
+    padding: 2.4vw 2.4vw 2.4vw;
+  }
+  .fitaServ {
+    width: 7vw;
+    height: 2vw;
+    top: -0.9vw;
+  }
+  .voltaHome {
+    margin-top: 3vw;
+  }
+
+  .ondeGrade {
+    max-width: none;
+    width: 52%;
+    margin-top: 3vw;
+  }
+  .ondeFolha {
+    padding: 2.6vw 3vw 3vw;
+  }
+  .fitaOnde {
+    width: 8vw;
+    height: 2.2vw;
+    top: -1vw;
+  }
+  .adesivoBalao {
+    width: 8vw;
+    right: -4vw;
+    bottom: -3vw;
+  }
+  .onde {
+    padding-bottom: 8vw;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .servLink,
+  .ondeFolha a {
+    transition: none;
+  }
+}

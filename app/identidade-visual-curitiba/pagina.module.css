@@ -1,0 +1,881 @@
+/* Página /identidade-visual-curitiba. Usa os tokens de globals.css e as variáveis da casca (--m2, --t-*).
+   Celular primeiro; a colagem larga começa em 900px (medidas em vw, como a home). */
+
+/* ───────── títulos ───────── */
+
+.h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 40px;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+.h3 {
+  margin: 0 0 8px;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--t-h4);
+  line-height: 1.1;
+  letter-spacing: -0.005em;
+  text-wrap: balance;
+}
+.sombra {
+  position: relative;
+  filter: drop-shadow(0 10px 14px rgba(0, 14, 28, 0.3));
+}
+
+/* ───────── 1. o que é ───────── */
+
+.oque {
+  display: grid;
+  gap: 32px;
+}
+.oqueTexto p {
+  margin: 0 0 16px;
+  max-width: 56ch;
+  font-size: var(--t-lead);
+  line-height: 1.65;
+  font-weight: 500;
+  text-wrap: pretty;
+}
+.oqueFrase {
+  position: relative;
+  z-index: 1;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0;
+  padding: 20px 32px;
+  background: var(--noite);
+  color: var(--linho);
+  clip-path: var(--rasgo);
+  rotate: -2deg;
+  font-family: var(--font-display);
+  font-size: var(--t-h3);
+  line-height: 1.1;
+  text-wrap: balance;
+}
+.oqueBalao[aria-hidden] {
+  display: none;
+}
+
+/* ───────── 2. o que inclui ───────── */
+
+.incluiTopo {
+  position: relative;
+}
+.incluiLide {
+  margin: 20px 0 0;
+  max-width: 46ch;
+  font-size: var(--t-lead);
+  line-height: 1.55;
+  font-weight: 500;
+}
+.incluiBezier[aria-hidden] {
+  display: none;
+}
+.entregas {
+  margin: 36px 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 2px solid rgb(249 236 225 / 0.4);
+}
+.entrega {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr);
+  column-gap: 12px;
+  align-items: start;
+  padding: 22px 0 24px;
+  border-bottom: 2px solid rgb(249 236 225 / 0.4);
+}
+.entregaN {
+  font-family: var(--font-display);
+  font-size: var(--t-h3);
+  line-height: 1;
+  color: var(--brasa);
+}
+.entrega .h3 {
+  color: var(--linho);
+}
+.entrega p {
+  margin: 0;
+  max-width: 50ch;
+  font-size: var(--t-body);
+  line-height: 1.6;
+  color: rgb(249 236 225 / 0.92);
+}
+
+/* ───────── 3. a identidade da agência, peça por peça ───────── */
+
+.praticaLide {
+  margin: 20px 0 0;
+  max-width: 60ch;
+  font-size: var(--t-lead);
+  line-height: 1.6;
+  font-weight: 500;
+  text-wrap: pretty;
+}
+.colagem {
+  display: grid;
+  gap: 64px;
+  margin-top: 48px;
+}
+.peca > p {
+  margin: 0;
+  max-width: 52ch;
+  font-size: var(--t-body);
+  line-height: 1.6;
+}
+.peca .h3 {
+  margin-top: 24px;
+}
+
+/* símbolo */
+.pSimbolo {
+  position: relative;
+}
+.simboloFolha {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  background: var(--noite);
+  clip-path: var(--rasgo);
+  rotate: -1.6deg;
+}
+.simboloImg {
+  width: 66%;
+}
+.fitaSimbolo {
+  width: 96px;
+  height: 28px;
+  top: -10px;
+  left: 14%;
+  rotate: -5deg;
+}
+
+/* logotipo */
+.logos {
+  position: relative;
+  filter: drop-shadow(0 10px 14px rgba(0, 14, 28, 0.3));
+}
+.logoH {
+  padding: 10% 9%;
+  rotate: 1deg;
+}
+.logoHImg {
+  width: 100%;
+}
+.logoV {
+  position: relative;
+  z-index: 1;
+  width: 44%;
+  margin: -14% 4% 0 auto;
+  padding: 8%;
+  background: var(--noite);
+  clip-path: var(--rasgo);
+  rotate: -3deg;
+}
+.logoVImg {
+  width: 100%;
+}
+
+/* paleta */
+.cores {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 20px 0 24px;
+  padding: 0;
+  list-style: none;
+  filter: drop-shadow(0 10px 14px rgba(0, 14, 28, 0.3));
+}
+.cor {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 132px;
+  padding: 18px 16px;
+  clip-path: var(--rasgo);
+}
+.cor:nth-child(odd) {
+  rotate: -1.2deg;
+}
+.cor:nth-child(even) {
+  rotate: 1deg;
+}
+.cor:nth-child(4) {
+  box-shadow: inset 0 0 0 3px var(--noite);
+}
+.corNome {
+  font-family: var(--font-display);
+  font-size: var(--t-h4);
+  line-height: 1;
+}
+.corHex {
+  margin-top: 6px;
+  font-weight: 600;
+  font-size: var(--t-body);
+  font-variant-numeric: tabular-nums;
+}
+.corPapel {
+  margin-top: 2px;
+  font-size: var(--t-meta);
+}
+
+/* tipografia */
+.tipoFolha {
+  padding: 28px 24px 32px;
+  background-color: var(--floresta);
+  background-image: url("/textures/papel.jpg");
+  background-size: cover;
+  background-blend-mode: multiply;
+  color: var(--linho);
+  clip-path: var(--rasgo);
+  rotate: 1.2deg;
+}
+.tipoChunk {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 112px;
+  line-height: 0.8;
+}
+.tipoChunkNome {
+  margin: 16px 0 20px;
+  font-family: var(--font-display);
+  font-size: var(--t-h3);
+  line-height: 1;
+}
+.tipoPoppins {
+  margin: 0;
+  max-width: 30ch;
+  font-family: var(--font-body);
+  font-size: var(--t-lead);
+  line-height: 1.5;
+  font-weight: 400;
+}
+
+/* elementos de apoio */
+.apoioFaixa {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-around;
+  gap: 16px 20px;
+  padding: 28px 24px;
+  background: var(--noite);
+  clip-path: var(--rasgo);
+  rotate: -1deg;
+}
+.apoioCursor {
+  width: 56px;
+  rotate: -12deg;
+}
+.apoioBalao {
+  width: 96px;
+  rotate: 4deg;
+}
+.apoioBezier {
+  width: 72px;
+  rotate: 10deg;
+}
+.apoioSelo {
+  width: 88px;
+  rotate: -6deg;
+}
+
+/* aplicações */
+.apps {
+  display: grid;
+  gap: 40px;
+  margin-top: 32px;
+}
+.apps figure {
+  position: relative;
+  margin: 0;
+}
+.appPapel {
+  padding: 10px;
+}
+.appPapel img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.apps figcaption {
+  margin-top: 12px;
+  font-size: var(--t-meta);
+  line-height: 1.4;
+}
+.appGarrafa {
+  width: 74%;
+  rotate: -1.6deg;
+}
+.appFone {
+  rotate: 1deg;
+}
+.appCaneca {
+  width: 80%;
+  margin-left: auto;
+  rotate: -1deg;
+}
+.fitaApp1,
+.fitaApp2,
+.fitaApp3 {
+  width: 92px;
+  height: 26px;
+  top: -12px;
+  left: 50%;
+  translate: -50% 0;
+}
+.fitaApp1 {
+  rotate: -4deg;
+}
+.fitaApp2 {
+  rotate: 3deg;
+}
+.fitaApp3 {
+  rotate: -2deg;
+}
+
+/* ───────── 4. como funciona ───────── */
+
+.comoLide {
+  margin: 20px 0 0;
+  max-width: 48ch;
+  font-size: var(--t-lead);
+  line-height: 1.55;
+  font-weight: 500;
+}
+.passos {
+  display: grid;
+  gap: 32px;
+  margin: 44px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.passo {
+  filter: drop-shadow(0 12px 16px rgba(0, 14, 28, 0.4));
+}
+.passoFolha {
+  padding: 28px 24px 32px;
+  background-color: var(--linho);
+  background-image: url("/textures/papel.jpg");
+  background-size: cover;
+  background-blend-mode: multiply;
+  color: var(--noite);
+  clip-path: var(--rasgo);
+}
+.passoFolha p {
+  margin: 0;
+  max-width: 40ch;
+  font-size: var(--t-body);
+  line-height: 1.6;
+}
+.passoN {
+  display: block;
+  margin-bottom: 12px;
+  font-family: var(--font-display);
+  font-size: 72px;
+  line-height: 0.85;
+  color: var(--floresta);
+}
+.passo1 {
+  width: 90%;
+  rotate: -1.4deg;
+}
+.passo2 {
+  width: 92%;
+  margin-left: auto;
+  rotate: 1.2deg;
+}
+.passo3 {
+  width: 96%;
+  rotate: -0.6deg;
+}
+
+/* ───────── 5. sinais ───────── */
+
+.sinaisLide {
+  margin: 20px 0 0;
+  max-width: 46ch;
+  font-size: var(--t-lead);
+  line-height: 1.55;
+  font-weight: 500;
+}
+.sinaisLista {
+  display: grid;
+  gap: 12px;
+  margin: 36px 0 0;
+  padding: 0;
+  list-style: none;
+  filter: drop-shadow(0 8px 12px rgba(0, 14, 28, 0.28));
+}
+.sinal {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr);
+  column-gap: 16px;
+  align-items: center;
+  min-height: 72px;
+  padding: 18px 28px 18px 24px;
+  background: var(--noite);
+  color: var(--linho);
+  clip-path: var(--rasgo);
+  font-size: var(--t-lead);
+  line-height: 1.4;
+  font-weight: 500;
+  text-wrap: pretty;
+}
+.sinal:nth-child(odd) {
+  rotate: -0.7deg;
+}
+.sinal:nth-child(even) {
+  rotate: 0.6deg;
+  margin-left: 4%;
+}
+.sinalMarca {
+  width: 14px;
+  height: 14px;
+  background: var(--brasa);
+  rotate: 45deg;
+}
+.sinaisFecho {
+  margin: 32px 0 0;
+  max-width: 48ch;
+  font-size: var(--t-lead);
+  line-height: 1.55;
+  font-weight: 600;
+}
+
+/* ───────── 6. depois da identidade ───────── */
+
+.depoisLide {
+  margin: 20px 0 0;
+  max-width: 48ch;
+  font-size: var(--t-lead);
+  line-height: 1.55;
+  font-weight: 500;
+}
+.depoisFolhas {
+  display: grid;
+  gap: 32px;
+  margin-top: 44px;
+}
+.depoisFolha {
+  position: relative;
+  padding: 28px 24px 32px;
+  background-color: var(--linho);
+  background-image: url("/textures/papel.jpg");
+  background-size: cover;
+  background-blend-mode: multiply;
+  color: var(--noite);
+  clip-path: var(--rasgo);
+}
+.depoisFolha p {
+  margin: 12px 0 0;
+  max-width: 40ch;
+  font-size: var(--t-body);
+  line-height: 1.6;
+}
+.depoisA {
+  rotate: -1.2deg;
+}
+.depoisB {
+  width: 92%;
+  margin-left: auto;
+  rotate: 1deg;
+}
+.depoisT {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--t-h3);
+  line-height: 1.1;
+  text-wrap: balance;
+}
+.depoisLink {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 6px;
+}
+/* O link inteiro vira a folha: alvo grande de toque. */
+.depoisLink::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.depoisLink:focus-visible {
+  outline: 3px solid var(--noite);
+  outline-offset: 4px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .depoisLink:hover {
+    text-decoration-color: var(--brasa);
+  }
+}
+.depoisRodape {
+  margin: 40px 0 0;
+  font-size: var(--t-lead);
+  line-height: 1.6;
+}
+.linkClaro {
+  color: var(--linho);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+}
+.linkClaro:focus-visible {
+  outline: 3px solid var(--linho);
+  outline-offset: 3px;
+}
+
+/* ───────── tablet ───────── */
+
+@media (min-width: 600px) {
+  .h2 {
+    font-size: 56px;
+  }
+  .cores {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .apoioBalao {
+    width: 120px;
+  }
+  .apoioCursor {
+    width: 70px;
+  }
+  .apoioBezier {
+    width: 90px;
+  }
+  .apoioSelo {
+    width: 110px;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 500px) {
+  .colagem {
+    gap: 48px;
+  }
+}
+
+/* ───────── telas largas ───────── */
+
+@media (min-width: 900px) and (min-height: 501px) {
+  .h2 {
+    font-size: max(48px, 4.4vw);
+  }
+  .peca .h3 {
+    margin-top: 1.6vw;
+  }
+
+  /* 1. o que é */
+  .oque {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 2vw;
+    row-gap: 3vw;
+    align-items: start;
+  }
+  .oque .h2 {
+    grid-column: 1 / 6;
+    grid-row: 1;
+  }
+  .oqueTexto {
+    grid-column: 6 / 13;
+    grid-row: 1 / 3;
+    padding-top: 0.6vw;
+  }
+  .oqueFrase {
+    grid-column: 1 / 6;
+    grid-row: 2;
+    padding: 1.6vw 2.4vw;
+    rotate: -2.4deg;
+  }
+  .oqueBalao[aria-hidden] {
+    display: block;
+    position: absolute;
+    left: 31vw;
+    bottom: 7vw;
+    width: 7vw;
+    rotate: 10deg;
+    filter: drop-shadow(0 0.4vw 0.5vw rgb(0 14 28 / 0.28));
+  }
+
+  /* 2. inclui */
+  .inclui {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 2vw;
+    align-items: start;
+  }
+  .incluiTopo {
+    grid-column: 1 / 6;
+    position: sticky;
+    top: 5vw;
+  }
+  .incluiLide {
+    margin-top: 1.6vw;
+  }
+  .incluiBezier[aria-hidden] {
+    display: block;
+    width: 9vw;
+    margin: 3vw 0 0 2vw;
+    rotate: 8deg;
+  }
+  .entregas {
+    grid-column: 6 / 13;
+    margin-top: 0.4vw;
+    border-top-width: 3px;
+  }
+  .entrega {
+    grid-template-columns: 5vw minmax(0, 1fr);
+    column-gap: 1.2vw;
+    padding: 1.7vw 0 1.9vw;
+    border-bottom-width: 3px;
+  }
+
+  /* 3. peça por peça */
+  .praticaTopo {
+    max-width: 62vw;
+  }
+  .praticaLide {
+    margin-top: 1.6vw;
+  }
+  .colagem {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 2vw;
+    row-gap: 7vw;
+    align-items: start;
+    margin-top: 5vw;
+  }
+  .pSimbolo {
+    grid-column: 1 / 5;
+  }
+  .fitaSimbolo {
+    width: 7vw;
+    height: 2vw;
+    top: -0.8vw;
+  }
+  .pLogo {
+    grid-column: 5 / 13;
+    margin-top: 5vw;
+  }
+  .logos {
+    width: 82%;
+    margin-left: 4%;
+  }
+  .logoV {
+    width: 34%;
+    margin-right: -14%;
+  }
+  .pPaleta {
+    grid-column: 1 / 13;
+  }
+  .cores {
+    display: flex;
+    align-items: flex-end;
+    gap: 1.2vw;
+    margin: 1.6vw 0 2vw;
+  }
+  .cor {
+    min-height: 0;
+    padding: 1.6vw 1.5vw;
+  }
+  .cor:nth-child(1) {
+    flex: 3;
+    height: 15vw;
+  }
+  .cor:nth-child(2) {
+    flex: 2.4;
+    height: 11.5vw;
+  }
+  .cor:nth-child(3) {
+    flex: 2.4;
+    height: 13.5vw;
+  }
+  .cor:nth-child(4) {
+    flex: 1.8;
+    height: 10vw;
+  }
+  .pPaleta > p {
+    max-width: 56ch;
+  }
+  .pTipo {
+    grid-column: 1 / 7;
+  }
+  .tipoFolha {
+    padding: 2.4vw 2.4vw 2.8vw;
+  }
+  .tipoChunk {
+    font-size: 11vw;
+  }
+  .tipoChunkNome {
+    margin: 1.2vw 0 1.4vw;
+  }
+  .pApoio {
+    grid-column: 7 / 13;
+    margin-top: 5vw;
+  }
+  .apoioFaixa {
+    gap: 1.4vw 2vw;
+    padding: 2.4vw 2vw;
+  }
+  .apoioCursor {
+    width: 5vw;
+  }
+  .apoioBalao {
+    width: 8.4vw;
+  }
+  .apoioBezier {
+    width: 6.4vw;
+  }
+  .apoioSelo {
+    width: 7.6vw;
+  }
+  .pApps {
+    grid-column: 1 / 13;
+  }
+  .pApps > p {
+    max-width: 58ch;
+  }
+  .apps {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 2vw;
+    align-items: start;
+    margin-top: 3vw;
+  }
+  .appGarrafa {
+    grid-column: 1 / 5;
+    width: auto;
+    margin: 0 2vw 0 0;
+  }
+  .appFone {
+    grid-column: 5 / 10;
+    margin-top: 7vw;
+  }
+  .appCaneca {
+    grid-column: 10 / 13;
+    width: auto;
+    margin: 2vw 0 0;
+  }
+  .appPapel {
+    padding: 0.8vw;
+  }
+  .apps figcaption {
+    margin-top: 0.8vw;
+  }
+  .fitaApp1,
+  .fitaApp2,
+  .fitaApp3 {
+    width: 6.4vw;
+    height: 1.9vw;
+    top: -0.9vw;
+  }
+
+  /* 4. como funciona */
+  .comoTopo {
+    max-width: 56vw;
+  }
+  .comoLide {
+    margin-top: 1.6vw;
+  }
+  .passos {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 2vw;
+    align-items: start;
+    margin-top: 5vw;
+  }
+  .passoFolha {
+    padding: 2.4vw 2.2vw 2.8vw;
+  }
+  .passoN {
+    margin-bottom: 1vw;
+    font-size: 6.4vw;
+  }
+  .passo1 {
+    grid-column: 1 / 5;
+    width: auto;
+    margin: 0;
+  }
+  .passo2 {
+    grid-column: 5 / 9;
+    width: auto;
+    margin: 5vw 0 0;
+  }
+  .passo3 {
+    grid-column: 9 / 13;
+    width: auto;
+    margin: 10vw 0 0;
+  }
+
+  /* 5. sinais */
+  .sinais {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 2vw;
+    align-items: start;
+  }
+  .sinaisTopo {
+    grid-column: 1 / 6;
+    position: sticky;
+    top: 5vw;
+  }
+  .sinaisLide {
+    margin-top: 1.6vw;
+  }
+  .sinaisLista {
+    grid-column: 6 / 13;
+    gap: 0.9vw;
+    margin-top: 0.6vw;
+  }
+  .sinal {
+    grid-template-columns: 1.4vw minmax(0, 1fr);
+    column-gap: 1.4vw;
+    min-height: max(72px, 5.6vw);
+    padding: 1.4vw 2.4vw 1.4vw 2vw;
+  }
+  .sinalMarca {
+    width: max(14px, 1vw);
+    height: max(14px, 1vw);
+  }
+  .sinaisFecho {
+    grid-column: 6 / 13;
+    margin-top: 2.4vw;
+  }
+
+  /* 6. depois */
+  .depoisFolhas {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 2vw;
+    align-items: start;
+    margin-top: 5vw;
+  }
+  .depoisFolha {
+    padding: 2.6vw 2.6vw 3vw;
+  }
+  .depoisA {
+    grid-column: 1 / 7;
+  }
+  .depoisB {
+    grid-column: 7 / 12;
+    width: auto;
+    margin: 5vw 0 0;
+  }
+  .depoisRodape {
+    margin-top: 4vw;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .depoisLink {
+    transition: none;
+  }
+}
+
+/* O primeiro título de cada peça fica rente ao topo. */
+.pPaleta > .h3,
+.pApps > .h3 {
+  margin-top: 0;
+}

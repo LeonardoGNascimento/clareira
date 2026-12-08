@@ -1,0 +1,694 @@
+/* Gestão de redes sociais: colagem de folhas rasgadas, fita e Chunk + Poppins, como a home.
+   Usa as variáveis da casca (--m2, --t-*) e os tokens de globals.css. Celular primeiro. */
+
+/* ───────── tipografia comum ───────── */
+
+.h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 34px;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+  color: var(--noite);
+}
+.h2Claro {
+  color: var(--linho);
+}
+.h3 {
+  margin: 0 0 12px;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--t-h4);
+  line-height: 1.05;
+  letter-spacing: -0.005em;
+  text-wrap: balance;
+  color: var(--noite);
+}
+.h3Claro {
+  color: var(--linho);
+}
+.corpo,
+.corpoClaro {
+  margin: 0 0 16px;
+  font-size: var(--t-body);
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+.corpo {
+  color: var(--noite);
+}
+.corpoClaro {
+  color: var(--linho);
+}
+
+.link,
+.linkClaro {
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+.link {
+  color: var(--noite);
+  text-decoration-color: var(--brasa);
+}
+.linkClaro {
+  color: var(--linho);
+  text-decoration-color: var(--linho);
+}
+.link:focus-visible {
+  outline: 3px solid var(--noite);
+  outline-offset: 3px;
+}
+.linkClaro:focus-visible {
+  outline: 3px solid var(--linho);
+  outline-offset: 3px;
+}
+
+/* ───────── o que é ───────── */
+
+.introGrade {
+  position: relative;
+  display: grid;
+  gap: 32px;
+}
+.introH {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 36px;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+  color: var(--linho);
+}
+.introTexto p {
+  margin: 0 0 16px;
+  max-width: 56ch;
+  font-size: var(--t-body);
+  line-height: 1.65;
+  color: var(--linho);
+}
+.introTexto strong {
+  font-weight: 600;
+}
+.introBalao {
+  width: 72px;
+  rotate: 8deg;
+}
+
+/* ───────── dores ───────── */
+
+.doresTopo {
+  max-width: 60ch;
+}
+.doresLide {
+  margin: 16px 0 0;
+  font-size: var(--t-lead);
+  line-height: 1.5;
+  font-weight: 500;
+  color: var(--noite);
+}
+.doresLista {
+  list-style: none;
+  margin: 48px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 40px;
+}
+.dor {
+  position: relative;
+  width: 94%;
+  filter: drop-shadow(0 10px 14px rgba(0, 14, 28, 0.22));
+}
+.dor_a {
+  rotate: -1deg;
+}
+.dor_b {
+  margin-left: auto;
+  rotate: 0.9deg;
+}
+.dor_c {
+  rotate: 0.6deg;
+}
+.dor_d {
+  margin-left: auto;
+  rotate: -0.8deg;
+}
+.dorFolha {
+  --papel: #fffdf9;
+  position: relative;
+  padding: 40px 24px 32px;
+}
+.dorLetra {
+  position: absolute;
+  top: 4px;
+  right: 16px;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 88px;
+  line-height: 1;
+  color: var(--brasa);
+  pointer-events: none;
+  user-select: none;
+}
+.dorTrava {
+  margin: 0 0 12px;
+  max-width: 70%;
+  font-size: var(--t-meta);
+  line-height: 1.35;
+  font-weight: 600;
+  color: var(--floresta);
+}
+.dorFitaTopo {
+  top: -14px;
+  left: 18%;
+  width: 96px;
+  height: 28px;
+  rotate: -4deg;
+}
+
+/* ───────── incluído ───────── */
+
+.incluiGrade {
+  display: grid;
+  gap: 40px;
+}
+.incluiLide {
+  margin: 16px 0 0;
+  max-width: 44ch;
+  font-size: var(--t-lead);
+  line-height: 1.5;
+  font-weight: 500;
+  color: var(--linho);
+}
+.quoteWrap {
+  position: relative;
+  margin: 32px 0 0;
+  max-width: 420px;
+  rotate: -1.5deg;
+  filter: drop-shadow(0 10px 14px rgba(0, 14, 28, 0.35));
+}
+.quote {
+  --papel: #fffdf9;
+  padding: 32px 24px 24px;
+}
+.quote blockquote {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--t-h3);
+  line-height: 1.05;
+  color: var(--noite);
+}
+.quote figcaption {
+  margin-top: 16px;
+  font-size: var(--t-meta);
+  line-height: 1.4;
+  color: var(--noite);
+}
+.quoteFita {
+  top: -12px;
+  left: 30%;
+  width: 90px;
+  height: 26px;
+  rotate: 3deg;
+}
+.entregas {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 20px;
+  counter-reset: e;
+}
+.entrega {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: 52px 1fr;
+  column-gap: 8px;
+  padding: 28px 20px 28px 16px;
+}
+.entregaFundo {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--noite);
+  clip-path: var(--rasgo);
+}
+.entregaNum {
+  grid-row: 1 / span 2;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 36px;
+  line-height: 1;
+  color: var(--brasa);
+}
+.entregaT {
+  margin: 0 0 8px;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--t-h4);
+  line-height: 1.05;
+  color: var(--linho);
+}
+.entregaD {
+  margin: 0;
+  font-size: var(--t-body);
+  line-height: 1.6;
+  color: var(--linho);
+}
+
+/* ───────── como funciona ───────── */
+
+.comoLide {
+  margin: 16px 0 0;
+  max-width: 44ch;
+  font-size: var(--t-lead);
+  line-height: 1.5;
+  font-weight: 500;
+  color: var(--linho);
+}
+.passos {
+  position: relative;
+  list-style: none;
+  margin: 48px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 40px;
+}
+.passos::before {
+  content: "";
+  position: absolute;
+  left: 27px;
+  top: 8px;
+  bottom: 8px;
+  width: 3px;
+  background: var(--brasa);
+}
+.passo {
+  position: relative;
+  display: grid;
+  grid-template-columns: 56px 1fr;
+  column-gap: 16px;
+  row-gap: 16px;
+}
+.passoNum {
+  position: relative;
+  z-index: 1;
+  align-self: start;
+  padding-bottom: 4px;
+  background: var(--noite);
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 40px;
+  line-height: 1;
+  text-align: center;
+  color: var(--brasa);
+}
+.passoTexto {
+  max-width: 52ch;
+}
+.passoRecebe {
+  --papel: var(--linho);
+  grid-column: 2;
+  margin: 0;
+  padding: 20px 20px 18px;
+  font-size: var(--t-body);
+  line-height: 1.5;
+  font-weight: 600;
+  color: var(--noite);
+}
+.passo_0 .passoRecebe {
+  rotate: -0.8deg;
+}
+.passo_1 .passoRecebe {
+  rotate: 0.6deg;
+}
+.passo_2 .passoRecebe {
+  rotate: -0.5deg;
+}
+.passo_3 .passoRecebe {
+  rotate: 0.9deg;
+}
+
+/* ───────── feed ───────── */
+
+.feedGrade {
+  display: grid;
+  gap: 40px;
+}
+.feedTexto {
+  position: relative;
+  max-width: 54ch;
+}
+.feedTexto .corpo {
+  margin-top: 16px;
+}
+.notaWrap {
+  position: relative;
+  width: fit-content;
+  max-width: 100%;
+  margin-top: 24px;
+  rotate: 1deg;
+  filter: drop-shadow(0 8px 12px rgba(0, 14, 28, 0.2));
+}
+.nota {
+  --papel: #fffdf9;
+  padding: 24px 24px 20px;
+}
+.nota p {
+  margin: 0;
+  max-width: 30ch;
+  font-size: var(--t-body);
+  line-height: 1.45;
+  font-weight: 600;
+  color: var(--noite);
+}
+.notaFita {
+  top: -12px;
+  right: 16%;
+  width: 80px;
+  height: 24px;
+  rotate: 5deg;
+}
+.peca {
+  position: relative;
+  margin: 0;
+}
+.peca_a {
+  width: 82%;
+  rotate: -1.5deg;
+}
+.peca_b {
+  width: 64%;
+  margin-left: 8%;
+  rotate: 1.2deg;
+}
+.peca_c {
+  width: 50%;
+  margin-left: auto;
+  rotate: -0.8deg;
+}
+.pecaFoto {
+  --papel: #fffdf9;
+  padding: 3.5% 3.5% 3.5%;
+  filter: none;
+}
+.peca {
+  filter: drop-shadow(0 10px 14px rgba(0, 14, 28, 0.25));
+}
+.pecaFoto img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.pecaFita {
+  top: -12px;
+  left: 28%;
+  width: 84px;
+  height: 26px;
+  rotate: -3deg;
+}
+.legenda {
+  margin-top: 14px;
+  max-width: 30ch;
+  font-size: var(--t-meta);
+  line-height: 1.4;
+  color: var(--noite);
+}
+
+/* ───────── por onde começar ───────── */
+
+.comecaLide {
+  margin: 16px 0 0;
+  max-width: 54ch;
+  font-size: var(--t-lead);
+  line-height: 1.5;
+  font-weight: 500;
+  color: var(--linho);
+}
+.caminhos {
+  list-style: none;
+  margin: 48px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 28px;
+}
+.caminho {
+  --papel: #fffdf9;
+  padding: 32px 24px 16px;
+}
+.caminhos > .caminho:nth-child(1) {
+  rotate: -0.8deg;
+}
+.caminhos > .caminho:nth-child(2) {
+  rotate: 0.7deg;
+}
+.caminhoSimples {
+  padding: 8px 4px 0;
+  max-width: 40ch;
+}
+.caminhoSimples .corpoClaro {
+  margin-bottom: 24px;
+}
+
+/* ───────── celular, com teto ───────── */
+
+@media (min-width: 600px) {
+  .dor {
+    width: 78%;
+  }
+  .peca_a {
+    width: 62%;
+  }
+  .peca_b {
+    width: 48%;
+  }
+  .peca_c {
+    width: 38%;
+  }
+  .h2 {
+    font-size: 44px;
+  }
+  .introH {
+    font-size: 48px;
+  }
+}
+
+/* ───────── desktop (medidas em vw, como a home) ───────── */
+
+@media (min-width: 900px) and (min-height: 501px) {
+  .h2 {
+    font-size: max(40px, 3.8vw);
+  }
+  .h3 {
+    margin-bottom: 0.8vw;
+  }
+  .corpo,
+  .corpoClaro {
+    margin-bottom: 1.2vw;
+  }
+
+  .introGrade {
+    grid-template-columns: 6fr 5fr;
+    column-gap: 7vw;
+    align-items: start;
+    padding-block: 3vw 2vw;
+  }
+  .introH {
+    font-size: max(40px, 4.6vw);
+  }
+  .introTexto {
+    padding-top: 0.8vw;
+  }
+  .introTexto p {
+    margin-bottom: 1.4vw;
+  }
+  .introBalao {
+    position: absolute;
+    right: 0;
+    bottom: -2.5vw;
+    width: 7vw;
+  }
+
+  .doresTopo {
+    max-width: 52vw;
+    padding-top: 2vw;
+  }
+  .doresLista {
+    grid-template-columns: repeat(12, 1fr);
+    column-gap: 2.4vw;
+    row-gap: 3vw;
+    margin-top: 4vw;
+    align-items: start;
+  }
+  .dor {
+    width: auto;
+    margin: 0;
+  }
+  .dor_a {
+    grid-column: 1 / span 6;
+  }
+  .dor_b {
+    grid-column: 8 / span 5;
+    margin-top: 7vw;
+  }
+  .dor_c {
+    grid-column: 2 / span 5;
+    margin-top: -3vw;
+  }
+  .dor_d {
+    grid-column: 7 / span 6;
+    margin-top: 3vw;
+  }
+  .dorFolha {
+    padding: 3vw 2.6vw 2.4vw;
+  }
+  .dorLetra {
+    top: 0.2vw;
+    right: 1.6vw;
+    font-size: max(88px, 8vw);
+  }
+  .dorFitaTopo {
+    top: -1.2vw;
+    width: 8vw;
+    height: 2.2vw;
+  }
+
+  .incluiGrade {
+    grid-template-columns: 5fr 7fr;
+    column-gap: 6vw;
+    align-items: start;
+    padding-block: 2vw;
+  }
+  .incluiLado {
+    position: sticky;
+    top: 8vw;
+  }
+  .quoteWrap {
+    margin-top: 3vw;
+    max-width: 26vw;
+  }
+  .quote {
+    padding: 2.6vw 2.2vw 2vw;
+  }
+  .quoteFita {
+    top: -1vw;
+    width: 7vw;
+    height: 2vw;
+  }
+  .entregas {
+    gap: 1.4vw;
+  }
+  .entrega {
+    grid-template-columns: 5vw 1fr;
+    column-gap: 1vw;
+    padding: 2.2vw 2.6vw 2.2vw 1.6vw;
+  }
+  .entrega:nth-child(odd) {
+    margin-right: 5vw;
+  }
+  .entrega:nth-child(even) {
+    margin-left: 5vw;
+  }
+  .entregaNum {
+    font-size: max(40px, 3.6vw);
+  }
+
+  .como .h2 {
+    max-width: 18ch;
+  }
+  .passos {
+    margin-top: 4vw;
+    gap: 3.4vw;
+  }
+  .passos::before {
+    left: 3.5vw;
+  }
+  .passo {
+    grid-template-columns: 7vw minmax(0, 1fr) 24vw;
+    column-gap: 2.4vw;
+    align-items: start;
+  }
+  .passoNum {
+    font-size: max(48px, 4.6vw);
+  }
+  .passoRecebe {
+    grid-column: 3;
+    padding: 1.6vw 1.6vw 1.4vw;
+    margin-top: 0.6vw;
+  }
+
+  .feedGrade {
+    grid-template-columns: 5fr 4fr 3fr;
+    grid-template-rows: auto auto;
+    column-gap: 3vw;
+    row-gap: 3vw;
+    align-items: start;
+  }
+  .feedTexto {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .peca_a {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    width: auto;
+    margin: 0;
+  }
+  .peca_b {
+    grid-column: 3;
+    grid-row: 1 / span 2;
+    width: auto;
+    margin: 7vw 0 0;
+  }
+  .peca_c {
+    grid-column: 1;
+    grid-row: 2;
+    width: 62%;
+    margin: 0 0 0 12%;
+  }
+  .pecaFita {
+    top: -1vw;
+    width: 7vw;
+    height: 2.1vw;
+  }
+  .notaWrap {
+    margin-top: 2vw;
+  }
+  .nota {
+    padding: 2vw 2vw 1.6vw;
+  }
+  .notaFita {
+    top: -1vw;
+    width: 6vw;
+    height: 2vw;
+  }
+
+  .caminhos {
+    grid-template-columns: 5fr 5fr 4fr;
+    column-gap: 3vw;
+    margin-top: 4vw;
+    align-items: start;
+  }
+  .caminho {
+    padding: 2.6vw 2.2vw 1.2vw;
+  }
+  .caminhos > .caminho:nth-child(2) {
+    margin-top: 3vw;
+  }
+  .caminhoSimples {
+    padding: 2vw 0 0 1vw;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .link,
+  .linkClaro {
+    transition: none;
+  }
+}

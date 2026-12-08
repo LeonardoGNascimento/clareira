@@ -354,13 +354,17 @@
 .pgTopo {
   position: relative;
 }
+/* O "?" fica embaixo e à direita do título: com título de duas ou três linhas ele não cobre o texto. */
+.pgTopo {
+  padding-right: 96px;
+}
 .pgInterr {
   position: absolute;
-  top: -0.28em;
+  bottom: -0.32em;
   right: -4px;
   z-index: 0;
   font-family: var(--font-display);
-  font-size: 200px;
+  font-size: 140px;
   line-height: 1;
   color: var(--brasa);
   rotate: 8deg;
@@ -841,10 +845,14 @@
   .pgH {
     font-size: max(48px, 4.6vw);
   }
+  .pgTopo {
+    padding-right: 0;
+  }
   .pgInterr {
-    top: 6vw;
+    top: auto;
+    bottom: 0;
     right: 3vw;
-    font-size: 20vw;
+    font-size: 14vw;
   }
   .pgLista {
     grid-column: 6 / 13;

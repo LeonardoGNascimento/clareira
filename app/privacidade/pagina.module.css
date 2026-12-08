@@ -1,0 +1,125 @@
+/* Política de privacidade: página de confiança, sóbria. Uma folha de papel numa coluna de leitura confortável,
+   sem colagem. Tokens e variáveis (--t-body, --m2…) vêm da casca. */
+
+.campo {
+  padding-top: 88px;
+  padding-bottom: 96px;
+}
+
+.folhaWrap {
+  position: relative;
+  max-width: calc(var(--t-body) * 46);
+  margin-inline: auto;
+  filter: drop-shadow(0 12px 18px rgba(0, 14, 28, 0.38));
+}
+
+.folha {
+  padding: 40px 24px 48px;
+  font-size: var(--t-body);
+  line-height: 1.7;
+  color: var(--noite);
+}
+
+.fitaA {
+  width: 96px;
+  height: 28px;
+  top: -12px;
+  left: 14%;
+  rotate: -4deg;
+}
+.fitaB {
+  width: 84px;
+  height: 26px;
+  top: -10px;
+  right: 12%;
+  rotate: 3deg;
+}
+
+.folha h2 {
+  margin: 48px 0 12px;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--t-h3);
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+  scroll-margin-top: 24px;
+}
+.folha h3 {
+  margin: 24px 0 4px;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: var(--t-body);
+  line-height: 1.4;
+}
+.folha p {
+  margin: 12px 0 0;
+  text-wrap: pretty;
+}
+.folha h3 + p {
+  margin-top: 4px;
+}
+.folha ul {
+  margin: 12px 0 0;
+  padding-left: 1.25em;
+}
+.folha li {
+  margin-top: 8px;
+  padding-left: 4px;
+}
+.folha strong {
+  font-weight: 600;
+}
+.folha a {
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  /* alvo de toque confortável em linha de texto */
+  padding-block: 0.2em;
+}
+.folha a:focus-visible {
+  outline: 3px solid var(--noite);
+  outline-offset: 3px;
+}
+
+/* Em resumo: bloco no topo, separado por filetes, sem cartão. */
+.resumo {
+  padding: 4px 0 28px;
+  border-bottom: 2px solid var(--noite);
+}
+.folha .resumoTitulo {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--t-h4);
+  line-height: 1;
+}
+.resumo ul {
+  margin-top: 12px;
+}
+
+.folha .data {
+  margin-top: 32px;
+  padding-top: 16px;
+  border-top: 2px solid var(--noite);
+  font-size: var(--t-meta);
+}
+
+@media (min-width: 600px) {
+  .folha {
+    padding: 56px 48px 64px;
+  }
+}
+
+@media (min-width: 900px) and (min-height: 501px) {
+  .campo {
+    padding-top: 6vw;
+    padding-bottom: 7vw;
+  }
+  .folha {
+    padding: 4vw 4.4vw 4.6vw;
+  }
+  .folha h2 {
+    margin-top: 3vw;
+  }
+}

@@ -6,18 +6,40 @@
 
 export type Rota = {
   href: string;
-  /** Nome curto (topo, rodapé, trilha). */
+  /** Nome curto (topo, menu do celular, trilha). */
   rotulo: string;
   prioridade: number;
   frequencia: "weekly" | "monthly" | "yearly";
 };
 
-/** Páginas de serviço: cada uma mira uma busca diferente (a home fica com "agência de marketing digital em Curitiba"). */
+/**
+ * Páginas de serviço: cada uma mira uma busca diferente (a home fica com "agência de marketing digital em Curitiba").
+ * `nome` é o texto descritivo do link no rodapé: o topo e o menu já usam o rótulo curto, e o mesmo texto de link
+ * repetido em vários lugares conta como âncora duplicada nas ferramentas de SEO.
+ */
 export const SERVICOS = [
-  { href: "/gestao-de-redes-sociais-curitiba", rotulo: "Redes sociais", prioridade: 0.9, frequencia: "monthly" },
-  { href: "/identidade-visual-curitiba", rotulo: "Identidade visual", prioridade: 0.9, frequencia: "monthly" },
-  { href: "/criacao-de-landing-page", rotulo: "Landing page", prioridade: 0.9, frequencia: "monthly" },
-] as const satisfies readonly Rota[];
+  {
+    href: "/gestao-de-redes-sociais-curitiba",
+    rotulo: "Redes sociais",
+    nome: "Gestão de redes sociais em Curitiba",
+    prioridade: 0.9,
+    frequencia: "monthly",
+  },
+  {
+    href: "/identidade-visual-curitiba",
+    rotulo: "Identidade visual",
+    nome: "Identidade visual e logotipo",
+    prioridade: 0.9,
+    frequencia: "monthly",
+  },
+  {
+    href: "/criacao-de-landing-page",
+    rotulo: "Landing page",
+    nome: "Criação de landing page",
+    prioridade: 0.9,
+    frequencia: "monthly",
+  },
+] as const satisfies readonly (Rota & { nome: string })[];
 
 export const AGENCIA = [
   { href: "/sobre", rotulo: "Sobre", prioridade: 0.6, frequencia: "yearly" },

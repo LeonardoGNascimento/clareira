@@ -1,4 +1,3 @@
-import { Fragment } from "react";
 import Image, { getImageProps } from "next/image";
 import styles from "./page.module.css";
 import rg from "./rasgos.module.css";
@@ -56,9 +55,9 @@ const LOBO = (() => {
 /* O SVG do logo vem num quadro de 1080 com folga; o recorte mostra só a marca (813 x 294). */
 function Logo({ className }: { className?: string }) {
   return (
-    <span className={`${styles.logo} ${className ?? ""}`} role="img" aria-label="Studio Clareira">
+    <span className={`${styles.logo} ${className ?? ""}`}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/brand/logo-horizontal.svg" alt="" width={1080} height={1080} />
+      <img src="/brand/logo-horizontal.svg" alt="Studio Clareira" width={1080} height={1080} />
     </span>
   );
 }
@@ -117,7 +116,7 @@ const ALTERNATIVAS = [
   },
 ];
 
-/* Recorte de um SVG da marca (quadro 1080 com folga): mostra só a área ocupada. */
+/* Área ocupada de um SVG da marca no quadro de 1080: [x0, y0, x1, y1]. */
 type Caixa = [number, number, number, number];
 const CAIXA = {
   balao: [172, 214, 908, 866],
@@ -128,21 +127,26 @@ const CAIXA = {
   vertical: [200, 182, 880, 852],
 } satisfies Record<string, Caixa>;
 
+/**
+ * Recorte de um SVG da marca (quadro 1080 com folga): mostra só a área ocupada. É decorativo, então vai como imagem
+ * de fundo (sem <img> sem texto alternativo): a posição em % é a do recorte (x0 / (1080 - w), y0 / (1080 - h)).
+ */
 function Recorte({ src, caixa, className }: { src: string; caixa: Caixa; className?: string }) {
   const [x0, y0, x1, y1] = caixa;
   const w = x1 - x0;
   const h = y1 - y0;
   return (
-    <span aria-hidden className={`${styles.recorte} ${className ?? ""}`} style={{ aspectRatio: `${w} / ${h}` }}>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        src={src}
-        alt=""
-        width={1080}
-        height={1080}
-        style={{ width: `${(1080 / w) * 100}%`, left: `${-(x0 / w) * 100}%`, top: `${-(y0 / h) * 100}%` }}
-      />
-    </span>
+    <span
+      aria-hidden
+      className={`${styles.recorte} ${className ?? ""}`}
+      style={{
+        aspectRatio: `${w} / ${h}`,
+        backgroundImage: `url(${src})`,
+        backgroundRepeat: "no-repeat",
+        backgroundSize: `${(1080 / w) * 100}% auto`,
+        backgroundPosition: `${(x0 / (1080 - w)) * 100}% ${(y0 / (1080 - h)) * 100}%`,
+      }}
+    />
   );
 }
 
@@ -254,7 +258,7 @@ const PECAS = [
     w: 1080,
     h: 1350,
     alt: "Post do feed da agência: Studio Clareira, quem somos, com o lobo em meio-tom diante de uma lua laranja",
-    legenda: "Post do feed da agência",
+    legenda: "Post do feed da agência: quem somos",
   },
   {
     id: "presenca",
@@ -263,7 +267,7 @@ const PECAS = [
     w: 1080,
     h: 1350,
     alt: "Post do feed da agência: Presença não é só postar, é ser lembrado, em papel rasgado sobre fundo laranja",
-    legenda: "Post do feed da agência",
+    legenda: "Post do feed da agência: presença é ser lembrado",
   },
   {
     id: "fone",
@@ -281,7 +285,7 @@ const PECAS = [
     w: 1080,
     h: 1350,
     alt: "Post do feed da agência: o que o seu negócio precisa é de uma ponte, com um lobo atravessando uma ponte de corda",
-    legenda: "Post do feed da agência",
+    legenda: "Post do feed da agência: a ponte",
   },
   {
     id: "garrafa",
@@ -299,7 +303,7 @@ const PECAS = [
     w: 1080,
     h: 1350,
     alt: "Post do feed da agência: o que você acha que pode travar seu perfil, com as alternativas A a D",
-    legenda: "Post do feed da agência",
+    legenda: "Post do feed da agência: o que trava o perfil",
   },
 ];
 
@@ -321,7 +325,7 @@ const PERGUNTAS = [
   },
   {
     q: "Por que ter uma landing page se eu já tenho Instagram?",
-    a: "O perfil mostra a marca; a landing page explica a oferta e leva a pessoa a chamar. É para onde apontam a bio, os anúncios e os links que você manda.",
+    a: "O Instagram apresenta a marca; a landing page explica a oferta com calma e termina num botão para chamar. Por isso ela é o destino da bio, dos anúncios e dos links que você manda.",
   },
   {
     q: "Preciso ter uma marca pronta para fazer o conteúdo?",
@@ -412,10 +416,10 @@ export default function Cartaz() {
                       ? `Agência de marketing digital em Curitiba para ${agencia.publico}`
                       : "Agência de marketing digital em Curitiba"}
                   </strong>
-                </span>
+                </span>{" "}
                 <span className={styles.h1}>
-                  <span className={styles.h1Linha}>Presença</span>
-                  <span className={styles.h1Linha}>não é só postar,</span>
+                  <span className={styles.h1Linha}>Presença</span>{" "}
+                  <span className={styles.h1Linha}>não é só postar,</span>{" "}
                   <span className={`${styles.marca} ${rg.marca}`}>
                     <span className={styles.marcaTxt}>é ser lembrado</span>
                   </span>
@@ -490,32 +494,14 @@ export default function Cartaz() {
                 <div className={`${styles.opcoes} ${rg.opcoes}`}>
                   <p className={styles.dica}>Escolha uma alternativa e veja como a agência resolve.</p>
                   {ALTERNATIVAS.map((a, i) => (
-                    <Fragment key={a.id}>
-                      <label
-                        htmlFor={`t-${a.id}`}
-                        className={`${styles.opcao} ${styles[`opcao_${a.id}` as keyof typeof styles]} ${serie(rg, "opcao", i)}`}
-                      >
-                        <span className={styles.letra}>{a.letra}.</span>
-                        <span className={styles.opcaoTxt}>{a.q.opcao}</span>
-                      </label>
-                      {/* Celular: a resposta abre logo abaixo da alternativa tocada (no desktop fica a folha ao lado). */}
-                      <div className={styles.inlineWrap}>
-                        <div
-                          className={`${styles.inline} ${styles[`inl_${a.id}` as keyof typeof styles]} ${rg.resposta}`}
-                        >
-                          {/* cópia de layout do celular: não é título (o título da resposta é o h3 da folha) */}
-                          <p className={styles.inlineServico}>{a.servico}</p>
-                          <p className={styles.inlineTitulo}>{a.titulo}</p>
-                          <p className={styles.inlineTexto}>{a.texto}</p>
-                          <a className={styles.botao} href={waLink(a.q.mensagem)}>
-                            Falar sobre isso no WhatsApp
-                          </a>
-                          {a.id === "e" && (
-                            <Recorte src="/brand/cursor.svg" caixa={CAIXA.cursor} className={styles.respAdesivo} />
-                          )}
-                        </div>
-                      </div>
-                    </Fragment>
+                    <label
+                      key={a.id}
+                      htmlFor={`t-${a.id}`}
+                      className={`${styles.opcao} ${styles[`opcao_${a.id}` as keyof typeof styles]} ${serie(rg, "opcao", i)}`}
+                    >
+                      <span className={styles.letra}>{a.letra}.</span>
+                      <span className={styles.opcaoTxt}>{a.q.opcao}</span>
+                    </label>
                   ))}
                 </div>
                 <Fita rasgo={crg.fita0} className={styles.fitaOpcoes} />
@@ -560,7 +546,8 @@ export default function Cartaz() {
             </h2>
             {/* RASCUNHO: abertura */}
             <p className={styles.svAbertura}>
-              Marketing, design e landing page trabalhando juntos. Dá para começar por um e somar os outros quando fizer sentido.
+              Marketing, design e landing page trabalhando juntos para o seu negócio ser encontrado e lembrado. Dá para
+              começar por um e somar os outros quando fizer sentido.
             </p>
           </div>
 
@@ -635,7 +622,7 @@ export default function Cartaz() {
                   </p>
                   {/* RASCUNHO (R6) */}
                   <p className={styles.voce}>
-                    <strong>Você sai com:</strong> uma leitura do que trava a sua marca e se faz sentido seguir.
+                    <span className={styles.voceRotulo}>Você sai com:</span> uma leitura do que trava a sua marca e se faz sentido seguir.
                   </p>
                 </div>
               </li>
@@ -648,7 +635,7 @@ export default function Cartaz() {
                     <h3 className={styles.passoNome}>{p.nome}</h3>
                     <p className={styles.passoTexto}>{p.texto}</p>
                     <p className={styles.voce}>
-                      <strong>Você recebe:</strong> {p.recebe}
+                      <span className={styles.voceRotulo}>Você recebe:</span> {p.recebe}
                     </p>
                   </div>
                 </li>
@@ -813,9 +800,9 @@ export default function Cartaz() {
             </figure>
           ) : (
             /* sem foto: o visual do Sobre é o lobo, sem moldura vazia nem legenda de placeholder */
-            <div className={styles.sbLobo} aria-hidden>
+            <div className={styles.sbLobo}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/brand/simbolo-lobo.svg" alt="" width={1080} height={1080} />
+              <img src="/brand/simbolo-lobo.svg" alt="Símbolo do Studio Clareira: o lobo" width={1080} height={1080} />
             </div>
           )}
 

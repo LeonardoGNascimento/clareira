@@ -23,9 +23,9 @@ export const FITAS = [rg.fita0, rg.fita1, rg.fita2];
 /* O SVG do logo vem num quadro de 1080 com folga; o recorte mostra só a marca (813 x 294). */
 export function Logo({ className }: { className?: string }) {
   return (
-    <span className={`${c.logo} ${className ?? ""}`} role="img" aria-label="Studio Clareira">
+    <span className={`${c.logo} ${className ?? ""}`}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/brand/logo-horizontal.svg" alt="" width={1080} height={1080} />
+      <img src="/brand/logo-horizontal.svg" alt="Studio Clareira" width={1080} height={1080} />
     </span>
   );
 }
@@ -35,7 +35,7 @@ export function Fita({ rasgo, className }: { rasgo: string; className: string })
   return <span aria-hidden className={`${c.fita} ${rasgo} ${className}`} />;
 }
 
-/* Recorte de um SVG da marca (quadro 1080 com folga): mostra só a área ocupada. */
+/* Área ocupada de um SVG da marca no quadro de 1080: [x0, y0, x1, y1]. */
 export type Caixa = [number, number, number, number];
 export const CAIXA = {
   balao: [172, 214, 908, 866],
@@ -54,21 +54,26 @@ export const ADESIVO = {
   cursor: { src: "/brand/cursor.svg", caixa: CAIXA.cursor },
 } as const;
 
+/**
+ * Recorte de um SVG da marca (quadro 1080 com folga): mostra só a área ocupada. É decorativo, então vai como imagem
+ * de fundo (sem <img> sem texto alternativo): a posição em % é a do recorte (x0 / (1080 - w), y0 / (1080 - h)).
+ */
 export function Recorte({ src, caixa, className }: { src: string; caixa: Caixa; className?: string }) {
   const [x0, y0, x1, y1] = caixa;
   const w = x1 - x0;
   const h = y1 - y0;
   return (
-    <span aria-hidden className={`${c.recorte} ${className ?? ""}`} style={{ aspectRatio: `${w} / ${h}` }}>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        src={src}
-        alt=""
-        width={1080}
-        height={1080}
-        style={{ width: `${(1080 / w) * 100}%`, left: `${-(x0 / w) * 100}%`, top: `${-(y0 / h) * 100}%` }}
-      />
-    </span>
+    <span
+      aria-hidden
+      className={`${c.recorte} ${className ?? ""}`}
+      style={{
+        aspectRatio: `${w} / ${h}`,
+        backgroundImage: `url(${src})`,
+        backgroundRepeat: "no-repeat",
+        backgroundSize: `${(1080 / w) * 100}% auto`,
+        backgroundPosition: `${(x0 / (1080 - w)) * 100}% ${(y0 / (1080 - h)) * 100}%`,
+      }}
+    />
   );
 }
 

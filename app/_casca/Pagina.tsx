@@ -60,7 +60,7 @@ export function Rodape({ whats }: { whats: string }) {
           <ul>
             {SERVICOS.map((l) => (
               <li key={l.href}>
-                <Link href={l.href}>{l.rotulo}</Link>
+                <Link href={l.href}>{l.nome}</Link>
               </li>
             ))}
           </ul>

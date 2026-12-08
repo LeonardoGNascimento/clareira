@@ -20,7 +20,9 @@ type Borda = {
 
 export function rasgo(seed: number, { t = 0, b = 0, l = 0, r = 0, sx = 1.6, sy = 8 }: Borda = {}) {
   const rnd = prng(seed);
-  const f = (n: number) => `${n.toFixed(2)}%`;
+  // 1 casa decimal (antes 2): o desvio máximo é 0,05% (~1 px numa folha de 2560 px) e o HTML da home encolhe ~14 KB
+  // comprimido, porque cada recorte sai duas vezes (estilo inline e payload do React).
+  const f = (n: number) => `${Number(n.toFixed(1))}%`;
   const onda = (v: number, k: number) => 0.5 + 0.5 * Math.sin(v * 0.23 + seed * 1.7 + k);
   const j = (v: number, k: number) => 0.55 * rnd() + 0.45 * onda(v, k);
   const p: string[] = [];

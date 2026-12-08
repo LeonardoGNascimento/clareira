@@ -6,6 +6,12 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   cacheComponents: true,
   partialPrefetching: true,
+  experimental: {
+    // CSS dentro do HTML em vez de <link>: no 4G lento cada folha de estilo era uma ida e volta a mais antes de pintar
+    // a primeira tela (o Lighthouse estimava ~460 ms). Vale porque o público é quase todo de primeira visita (anúncio,
+    // bio, busca); o custo é o CSS não ficar em cache separado entre páginas.
+    inlineCss: true,
+  },
   images: {
     // WebP (padrão): a doc do Next ainda recomenda WebP; AVIF codifica ~50% mais devagar e o cache de imagens
     // some a cada deploy (container novo), então o 1º visitante pagaria a codificação.

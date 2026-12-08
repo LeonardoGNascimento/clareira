@@ -235,7 +235,7 @@
 }
 .maisItem {
   position: relative;
-  padding: 22px 0 24px;
+  padding: 24px 0;
   border-bottom: 2px solid var(--linho);
 }
 .maisItem a {

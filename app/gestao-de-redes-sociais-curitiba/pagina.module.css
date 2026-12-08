@@ -283,7 +283,7 @@
 .passos::before {
   content: "";
   position: absolute;
-  left: 27px;
+  left: 28px;
   top: 8px;
   bottom: 8px;
   width: 3px;
@@ -316,7 +316,7 @@
   --papel: var(--linho);
   grid-column: 2;
   margin: 0;
-  padding: 20px 20px 18px;
+  padding: 20px;
   font-size: var(--t-body);
   line-height: 1.5;
   font-weight: 600;

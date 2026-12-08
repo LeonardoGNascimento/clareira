@@ -82,18 +82,8 @@
   border-top: 2px solid rgb(249 236 225 / 0.4);
 }
 .entrega {
-  display: grid;
-  grid-template-columns: 52px minmax(0, 1fr);
-  column-gap: 12px;
-  align-items: start;
   padding: 22px 0 24px;
   border-bottom: 2px solid rgb(249 236 225 / 0.4);
-}
-.entregaN {
-  font-family: var(--font-display);
-  font-size: var(--t-h3);
-  line-height: 1;
-  color: var(--brasa);
 }
 .entrega .h3 {
   color: var(--linho);
@@ -630,8 +620,6 @@
     border-top-width: 3px;
   }
   .entrega {
-    grid-template-columns: 5vw minmax(0, 1fr);
-    column-gap: 1.2vw;
     padding: 1.7vw 0 1.9vw;
     border-bottom-width: 3px;
   }

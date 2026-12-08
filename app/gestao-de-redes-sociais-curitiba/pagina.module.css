@@ -222,14 +222,10 @@
   padding: 0;
   display: grid;
   gap: 20px;
-  counter-reset: e;
 }
 .entrega {
   position: relative;
   isolation: isolate;
-  display: grid;
-  grid-template-columns: 52px 1fr;
-  column-gap: 8px;
   padding: 28px 20px 28px 16px;
 }
 .entregaFundo {
@@ -239,16 +235,10 @@
   background: var(--noite);
   clip-path: var(--rasgo);
 }
-.entregaNum {
-  grid-row: 1 / span 2;
-  font-family: var(--font-display);
-  font-weight: 400;
-  font-size: 36px;
-  line-height: 1;
-  color: var(--brasa);
-}
 .entregaT {
-  margin: 0 0 8px;
+  margin: 0 0 12px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid rgb(249 236 225 / 0.4);
   font-family: var(--font-display);
   font-weight: 400;
   font-size: var(--t-h4);
@@ -585,8 +575,6 @@
     gap: 1.4vw;
   }
   .entrega {
-    grid-template-columns: 5vw 1fr;
-    column-gap: 1vw;
     padding: 2.2vw 2.6vw 2.2vw 1.6vw;
   }
   .entrega:nth-child(odd) {
@@ -594,9 +582,6 @@
   }
   .entrega:nth-child(even) {
     margin-left: 5vw;
-  }
-  .entregaNum {
-    font-size: max(40px, 3.6vw);
   }
 
   .como .h2 {

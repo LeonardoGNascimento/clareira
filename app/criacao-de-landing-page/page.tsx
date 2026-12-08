@@ -85,31 +85,26 @@ const R = {
 /* RASCUNHO: entregas do serviço 03 da home, explicadas. */
 const ENTREGAS = [
   {
-    n: "01",
     nome: "Estrutura e texto da página",
     texto:
       "Antes de desenhar, a página ganha uma ordem: o que aparece primeiro, o que convence, onde fica o botão. O texto é escrito junto, na voz da sua marca, porque layout bonito com texto genérico não faz ninguém chamar.",
   },
   {
-    n: "02",
     nome: "Design próprio, no visual da marca",
     texto:
       "A página usa a paleta, a tipografia e o jeito da sua identidade, para quem chega pelo perfil reconhecer a marca do outro lado do link.",
   },
   {
-    n: "03",
     nome: "Versão para celular",
     texto:
       "O link da bio e a conversa no WhatsApp abrem no celular. A página é pensada para a tela pequena e conferida em vários tamanhos.",
   },
   {
-    n: "04",
     nome: "Botão de WhatsApp e formulário de contato",
     texto:
       "Dois caminhos para chamar: o botão que abre a conversa já com uma mensagem escrita e o formulário, para quem prefere deixar os dados.",
   },
   {
-    n: "05",
     nome: "Página no ar, pronta para anúncios e links da bio",
     texto:
       "A entrega é a página funcionando, pronta para receber o link da bio e, se você anunciar, o destino dos anúncios. Endereço e hospedagem entram na conversa e na proposta.",
@@ -283,14 +278,9 @@ export default function Page() {
         {/* RASCUNHO: explicação das entregas */}
         <ol className={s.entregas}>
           {ENTREGAS.map((e) => (
-            <li key={e.n} className={s.entrega}>
-              <span className={s.entregaNum} aria-hidden>
-                {e.n}
-              </span>
-              <div>
-                <h3 className={s.h3}>{e.nome}</h3>
-                <p className={s.p}>{e.texto}</p>
-              </div>
+            <li key={e.nome} className={s.entrega}>
+              <h3 className={s.h3}>{e.nome}</h3>
+              <p className={s.p}>{e.texto}</p>
             </li>
           ))}
         </ol>
@@ -317,15 +307,10 @@ export default function Page() {
             </figcaption>
           </figure>
           <ol className={`${casca.papel} ${s.partes}`} style={v("--rasgo", R.anat)}>
-            {PARTES.map((p, i) => (
+            {PARTES.map((p) => (
               <li key={p.nome} className={s.parte}>
-                <span className={s.parteNum} aria-hidden>
-                  {i + 1}
-                </span>
-                <div>
-                  <h3 className={s.h4}>{p.nome}</h3>
-                  <p className={s.pPequeno}>{p.texto}</p>
-                </div>
+                <h3 className={s.h4}>{p.nome}</h3>
+                <p className={s.pPequeno}>{p.texto}</p>
               </li>
             ))}
           </ol>

@@ -1,25 +1,13 @@
-import type { CSSProperties } from "react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import s from "./pagina.module.css";
+import rg from "./rasgos.module.css";
 import { Chamada, Pagina, Perguntas, Cabeca } from "../_casca/Pagina";
 import { faqLd, metaPagina, servicoLd, type Migalha } from "../_casca/seo";
 import { SERVICOS } from "../_casca/rotas";
 import { ArtigosDoServico } from "../_casca/Artigos";
-import {
-  ADESIVO,
-  CAIXA,
-  Campo,
-  Fita,
-  Logo,
-  Recorte,
-  casca,
-  folha,
-  fita,
-  tarja,
-  v,
-} from "../_casca/ui";
+import { ADESIVO, CAIXA, Campo, Fita, Logo, Recorte, casca, serie } from "../_casca/ui";
 
 const CAMINHO = SERVICOS[1].href;
 const MENSAGEM =
@@ -173,29 +161,6 @@ const CORES = [
   },
 ];
 
-/* Rasgos fixos (seeds 1200 a 1399, só desta página). */
-const R = {
-  oqueFrase: tarja(1203),
-  simbolo: folha(1211),
-  logoH: folha(1213),
-  logoV: folha(1215),
-  cor: [folha(1221), folha(1223), folha(1225), folha(1227)],
-  tipo: folha(1231),
-  apoio: tarja(1233),
-  app: [folha(1241), folha(1243), folha(1245)],
-  manual: [folha(1301), folha(1303), folha(1305), folha(1307), folha(1309), folha(1311)],
-  sinal: [
-    tarja(1261),
-    tarja(1263),
-    tarja(1265),
-    tarja(1267),
-    tarja(1269),
-    tarja(1271),
-  ],
-  depois: [folha(1281), folha(1283)],
-  fitas: [fita(1291), fita(1293), fita(1295), fita(1297)],
-};
-
 const LD = [
   servicoLd({
     nome: "Identidade visual",
@@ -230,7 +195,7 @@ export default function IdentidadeVisualCuritiba() {
       {/* ───── 1. O que é uma identidade visual ───── */}
       <Campo
         cor="linho"
-        seed={1201}
+        rasgo={rg.bordaOque}
         id="o-que-e"
         titulo="t-oque"
         className={s.oque}
@@ -259,7 +224,7 @@ export default function IdentidadeVisualCuritiba() {
             ele, quem cria a próxima peça sabe o que fazer.
           </p>
         </div>
-        <p className={s.oqueFrase} style={v("--rasgo", R.oqueFrase)}>
+        <p className={`${s.oqueFrase} ${rg.oqueFrase}`}>
           {/* RASCUNHO: frase de destaque */}
           Logo é uma peça. Identidade é o sistema.
         </p>
@@ -273,7 +238,7 @@ export default function IdentidadeVisualCuritiba() {
       {/* ───── 2. O que está incluído ───── */}
       <Campo
         cor="noite"
-        seed={1205}
+        rasgo={rg.bordaInclui}
         id="o-que-inclui"
         titulo="t-inclui"
         className={s.inclui}
@@ -307,7 +272,7 @@ export default function IdentidadeVisualCuritiba() {
       {/* ───── 3. A identidade do Studio Clareira, peça por peça ───── */}
       <Campo
         cor="linho"
-        seed={1209}
+        rasgo={rg.bordaPratica}
         id="na-pratica"
         titulo="t-pratica"
         className={s.pratica}
@@ -330,7 +295,7 @@ export default function IdentidadeVisualCuritiba() {
           {/* Símbolo */}
           <article className={`${s.peca} ${s.pSimbolo}`}>
             <div className={s.sombra}>
-              <div className={s.simboloFolha} style={v("--rasgo", R.simbolo)}>
+              <div className={`${s.simboloFolha} ${rg.simbolo}`}>
                 <Recorte
                   src="/brand/simbolo-lobo.svg"
                   caixa={[181, 134, 897, 952]}
@@ -338,7 +303,7 @@ export default function IdentidadeVisualCuritiba() {
                 />
               </div>
             </div>
-            <Fita rasgoCss={R.fitas[0]} className={s.fitaSimbolo} />
+            <Fita rasgo={rg.fitas0} className={s.fitaSimbolo} />
             <h3 className={s.h3}>Símbolo</h3>
             {/* RASCUNHO */}
             <p>
@@ -352,12 +317,11 @@ export default function IdentidadeVisualCuritiba() {
           <article className={`${s.peca} ${s.pLogo}`}>
             <div className={s.logos}>
               <div
-                className={`${s.logoH} ${casca.papel}`}
-                style={v("--rasgo", R.logoH)}
+                className={`${s.logoH} ${casca.papel} ${rg.logoH}`}
               >
                 <Logo className={s.logoHImg} />
               </div>
-              <div className={s.logoV} style={v("--rasgo", R.logoV)}>
+              <div className={`${s.logoV} ${rg.logoV}`}>
                 <Recorte
                   src="/brand/logo-vertical-branco.svg"
                   caixa={CAIXA.vertical}
@@ -382,14 +346,8 @@ export default function IdentidadeVisualCuritiba() {
               {CORES.map((c, i) => (
                 <li
                   key={c.nome}
-                  className={s.cor}
-                  style={
-                    {
-                      ...v("--rasgo", R.cor[i]),
-                      background: c.bg,
-                      color: c.fg,
-                    } as CSSProperties
-                  }
+                  className={`${s.cor} ${serie(rg, "cor", i)}`}
+                  style={{ background: c.bg, color: c.fg }}
                 >
                   <span className={s.corNome}>{c.nome}</span>
                   <span className={s.corHex}>{c.hex}</span>
@@ -409,7 +367,7 @@ export default function IdentidadeVisualCuritiba() {
           {/* Tipografia */}
           <article className={`${s.peca} ${s.pTipo}`}>
             <div className={s.sombra}>
-              <div className={s.tipoFolha} style={v("--rasgo", R.tipo)}>
+              <div className={`${s.tipoFolha} ${rg.tipo}`}>
                 <p className={s.tipoChunk} aria-hidden>
                   Aa
                 </p>
@@ -432,7 +390,7 @@ export default function IdentidadeVisualCuritiba() {
           {/* Elementos de apoio */}
           <article className={`${s.peca} ${s.pApoio}`}>
             <div className={s.sombra}>
-              <div className={s.apoioFaixa} style={v("--rasgo", R.apoio)}>
+              <div className={`${s.apoioFaixa} ${rg.apoio}`}>
                 <Recorte
                   src={ADESIVO.cursor.src}
                   caixa={ADESIVO.cursor.caixa}
@@ -478,8 +436,7 @@ export default function IdentidadeVisualCuritiba() {
               <figure className={s.appGarrafa}>
                 <div className={s.sombra}>
                   <div
-                    className={`${s.appPapel} ${casca.papel}`}
-                    style={v("--rasgo", R.app[0])}
+                    className={`${s.appPapel} ${casca.papel} ${rg.app0}`}
                   >
                     <Image
                       src="/posts/mockup-3.jpg"
@@ -491,14 +448,13 @@ export default function IdentidadeVisualCuritiba() {
                     />
                   </div>
                 </div>
-                <Fita rasgoCss={R.fitas[1]} className={s.fitaApp1} />
+                <Fita rasgo={rg.fitas1} className={s.fitaApp1} />
                 <figcaption>Aplicação da marca da agência: garrafa</figcaption>
               </figure>
               <figure className={s.appFone}>
                 <div className={s.sombra}>
                   <div
-                    className={`${s.appPapel} ${casca.papel}`}
-                    style={v("--rasgo", R.app[1])}
+                    className={`${s.appPapel} ${casca.papel} ${rg.app1}`}
                   >
                     <Image
                       src="/posts/mockup-4.jpg"
@@ -510,7 +466,7 @@ export default function IdentidadeVisualCuritiba() {
                     />
                   </div>
                 </div>
-                <Fita rasgoCss={R.fitas[2]} className={s.fitaApp2} />
+                <Fita rasgo={rg.fitas2} className={s.fitaApp2} />
                 <figcaption>
                   Aplicação da marca da agência: estojo de fones
                 </figcaption>
@@ -518,8 +474,7 @@ export default function IdentidadeVisualCuritiba() {
               <figure className={s.appCaneca}>
                 <div className={s.sombra}>
                   <div
-                    className={`${s.appPapel} ${casca.papel}`}
-                    style={v("--rasgo", R.app[2])}
+                    className={`${s.appPapel} ${casca.papel} ${rg.app2}`}
                   >
                     <Image
                       src="/posts/mockup-5.jpg"
@@ -531,7 +486,7 @@ export default function IdentidadeVisualCuritiba() {
                     />
                   </div>
                 </div>
-                <Fita rasgoCss={R.fitas[3]} className={s.fitaApp3} />
+                <Fita rasgo={rg.fitas3} className={s.fitaApp3} />
                 <figcaption>Aplicação da marca da agência: canecas</figcaption>
               </figure>
             </div>
@@ -542,7 +497,7 @@ export default function IdentidadeVisualCuritiba() {
       {/* ───── 4. O que vem no manual de marca ───── */}
       <Campo
         cor="verde"
-        seed={1213}
+        rasgo={rg.bordaManual}
         id="manual-de-marca"
         titulo="t-manual"
         className={s.manual}
@@ -560,7 +515,7 @@ export default function IdentidadeVisualCuritiba() {
         <ul className={s.manualLista}>
           {MANUAL.map((m, i) => (
             <li key={m.t} className={s.manualItem}>
-              <div className={s.manualFolha} style={v("--rasgo", R.manual[i])}>
+              <div className={`${s.manualFolha} ${serie(rg, "manual", i)}`}>
                 {/* RASCUNHO: descrição de cada parte do manual. */}
                 <h3 className={s.h3}>{m.t}</h3>
                 <p>{m.d}</p>
@@ -573,7 +528,7 @@ export default function IdentidadeVisualCuritiba() {
       {/* ───── 5. Sinais ───── */}
       <Campo
         cor="linho"
-        seed={1217}
+        rasgo={rg.bordaSinais}
         id="sinais"
         titulo="t-sinais"
         className={s.sinais}
@@ -590,7 +545,7 @@ export default function IdentidadeVisualCuritiba() {
         </div>
         <ul className={s.sinaisLista}>
           {SINAIS.map((t, i) => (
-            <li key={t} className={s.sinal} style={v("--rasgo", R.sinal[i])}>
+            <li key={t} className={`${s.sinal} ${serie(rg, "sinal", i)}`}>
               <span className={s.sinalMarca} aria-hidden />
               <span>{t}</span>
             </li>
@@ -606,7 +561,7 @@ export default function IdentidadeVisualCuritiba() {
       {/* ───── 6. Depois da identidade ───── */}
       <Campo
         cor="noite"
-        seed={1221}
+        rasgo={rg.bordaDepois}
         id="depois"
         titulo="t-depois"
         className={s.depois}
@@ -621,8 +576,7 @@ export default function IdentidadeVisualCuritiba() {
         </p>
         <div className={s.depoisFolhas}>
           <div
-            className={`${s.depoisFolha} ${s.depoisA}`}
-            style={v("--rasgo", R.depois[0])}
+            className={`${s.depoisFolha} ${s.depoisA} ${rg.depois0}`}
           >
             <h3 className={s.depoisT}>
               <Link href={REDES} className={s.depoisLink}>
@@ -636,8 +590,7 @@ export default function IdentidadeVisualCuritiba() {
             </p>
           </div>
           <div
-            className={`${s.depoisFolha} ${s.depoisB}`}
-            style={v("--rasgo", R.depois[1])}
+            className={`${s.depoisFolha} ${s.depoisB} ${rg.depois1}`}
           >
             <h3 className={s.depoisT}>
               <Link href={LANDING} className={s.depoisLink}>
@@ -664,14 +617,14 @@ export default function IdentidadeVisualCuritiba() {
       <Perguntas
         itens={PERGUNTAS}
         titulo="Perguntas sobre identidade visual"
-        seed={1291}
+        rasgo={rg.bordaPerguntas}
       />
 
-      <ArtigosDoServico servico="/identidade-visual-curitiba" seed={1295} />
+      <ArtigosDoServico servico="/identidade-visual-curitiba" rasgo={rg.bordaArtigos} />
 
       {/* RASCUNHO: chamada final */}
       <Chamada
-        seed={1299}
+        rasgo={rg.bordaChamada}
         titulo="Uma marca que dá para reconhecer de longe."
         texto="Conte pelo WhatsApp o momento da sua marca. A agência entende o cenário e monta uma proposta para o seu caso."
         mensagem={MENSAGEM}

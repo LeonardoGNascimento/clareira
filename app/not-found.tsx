@@ -5,7 +5,8 @@ import { waLink } from "./agencia";
 import { Rodape, Topo } from "./_casca/Pagina";
 import { SERVICOS } from "./_casca/rotas";
 import { ZapFlutuante } from "./_casca/ZapFlutuante";
-import { ADESIVO, Fita, Recorte, casca, fita, folha, v } from "./_casca/ui";
+import { ADESIVO, Fita, Recorte, casca } from "./_casca/ui";
+import rg from "./_casca/rasgos.module.css";
 
 export const metadata: Metadata = {
   title: { absolute: "Página não encontrada | Studio Clareira" },
@@ -17,13 +18,6 @@ export const metadata: Metadata = {
 
 const MENSAGEM = "Olá, vim pelo site do Studio Clareira e não achei a página que procurava.";
 
-/* Rasgos da página (seeds 2300–2399). */
-const R = {
-  folha: folha(2301),
-  fitaA: fita(2303),
-  fitaB: fita(2305),
-};
-
 export default function NotFound() {
   const whats = waLink(MENSAGEM);
   return (
@@ -33,7 +27,7 @@ export default function NotFound() {
         <section className={s.cabeca} aria-labelledby="titulo" data-zap-esconde>
           <p className={s.gigante} aria-hidden data-t="404" />
           <div className={s.folhaWrap}>
-            <div className={`${casca.papel} ${s.folha}`} style={v("--rasgo", R.folha)}>
+            <div className={`${casca.papel} ${s.folha} ${rg.naoAchadaFolha}`}>
               <h1 id="titulo" className={s.h1}>
                 Você saiu da trilha.
               </h1>
@@ -59,8 +53,8 @@ export default function NotFound() {
                 Chamar no WhatsApp
               </a>
             </div>
-            <Fita rasgoCss={R.fitaA} className={s.fitaA} />
-            <Fita rasgoCss={R.fitaB} className={s.fitaB} />
+            <Fita rasgo={rg.naoAchadaFitaA} className={s.fitaA} />
+            <Fita rasgo={rg.naoAchadaFitaB} className={s.fitaB} />
             <Recorte src={ADESIVO.cursor.src} caixa={ADESIVO.cursor.caixa} className={s.cursor} />
           </div>
         </section>

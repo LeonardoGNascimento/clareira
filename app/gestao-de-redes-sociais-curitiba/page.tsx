@@ -1,9 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
 import s from "./pagina.module.css";
+import rg from "./rasgos.module.css";
 import { agencia, quiz, waLink } from "../agencia";
 import { Pagina, Cabeca, Perguntas, Chamada } from "../_casca/Pagina";
-import { ADESIVO, Campo, Fita, Recorte, casca, fita, folha, tarja, v } from "../_casca/ui";
+import { ADESIVO, Campo, Fita, Recorte, casca, serie } from "../_casca/ui";
 import { faqLd, metaPagina, servicoLd } from "../_casca/seo";
 import { ArtigosDoServico } from "../_casca/Artigos";
 
@@ -113,22 +114,6 @@ const ENTREGAS = [
   },
 ];
 
-/* Rasgos da página (seeds 1000–1199, fora das da home). */
-const R = {
-  intro: folha(1001),
-  introFita: fita(1003),
-  quote: folha(1011),
-  quoteFita: fita(1013),
-  dor: [folha(1021), folha(1023), folha(1025), folha(1027)],
-  dorFita: [fita(1031), fita(1033)],
-  entregaFundo: tarja(1041),
-  peca: [folha(1061), folha(1063), folha(1065)],
-  pecaFita: [fita(1071), fita(1073), fita(1075)],
-  nota: folha(1081),
-  notaFita: fita(1083),
-  caminho: [folha(1091), folha(1093)],
-};
-
 export default function Page() {
   return (
     <Pagina
@@ -163,7 +148,7 @@ export default function Page() {
       />
 
       {/* ───────── O que é ───────── */}
-      <Campo cor="noite" seed={1101} titulo="t-o-que-e" className={s.intro}>
+      <Campo cor="noite" rasgo={rg.bordaOQueE} titulo="t-o-que-e" className={s.intro}>
         <div className={s.introGrade}>
           <h2 id="t-o-que-e" className={s.introH}>
             Gestão de redes sociais é decidir o que dizer, não só publicar.
@@ -189,7 +174,7 @@ export default function Page() {
       </Campo>
 
       {/* ───────── As quatro dores ───────── */}
-      <Campo cor="linho" seed={1103} id="o-que-trava" titulo="t-trava" className={s.dores}>
+      <Campo cor="linho" rasgo={rg.bordaTrava} id="o-que-trava" titulo="t-trava" className={s.dores}>
         <div className={s.doresTopo}>
           <h2 id="t-trava" className={s.h2}>
             O que trava o seu perfil
@@ -203,7 +188,7 @@ export default function Page() {
         <ul className={s.doresLista}>
           {DORES.map((d, i) => (
             <li key={d.id} className={`${s.dor} ${s[`dor_${d.id}` as keyof typeof s]}`}>
-              <div className={`${casca.papel} ${s.dorFolha}`} style={v("--rasgo", R.dor[i])}>
+              <div className={`${casca.papel} ${s.dorFolha} ${serie(rg, "dor", i)}`}>
                 <span className={s.dorLetra} aria-hidden>
                   {d.letra}
                 </span>
@@ -227,14 +212,14 @@ export default function Page() {
                   Falar sobre isso no WhatsApp
                 </a>
               </div>
-              {i % 2 === 0 && <Fita rasgoCss={R.dorFita[i / 2]} className={`${s.dorFitaTopo}`} />}
+              {i % 2 === 0 && <Fita rasgo={serie(rg, "dorFita", i / 2)} className={`${s.dorFitaTopo}`} />}
             </li>
           ))}
         </ul>
       </Campo>
 
       {/* ───────── O que está incluído ───────── */}
-      <Campo cor="verde" seed={1105} id="o-que-inclui" titulo="t-inclui" className={s.inclui}>
+      <Campo cor="verde" rasgo={rg.bordaInclui} id="o-que-inclui" titulo="t-inclui" className={s.inclui}>
         <div className={s.incluiGrade}>
           <div className={s.incluiLado}>
             <h2 id="t-inclui" className={`${s.h2} ${s.h2Claro}`}>
@@ -245,19 +230,19 @@ export default function Page() {
               Seis frentes, da estratégia ao post publicado. O que entra para a sua marca sai na proposta.
             </p>
             <figure className={s.quoteWrap}>
-              <div className={`${casca.papel} ${s.quote}`} style={v("--rasgo", R.quote)}>
+              <div className={`${casca.papel} ${s.quote} ${rg.quote}`}>
                 <blockquote>
                   Frequência enche o feed. Estratégia enche a memória do cliente.
                 </blockquote>
                 <figcaption>Do post &ldquo;Presença não é só postar&rdquo;, do feed da agência.</figcaption>
               </div>
-              <Fita rasgoCss={R.quoteFita} className={s.quoteFita} />
+              <Fita rasgo={rg.quoteFita} className={s.quoteFita} />
             </figure>
           </div>
           <ol className={s.entregas}>
             {ENTREGAS.map((e) => (
               <li key={e.t} className={s.entrega}>
-                <span className={s.entregaFundo} style={v("--rasgo", R.entregaFundo)} aria-hidden />
+                <span className={`${s.entregaFundo} ${rg.entregaFundo}`} aria-hidden />
                 <h3 className={s.entregaT}>{e.t}</h3>
                 <p className={s.entregaD}>{e.d}</p>
               </li>
@@ -267,7 +252,7 @@ export default function Page() {
       </Campo>
 
       {/* ───────── Método da agência ───────── */}
-      <Campo cor="noite" seed={1107} id="metodo" titulo="t-metodo" className={s.metodo}>
+      <Campo cor="noite" rasgo={rg.bordaMetodo} id="metodo" titulo="t-metodo" className={s.metodo}>
         <h2 id="t-metodo" className={`${s.h2} ${s.h2Claro}`}>
           O mesmo método em todo projeto
         </h2>
@@ -283,7 +268,7 @@ export default function Page() {
       </Campo>
 
       {/* ───────── Peças reais do feed ───────── */}
-      <Campo cor="linho" seed={1109} id="pecas-do-feed" titulo="t-feed" className={s.feed}>
+      <Campo cor="linho" rasgo={rg.bordaFeed} id="pecas-do-feed" titulo="t-feed" className={s.feed}>
         <div className={s.feedGrade}>
           <div className={s.feedTexto}>
             <h2 id="t-feed" className={s.h2}>
@@ -295,14 +280,14 @@ export default function Page() {
               cuidado com estratégia, texto e design que a gestão de redes sociais leva para o seu perfil.
             </p>
             <div className={s.notaWrap}>
-              <div className={`${casca.papel} ${s.nota}`} style={v("--rasgo", R.nota)}>
+              <div className={`${casca.papel} ${s.nota} ${rg.nota}`}>
                 <p>Não são projetos de clientes. São a nossa própria presença, em uso.</p>
               </div>
-              <Fita rasgoCss={R.notaFita} className={s.notaFita} />
+              <Fita rasgo={rg.notaFita} className={s.notaFita} />
             </div>
           </div>
           <figure className={`${s.peca} ${s.peca_a}`}>
-            <div className={`${casca.papel} ${s.pecaFoto}`} style={v("--rasgo", R.peca[0])}>
+            <div className={`${casca.papel} ${s.pecaFoto} ${rg.peca0}`}>
               <Image
                 src="/posts/post-travar-perfil.jpg"
                 alt="Post do feed da agência: O que você acha que pode travar seu perfil? A. Constância de postar. B. Estratégia e ideias de conteúdo. C. Criatividade para criar. D. Tempo para produzir."
@@ -311,11 +296,11 @@ export default function Page() {
                 sizes="(min-width: 900px) 28vw, (min-width: 600px) 55vw, 72vw"
               />
             </div>
-            <Fita rasgoCss={R.pecaFita[0]} className={s.pecaFita} />
+            <Fita rasgo={rg.pecaFita0} className={s.pecaFita} />
             <figcaption className={s.legenda}>Post do feed da agência: a enquete sobre o que trava o perfil.</figcaption>
           </figure>
           <figure className={`${s.peca} ${s.peca_b}`}>
-            <div className={`${casca.papel} ${s.pecaFoto}`} style={v("--rasgo", R.peca[1])}>
+            <div className={`${casca.papel} ${s.pecaFoto} ${rg.peca1}`}>
               <Image
                 src="/posts/post-ponte.jpg"
                 alt="Post do feed da agência: O que o seu negócio precisa é de uma ponte, entre quem você é e quem precisa te encontrar. Um lobo atravessa uma ponte suspensa sob um feixe de luz."
@@ -324,11 +309,11 @@ export default function Page() {
                 sizes="(min-width: 900px) 22vw, (min-width: 600px) 43vw, 57vw"
               />
             </div>
-            <Fita rasgoCss={R.pecaFita[1]} className={s.pecaFita} />
+            <Fita rasgo={rg.pecaFita1} className={s.pecaFita} />
             <figcaption className={s.legenda}>Post do feed da agência: a ponte entre a marca e quem a procura.</figcaption>
           </figure>
           <figure className={`${s.peca} ${s.peca_c}`}>
-            <div className={`${casca.papel} ${s.pecaFoto}`} style={v("--rasgo", R.peca[2])}>
+            <div className={`${casca.papel} ${s.pecaFoto} ${rg.peca2}`}>
               <Image
                 src="/posts/post-quem-somos.jpg"
                 alt="Post do feed da agência: Studio Clareira, quem somos? Retrato de um lobo de olhos alaranjados diante de uma lua."
@@ -337,14 +322,14 @@ export default function Page() {
                 sizes="(min-width: 900px) 22vw, (min-width: 600px) 34vw, 44vw"
               />
             </div>
-            <Fita rasgoCss={R.pecaFita[2]} className={s.pecaFita} />
+            <Fita rasgo={rg.pecaFita2} className={s.pecaFita} />
             <figcaption className={s.legenda}>Post do feed da agência: &ldquo;Quem somos?&rdquo;.</figcaption>
           </figure>
         </div>
       </Campo>
 
       {/* ───────── Por onde começar ───────── */}
-      <Campo cor="verde" seed={1111} id="por-onde-comecar" titulo="t-comecar" className={s.comeca}>
+      <Campo cor="verde" rasgo={rg.bordaComecar} id="por-onde-comecar" titulo="t-comecar" className={s.comeca}>
         <h2 id="t-comecar" className={`${s.h2} ${s.h2Claro}`}>
           Por onde começar: perfil, identidade ou página
         </h2>
@@ -357,7 +342,7 @@ export default function Page() {
           , junto com design gráfico e landing pages. Estes são os três pontos de partida mais comuns.
         </p>
         <ul className={s.caminhos}>
-          <li className={`${casca.papel} ${s.caminho}`} style={v("--rasgo", R.caminho[0])}>
+          <li className={`${casca.papel} ${s.caminho} ${rg.caminho0}`}>
             <h3 className={s.h3}>A marca ainda não tem cara</h3>
             <p className={s.corpo}>
               Sem símbolo, paleta e tipografia definidos, cada post nasce do zero. Comece pela{" "}
@@ -367,7 +352,7 @@ export default function Page() {
               e depois leve a marca para o feed.
             </p>
           </li>
-          <li className={`${casca.papel} ${s.caminho}`} style={v("--rasgo", R.caminho[1])}>
+          <li className={`${casca.papel} ${s.caminho} ${rg.caminho1}`}>
             <h3 className={s.h3}>Gente vê o perfil, mas pouca gente chama</h3>
             <p className={s.corpo}>
               O perfil mostra a marca; a landing page explica a oferta e leva a pessoa a chamar. Veja como funciona a{" "}
@@ -389,9 +374,9 @@ export default function Page() {
         </ul>
       </Campo>
 
-      <Perguntas itens={PERGUNTAS} titulo="Perguntas sobre gestão de redes sociais" seed={1113} />
+      <Perguntas itens={PERGUNTAS} titulo="Perguntas sobre gestão de redes sociais" rasgo={rg.bordaPerguntas} />
 
-      <ArtigosDoServico servico="/gestao-de-redes-sociais-curitiba" seed={1117} />
+      <ArtigosDoServico servico="/gestao-de-redes-sociais-curitiba" rasgo={rg.bordaArtigos} />
 
       {/* RASCUNHO: título e texto da chamada final. */}
       <Chamada
@@ -399,7 +384,7 @@ export default function Page() {
         texto="Conte o momento da marca pelo WhatsApp. A gente entende o que trava o perfil e diz se faz sentido seguir."
         mensagem={MENSAGEM}
         botao="Falar sobre redes sociais"
-        seed={1115}
+        rasgo={rg.bordaChamada}
       />
     </Pagina>
   );

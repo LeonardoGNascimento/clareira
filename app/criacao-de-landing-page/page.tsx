@@ -3,8 +3,9 @@ import Link from "next/link";
 import { agencia } from "../agencia";
 import { Cabeca, Chamada, Pagina, Perguntas } from "../_casca/Pagina";
 import { faqLd, metaPagina, servicoLd } from "../_casca/seo";
-import { ADESIVO, Campo, Fita, Recorte, casca, fita, folha, tarja, v } from "../_casca/ui";
+import { ADESIVO, Campo, Fita, Recorte, casca } from "../_casca/ui";
 import s from "./pagina.module.css";
+import rg from "./rasgos.module.css";
 import { ArtigosDoServico } from "../_casca/Artigos";
 
 const CAMINHO = "/criacao-de-landing-page";
@@ -56,23 +57,6 @@ const ld = [
   }),
   faqLd(PERGUNTAS, CAMINHO),
 ];
-
-/* Seeds de rasgo desta página: 1400–1599. */
-const R = {
-  oQue: folha(1401),
-  insta: folha(1402),
-  basta: folha(1403),
-  falta: folha(1404),
-  anat: folha(1405),
-  antes: folha(1406),
-  depois: folha(1407),
-  legenda: tarja(1408),
-  fitaA: fita(1410),
-  fitaB: fita(1411),
-  fitaC: fita(1412),
-  fitaD: fita(1413),
-  fitaE: fita(1414),
-};
 
 /* RASCUNHO: entregas do serviço 03 da home, explicadas. */
 const ENTREGAS = [
@@ -181,9 +165,9 @@ export default function Page() {
       />
 
       {/* ───────── O que é ───────── */}
-      <Campo cor="linho" seed={1450} titulo="t-oque" className={s.campo}>
+      <Campo cor="linho" rasgo={rg.bordaOque} titulo="t-oque" className={s.campo}>
         <div className={s.oQue}>
-          <div className={`${casca.papel} ${s.folhaGrande}`} style={v("--rasgo", R.oQue)}>
+          <div className={`${casca.papel} ${s.folhaGrande} ${rg.oQue}`}>
             {/* RASCUNHO: texto desta seção */}
             <h2 id="t-oque" className={s.h2}>
               O que é uma landing page e quando ela faz sentido
@@ -199,9 +183,9 @@ export default function Page() {
               chegar nele sem rodeio.
             </p>
           </div>
-          <Fita rasgoCss={R.fitaA} className={s.fitaOQue} />
+          <Fita rasgo={rg.fitaA} className={s.fitaOQue} />
 
-          <aside className={`${casca.papel} ${s.folhaInsta}`} style={v("--rasgo", R.insta)}>
+          <aside className={`${casca.papel} ${s.folhaInsta} ${rg.insta}`}>
             {/* RASCUNHO: texto desta seção */}
             <h3 className={s.h3}>E o Instagram?</h3>
             <p className={s.p}>
@@ -210,31 +194,31 @@ export default function Page() {
             </p>
             <p className={s.destaque}>Visita sem conversa é vitrine sem porta.</p>
           </aside>
-          <Fita rasgoCss={R.fitaB} className={s.fitaInsta} />
+          <Fita rasgo={rg.fitaB} className={s.fitaInsta} />
           <Recorte src={ADESIVO.cursor.src} caixa={ADESIVO.cursor.caixa} className={s.adesivoCursor} />
         </div>
       </Campo>
 
       {/* ───────── Landing page ou site ───────── */}
-      <Campo cor="noite" seed={1460} titulo="t-ousite" className={s.campo}>
+      <Campo cor="noite" rasgo={rg.bordaOusite} titulo="t-ousite" className={s.campo}>
         <h2 id="t-ousite" className={`${s.h2} ${s.h2Claro}`}>
           Landing page ou site: qual vem primeiro
         </h2>
         {/* RASCUNHO: comparação honesta entre landing page e site */}
         <div className={s.duas}>
-          <div className={`${casca.papel} ${s.basta}`} style={v("--rasgo", R.basta)}>
+          <div className={`${casca.papel} ${s.basta} ${rg.basta}`}>
             <h3 className={s.h3}>A landing page basta quando</h3>
             <p className={s.p}>Você vende uma coisa, ou um grupo de serviços parecidos, e quer que a pessoa chame.</p>
             <p className={s.p}>As visitas vêm de um link específico: a bio, um anúncio, uma mensagem.</p>
             <p className={s.p}>Você precisa de algo no ar sem montar um site inteiro.</p>
           </div>
-          <div className={`${casca.papel} ${s.falta}`} style={v("--rasgo", R.falta)}>
+          <div className={`${casca.papel} ${s.falta} ${rg.falta}`}>
             <h3 className={s.h3}>O site faz falta quando</h3>
             <p className={s.p}>A empresa tem muitos serviços ou produtos, e cada um pede a sua página.</p>
             <p className={s.p}>Quem busca precisa de informação em profundidade, com várias seções ou artigos.</p>
             <p className={s.p}>Você quer ser encontrado no Google por várias buscas diferentes.</p>
           </div>
-          <Fita rasgoCss={R.fitaC} className={s.fitaBasta} />
+          <Fita rasgo={rg.fitaC} className={s.fitaBasta} />
         </div>
         <p className={`${s.p} ${s.pClaro} ${s.fecho}`}>
           Não é uma escolha para sempre. Muita empresa começa pela landing page, que é menor, e soma páginas conforme a
@@ -243,7 +227,7 @@ export default function Page() {
       </Campo>
 
       {/* ───────── Incluído ───────── */}
-      <Campo cor="linho" seed={1470} titulo="t-incluido" className={s.campo}>
+      <Campo cor="linho" rasgo={rg.bordaIncluido} titulo="t-incluido" className={s.campo}>
         <h2 id="t-incluido" className={s.h2}>
           O que está incluído na criação da landing page
         </h2>
@@ -259,7 +243,7 @@ export default function Page() {
       </Campo>
 
       {/* ───────── Anatomia ───────── */}
-      <Campo cor="verde" seed={1480} titulo="t-anatomia" className={s.campo}>
+      <Campo cor="verde" rasgo={rg.bordaAnatomia} titulo="t-anatomia" className={s.campo}>
         <div className={s.anat}>
           <div className={s.anatTopo}>
             {/* RASCUNHO: texto da anatomia */}
@@ -273,12 +257,12 @@ export default function Page() {
           </div>
           <figure className={s.anatFigura}>
             <Navegador />
-            <Fita rasgoCss={R.fitaD} className={s.fitaFigura} />
-            <figcaption className={s.legenda} style={v("--rasgo", R.legenda)}>
+            <Fita rasgo={rg.fitaD} className={s.fitaFigura} />
+            <figcaption className={`${s.legenda} ${rg.legenda}`}>
               A landing page da própria agência
             </figcaption>
           </figure>
-          <ol className={`${casca.papel} ${s.partes}`} style={v("--rasgo", R.anat)}>
+          <ol className={`${casca.papel} ${s.partes} ${rg.anat}`}>
             {PARTES.map((p) => (
               <li key={p.nome} className={s.parte}>
                 <h3 className={s.h4}>{p.nome}</h3>
@@ -290,7 +274,7 @@ export default function Page() {
       </Campo>
 
       {/* ───────── Método da agência ───────── */}
-      <Campo cor="linho" seed={1490} titulo="t-metodo" className={s.campo}>
+      <Campo cor="linho" rasgo={rg.bordaMetodo} titulo="t-metodo" className={s.campo}>
         <h2 id="t-metodo" className={s.h2}>
           O mesmo método em todo projeto
         </h2>
@@ -306,13 +290,13 @@ export default function Page() {
       </Campo>
 
       {/* ───────── Antes e depois ───────── */}
-      <Campo cor="noite" seed={1500} titulo="t-antesdepois" className={s.campo}>
+      <Campo cor="noite" rasgo={rg.bordaAntesdepois} titulo="t-antesdepois" className={s.campo}>
         <h2 id="t-antesdepois" className={`${s.h2} ${s.h2Claro}`}>
           Antes e depois da landing page
         </h2>
         {/* RASCUNHO: links internos */}
         <div className={s.duas}>
-          <div className={`${casca.papel} ${s.antes}`} style={v("--rasgo", R.antes)}>
+          <div className={`${casca.papel} ${s.antes} ${rg.antes}`}>
             <h3 className={s.h3}>Antes: a marca clara</h3>
             <p className={s.p}>
               A landing page herda a identidade da marca. Se o logotipo, as cores e o jeito de falar ainda não estão
@@ -323,7 +307,7 @@ export default function Page() {
               .
             </p>
           </div>
-          <div className={`${casca.papel} ${s.depois}`} style={v("--rasgo", R.depois)}>
+          <div className={`${casca.papel} ${s.depois} ${rg.depois}`}>
             <h3 className={s.h3}>Depois: gente chegando</h3>
             <p className={s.p}>
               A página existe, falta quem chegue até ela. O conteúdo faz esse trabalho: a{" "}
@@ -333,7 +317,7 @@ export default function Page() {
               mantém o perfil ativo e aponta o link da bio para a sua landing page.
             </p>
           </div>
-          <Fita rasgoCss={R.fitaE} className={s.fitaAntes} />
+          <Fita rasgo={rg.fitaE} className={s.fitaAntes} />
         </div>
         <p className={`${s.p} ${s.pClaro} ${s.fecho}`}>
           A landing page é uma das três frentes da{" "}
@@ -344,12 +328,12 @@ export default function Page() {
         </p>
       </Campo>
 
-      <Perguntas itens={PERGUNTAS} seed={1510} titulo="Perguntas sobre landing page" />
+      <Perguntas itens={PERGUNTAS} rasgo={rg.bordaPerguntas} titulo="Perguntas sobre landing page" />
 
-      <ArtigosDoServico servico="/criacao-de-landing-page" seed={1515} />
+      <ArtigosDoServico servico="/criacao-de-landing-page" rasgo={rg.bordaArtigos} />
 
       <Chamada
-        seed={1520}
+        rasgo={rg.bordaChamada}
         titulo="Visita sem conversa é vitrine sem porta."
         texto="Conte pelo WhatsApp o que você vende e de onde vêm os seus clientes. A gente entende se a landing page é o próximo passo."
         mensagem={MENSAGEM}

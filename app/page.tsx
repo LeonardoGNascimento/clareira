@@ -1,64 +1,19 @@
-import { Fragment, type CSSProperties } from "react";
+import { Fragment } from "react";
 import Image, { getImageProps } from "next/image";
 import styles from "./page.module.css";
-import { rasgo } from "./rasgo";
+import rg from "./rasgos.module.css";
+import crg from "./_casca/rasgos.module.css";
 import Link from "next/link";
 import { ZapFlutuante } from "./_casca/ZapFlutuante";
 import { Rodape, Topo } from "./_casca/Pagina";
 import { SERVICOS as PAGINAS_SERVICO } from "./_casca/rotas";
+import { serie } from "./_casca/ui";
 import { agencia, quiz, waLink } from "./agencia";
 import { abs } from "./site";
 
 const WHATS = waLink();
 const FONE = agencia.whatsappVisivel;
 const DIAGNOSTICO = waLink("Olá, vim pelo site do Studio Clareira e quero o diagnóstico gratuito do meu perfil. Meu @ é: ");
-
-/* Rasgos fixos (seed = identidade da peça), calculados uma vez. */
-const R = {
-  folha: rasgo(3, { t: 1.8, b: 1.6, l: 0.5, r: 0.5, sx: 1.4, sy: 9 }),
-  marca: rasgo(7, { t: 7, b: 7, l: 2.4, r: 2.4, sx: 3, sy: 25 }),
-  papelPrint: rasgo(11, { t: 1.2, b: 1.2, l: 1.6, r: 1.6, sx: 2, sy: 6 }),
-  foto: rasgo(19, { t: 1.4, b: 1.4, l: 2.2, r: 2.2, sx: 2.5, sy: 6 }),
-  fitaA: rasgo(23, { l: 7, r: 7, sx: 50, sy: 12.5 }),
-  fitaB: rasgo(29, { l: 7, r: 7, sx: 50, sy: 12.5 }),
-  fitaC: rasgo(31, { l: 7, r: 7, sx: 50, sy: 12.5 }),
-  card: rasgo(37, { t: 1.2, b: 1.2, l: 1.2, r: 1.2, sx: 2, sy: 6 }),
-  opcoes: rasgo(41, { t: 1.8, b: 2.4, l: 0.8, r: 0.8, sx: 1.6, sy: 8 }),
-  resposta: rasgo(43, { t: 2, b: 2, l: 0.8, r: 0.8, sx: 1.6, sy: 8 }),
-};
-/* Borda rasgada de cada campo novo (só o topo entra; os lados e a base são retos). */
-const BORDA = {
-  servicos: rasgo(71, { t: 75, sx: 1.6, sy: 100 }),
-  pratica: rasgo(73, { t: 75, sx: 1.6, sy: 100 }),
-  sobre: rasgo(79, { t: 75, sx: 1.6, sy: 100 }),
-  projetos: rasgo(89, { t: 75, sx: 1.6, sy: 100 }),
-  diagnostico: rasgo(93, { t: 75, sx: 1.6, sy: 100 }),
-  perguntas: rasgo(97, { t: 75, sx: 1.6, sy: 100 }),
-  fim: rasgo(101, { t: 75, sx: 1.6, sy: 100 }),
-};
-const FOLHA = (seed: number) => rasgo(seed, { t: 1.4, b: 1.4, l: 1.1, r: 1.1, sx: 2, sy: 6 });
-const SV = [FOLHA(107), FOLHA(109), FOLHA(113)];
-const SVFOTO = [
-  rasgo(127, { t: 1.4, b: 1.4, l: 1.8, r: 1.8, sx: 2.5, sy: 6 }),
-  rasgo(131, { t: 1.4, b: 1.4, l: 1.8, r: 1.8, sx: 2.5, sy: 6 }),
-  rasgo(137, { t: 1.4, b: 1.4, l: 1.8, r: 1.8, sx: 2.5, sy: 6 }),
-];
-const PASSO = [FOLHA(139), FOLHA(149), FOLHA(151), FOLHA(157)];
-const PECA = [163, 167, 173, 179, 181, 191].map((s) => rasgo(s, { t: 1.2, b: 1.2, l: 1.5, r: 1.5, sx: 2.2, sy: 6 }));
-const LEGENDA = rasgo(193, { t: 12, b: 12, l: 2, r: 2, sx: 4, sy: 25 });
-const NOTA = FOLHA(197);
-const SOBRE = {
-  texto: FOLHA(199),
-  quadro: rasgo(211, { t: 1.4, b: 1.4, l: 1.8, r: 1.8, sx: 2.5, sy: 6 }),
-  pessoa: FOLHA(223),
-};
-const PILAR = [229, 233, 239].map((s) => rasgo(s, { t: 9, b: 9, l: 2.4, r: 2.4, sx: 4, sy: 25 }));
-const PERG = Array.from({ length: 8 }, (_, i) => rasgo(241 + i * 2, { t: 14, b: 14, l: 0.6, r: 0.6, sx: 3, sy: 25 }));
-const FIM = {
-  marca: rasgo(257, { t: 7, b: 7, l: 2.4, r: 2.4, sx: 3, sy: 25 }),
-  penhascoE: rasgo(263, { t: 22, b: 0, l: 0, r: 9, sx: 5, sy: 8 }),
-  penhascoD: rasgo(269, { t: 22, b: 0, l: 9, r: 0, sx: 5, sy: 8 }),
-};
 
 /* Pontes de corda: cabos e pendurais calculados uma vez (curva quadrática, x linear). */
 const PONTE = (() => {
@@ -79,13 +34,6 @@ const PONTE = (() => {
     pendurais: pend.join(""),
   };
 })();
-
-const OPCOES = [51, 53, 59, 61, 67].map((sd) => rasgo(sd, { t: 9, b: 9, l: 2.4, r: 2.4, sx: 4, sy: 25 }));
-/* Projetos (R4) e diagnóstico (R8): rasgos calculados uma vez. */
-const CASE_PAPEL = [307, 311, 313, 317].map((sd) => rasgo(sd, { t: 1.2, b: 1.2, l: 1.6, r: 1.6, sx: 2, sy: 6 }));
-const DIAG_FOLHA = FOLHA(353);
-
-const v = (name: string, value: string) => ({ [name]: value }) as CSSProperties;
 
 /* Lobo do hero com direção de arte: no celular em pé a moldura é uma faixa 16:10 no rosto (CSS em .foto), então
    o celular baixa lobo-lua-faixa.jpg (recorte 1076x717 do mesmo cartaz, centrado no rosto) e não o cartaz vertical
@@ -116,8 +64,9 @@ function Logo({ className }: { className?: string }) {
   );
 }
 
-function Fita({ rasgoCss, className }: { rasgoCss: string; className: string }) {
-  return <span aria-hidden className={`${styles.fita} ${className}`} style={v("--rasgo", rasgoCss)} />;
+/** Fita adesiva. `rasgo` é a classe do recorte (crg.fitaN, da casca). */
+function Fita({ rasgo, className }: { rasgo: string; className: string }) {
+  return <span aria-hidden className={`${styles.fita} ${rasgo} ${className}`} />;
 }
 
 /* RASCUNHO: confirmar as respostas e os serviços a que apontam com o dono. O rótulo e a mensagem do WhatsApp vêm de `quiz`. */
@@ -393,8 +342,6 @@ const PERGUNTAS = [
   },
 ];
 
-
-
 /* Dados estruturados (schema.org): negócio local + perguntas. Só usa o que está confirmado em agencia.ts. */
 function jsonLd() {
   const home = abs("/");
@@ -456,7 +403,7 @@ export default function Cartaz() {
           <p className={styles.gigante} aria-hidden data-t="Lembrado" />
 
           <div className={styles.folhaWrap}>
-            <div className={styles.folha} style={v("--rasgo", R.folha)}>
+            <div className={`${styles.folha} ${rg.folha}`}>
               {/* O h1 leva a identificação (palavra-chave) + o slogan; o visual é o mesmo de antes. */}
               <h1 id="titulo" className={styles.h1Grupo}>
                 {/* identificação: diz o que a empresa é (CONTEUDO.md, seção 1) */}
@@ -470,7 +417,7 @@ export default function Cartaz() {
                 <span className={styles.h1}>
                   <span className={styles.h1Linha}>Presença</span>
                   <span className={styles.h1Linha}>não é só postar,</span>
-                  <span className={styles.marca} style={v("--rasgo", R.marca)}>
+                  <span className={`${styles.marca} ${rg.marca}`}>
                     <span className={styles.marcaTxt}>é ser lembrado</span>
                   </span>
                 </span>
@@ -486,13 +433,13 @@ export default function Cartaz() {
               {/* RASCUNHO (R1): confirmar com o dono */}
               <p className={styles.micro}>A primeira conversa é pelo WhatsApp e não tem custo.</p>
             </div>
-            <Fita rasgoCss={R.fitaA} className={styles.fitaFolhaA} />
-            <Fita rasgoCss={R.fitaB} className={styles.fitaFolhaB} />
+            <Fita rasgo={crg.fita0} className={styles.fitaFolhaA} />
+            <Fita rasgo={crg.fita1} className={styles.fitaFolhaB} />
           </div>
 
           <figure className={styles.printWrap}>
-            <div className={styles.print} style={v("--rasgo", R.papelPrint)}>
-              <div className={styles.foto} style={v("--rasgo", R.foto)}>
+            <div className={`${styles.print} ${rg.papelPrint}`}>
+              <div className={`${styles.foto} ${rg.foto}`}>
                 {/* Celular em pé mostra só uma faixa 16:10 no rosto: baixa o recorte da faixa, não o cartaz inteiro. */}
                 <picture>
                   <source media={LOBO.faixaMedia} srcSet={LOBO.faixa} sizes="86vw" />
@@ -500,7 +447,7 @@ export default function Cartaz() {
                 </picture>
               </div>
             </div>
-            <Fita rasgoCss={R.fitaC} className={styles.fitaPrint} />
+            <Fita rasgo={crg.fita2} className={styles.fitaPrint} />
           </figure>
 
         </section>
@@ -519,7 +466,7 @@ export default function Cartaz() {
 
           <div className={styles.travaGrade}>
             <div className={styles.cardWrap}>
-              <div className={styles.card} style={v("--rasgo", R.card)}>
+              <div className={`${styles.card} ${rg.card}`}>
                 <h2 id="pergunta" className={styles.pergunta}>
                   <span className={styles.perguntaA}>O que você acha que pode</span>{" "}
                   <span className={styles.perguntaB}>travar seu perfil?</span>
@@ -541,14 +488,13 @@ export default function Cartaz() {
               ))}
 
               <div className={styles.opcoesWrap}>
-                <div className={styles.opcoes} style={v("--rasgo", R.opcoes)}>
+                <div className={`${styles.opcoes} ${rg.opcoes}`}>
                   <p className={styles.dica}>Escolha uma alternativa e veja como a agência resolve.</p>
                   {ALTERNATIVAS.map((a, i) => (
                     <Fragment key={a.id}>
                       <label
                         htmlFor={`t-${a.id}`}
-                        className={`${styles.opcao} ${styles[`opcao_${a.id}` as keyof typeof styles]}`}
-                        style={v("--rasgo", OPCOES[i])}
+                        className={`${styles.opcao} ${styles[`opcao_${a.id}` as keyof typeof styles]} ${serie(rg, "opcao", i)}`}
                       >
                         <span className={styles.letra}>{a.letra}.</span>
                         <span className={styles.opcaoTxt}>{a.q.opcao}</span>
@@ -556,8 +502,7 @@ export default function Cartaz() {
                       {/* Celular: a resposta abre logo abaixo da alternativa tocada (no desktop fica a folha ao lado). */}
                       <div className={styles.inlineWrap}>
                         <div
-                          className={`${styles.inline} ${styles[`inl_${a.id}` as keyof typeof styles]}`}
-                          style={v("--rasgo", R.resposta)}
+                          className={`${styles.inline} ${styles[`inl_${a.id}` as keyof typeof styles]} ${rg.resposta}`}
                         >
                           {/* cópia de layout do celular: não é título (o título da resposta é o h3 da folha) */}
                           <p className={styles.inlineServico}>{a.servico}</p>
@@ -574,11 +519,11 @@ export default function Cartaz() {
                     </Fragment>
                   ))}
                 </div>
-                <Fita rasgoCss={R.fitaA} className={styles.fitaOpcoes} />
+                <Fita rasgo={crg.fita0} className={styles.fitaOpcoes} />
               </div>
 
               <div className={styles.respostas} aria-live="polite">
-                <div className={styles.respostaFolha} style={v("--rasgo", R.resposta)}>
+                <div className={`${styles.respostaFolha} ${rg.resposta}`}>
                   <div className={styles.respVazia}>
                     <p className={styles.respostaQuem}>A agência responde</p>
                     <p className={styles.respostaTitulo}>Escolha uma alternativa.</p>
@@ -605,9 +550,8 @@ export default function Cartaz() {
         {/* ───────── Serviços: três folhas coladas no muro ───────── */}
         <section
           id="servicos"
-          className={`${styles.campo} ${styles.linho} ${styles.sv}`}
+          className={`${styles.campo} ${styles.linho} ${styles.sv} ${rg.bordaServicos}`}
           aria-labelledby="t-servicos"
-          style={v("--rasgo", BORDA.servicos)}
         >
           <Recorte src="/brand/selo-lobo.svg" caixa={CAIXA.selo} className={styles.svSelo} />
           <div className={styles.svTopo}>
@@ -624,7 +568,7 @@ export default function Cartaz() {
           <div className={styles.svLista}>
             {SERVICOS.map((s, i) => (
               <article key={s.id} className={`${styles.svItem} ${styles[`sv_${s.id}` as keyof typeof styles]}`}>
-                <div className={styles.svFolha} style={v("--rasgo", SV[i])}>
+                <div className={`${styles.svFolha} ${serie(rg, "sv", i)}`}>
                   <p className={styles.svNum} aria-hidden>
                     {s.n}
                   </p>
@@ -641,7 +585,7 @@ export default function Cartaz() {
                   </Link>
                 </div>
                 <figure className={styles.svFoto}>
-                  <div className={styles.svPrint} style={v("--rasgo", SVFOTO[i])}>
+                  <div className={`${styles.svPrint} ${serie(rg, "svFoto", i)}`}>
                     {s.foto ? (
                       <Image
                         src={s.foto.src}
@@ -655,9 +599,9 @@ export default function Cartaz() {
                       <Navegador />
                     )}
                   </div>
-                  <Fita rasgoCss={i === 1 ? R.fitaB : R.fitaC} className={styles.svFita} />
+                  <Fita rasgo={i === 1 ? crg.fita1 : crg.fita2} className={styles.svFita} />
                   {!s.foto && (
-                    <figcaption className={styles.svLegenda} style={v("--rasgo", LEGENDA)}>
+                    <figcaption className={`${styles.svLegenda} ${rg.legenda}`}>
                       A landing page da própria agência
                     </figcaption>
                   )}
@@ -684,7 +628,7 @@ export default function Cartaz() {
             </svg>
             <ol className={styles.trilha}>
               <li className={`${styles.passo} ${styles.passo0}`}>
-                <div className={styles.conversa} style={v("--rasgo", PASSO[0])}>
+                <div className={`${styles.conversa} ${rg.passo0}`}>
                   <h3 className={styles.conversaTitulo}>Começa com uma conversa</h3>
                   {/* RASCUNHO: passo zero */}
                   <p className={styles.conversaTexto}>
@@ -701,7 +645,7 @@ export default function Cartaz() {
                   <span className={styles.passoN} aria-hidden>
                     {p.n}
                   </span>
-                  <div className={styles.passoPapel} style={v("--rasgo", PASSO[i + 1])}>
+                  <div className={`${styles.passoPapel} ${serie(rg, "passo", i + 1)}`}>
                     <h3 className={styles.passoNome}>{p.nome}</h3>
                     <p className={styles.passoTexto}>{p.texto}</p>
                     <p className={styles.voce}>
@@ -719,11 +663,10 @@ export default function Cartaz() {
         {agencia.diagnosticoGratuito && (
           <section
             id="diagnostico"
-            className={`${styles.campo} ${styles.laranja} ${styles.dg}`}
+            className={`${styles.campo} ${styles.laranja} ${styles.dg} ${rg.bordaDiagnostico}`}
             aria-labelledby="t-diag"
-            style={v("--rasgo", BORDA.diagnostico)}
           >
-            <div className={styles.dgFolha} style={v("--rasgo", DIAG_FOLHA)}>
+            <div className={`${styles.dgFolha} ${rg.diagFolha}`}>
               {/* RASCUNHO (R8): oferta do diagnóstico */}
               <h2 id="t-diag" className={styles.dgH}>
                 Mande o seu @ e receba 3 pontos de melhoria do seu perfil.
@@ -733,7 +676,7 @@ export default function Cartaz() {
                 Quero o diagnóstico
               </a>
             </div>
-            <Fita rasgoCss={R.fitaB} className={styles.dgFita} />
+            <Fita rasgo={crg.fita1} className={styles.dgFita} />
             <Recorte src="/brand/balao.svg" caixa={CAIXA.balao} className={styles.dgAdesivo} />
           </section>
         )}
@@ -741,9 +684,8 @@ export default function Cartaz() {
         {/* ───────── Na prática: o mural da agência ───────── */}
         <section
           id="trabalho"
-          className={`${styles.campo} ${styles.noite} ${styles.pr}`}
+          className={`${styles.campo} ${styles.noite} ${styles.pr} ${rg.bordaPratica}`}
           aria-labelledby="t-trabalho"
-          style={v("--rasgo", BORDA.pratica)}
         >
           <div className={styles.prTopo}>
             <h2 id="t-trabalho" className={styles.prH}>
@@ -764,7 +706,7 @@ export default function Cartaz() {
                 {PECAS.map((p, i) => (
                   <li key={p.id} className={`${styles.peca} ${styles[`peca_${p.id}` as keyof typeof styles]}`}>
                     <figure>
-                      <div className={styles.pecaPapel} style={v("--rasgo", PECA[i])}>
+                      <div className={`${styles.pecaPapel} ${serie(rg, "peca", i)}`}>
                         <Image
                           src={p.src}
                           alt={p.alt}
@@ -773,8 +715,8 @@ export default function Cartaz() {
                           sizes={`(min-width: 900px) ${p.desk}vw, (min-width: 600px) 40vw, 72vw`}
                         />
                       </div>
-                      <Fita rasgoCss={[R.fitaA, R.fitaB, R.fitaC][i % 3]} className={styles.pecaFita} />
-                      <figcaption className={styles.pecaLegenda} style={v("--rasgo", LEGENDA)}>
+                      <Fita rasgo={serie(crg, "fita", i)} className={styles.pecaFita} />
+                      <figcaption className={`${styles.pecaLegenda} ${rg.legenda}`}>
                         {p.legenda}
                       </figcaption>
                     </figure>
@@ -784,7 +726,7 @@ export default function Cartaz() {
             </div>
             {/* RASCUNHO: texto da seção */}
             <div className={styles.prNota}>
-              <div className={styles.prNotaFolha} style={v("--rasgo", NOTA)}>
+              <div className={`${styles.prNotaFolha} ${rg.nota}`}>
                 <p>A identidade do Studio Clareira em uso e peças do feed da agência.</p>
               </div>
             </div>
@@ -795,9 +737,8 @@ export default function Cartaz() {
         {agencia.cases.length > 0 && (
           <section
             id="projetos"
-            className={`${styles.campo} ${styles.linho} ${styles.pj}`}
+            className={`${styles.campo} ${styles.linho} ${styles.pj} ${rg.bordaProjetos}`}
             aria-labelledby="t-projetos"
-            style={v("--rasgo", BORDA.projetos)}
           >
             <h2 id="t-projetos" className={styles.pjH}>
               Projetos
@@ -806,14 +747,14 @@ export default function Cartaz() {
               {agencia.cases.map((c, i) => (
                 <li key={c.cliente} className={`${styles.pjItem} ${i % 2 ? styles.pjPar : ""}`}>
                   <figure className={styles.pjFoto}>
-                    <div className={styles.pjPapel} style={v("--rasgo", CASE_PAPEL[i % CASE_PAPEL.length])}>
+                    <div className={`${styles.pjPapel} ${serie(rg, "casePapel", i)}`}>
                       <div className={styles.pjImg}>
                         <Image src={c.imagem} alt={c.alt} fill sizes="(min-width: 900px) 56vw, 92vw" />
                       </div>
                     </div>
-                    <Fita rasgoCss={[R.fitaA, R.fitaB, R.fitaC][i % 3]} className={styles.pjFita} />
+                    <Fita rasgo={serie(crg, "fita", i)} className={styles.pjFita} />
                   </figure>
-                  <div className={styles.pjFolha} style={v("--rasgo", SV[i % SV.length])}>
+                  <div className={`${styles.pjFolha} ${serie(rg, "sv", i)}`}>
                     <h3 className={styles.pjCliente}>{c.cliente}</h3>
                     <p className={styles.pjSegmento}>{c.segmento}</p>
                     <ul className={styles.pjChips} aria-label="Serviços feitos">
@@ -837,9 +778,8 @@ export default function Cartaz() {
         {/* ───────── Sobre: a clareira ───────── */}
         <section
           id="sobre"
-          className={`${styles.campo} ${styles.verde} ${styles.sb}`}
+          className={`${styles.campo} ${styles.verde} ${styles.sb} ${rg.bordaSobre}`}
           aria-labelledby="t-sobre"
-          style={v("--rasgo", BORDA.sobre)}
         >
           <h2 id="t-sobre" className={styles.sbH}>
             <span className={styles.sbH1}>Studio Clareira.</span>
@@ -847,7 +787,7 @@ export default function Cartaz() {
           </h2>
 
           <div className={styles.sbTexto}>
-            <div className={styles.sbFolha} style={v("--rasgo", SOBRE.texto)}>
+            <div className={`${styles.sbFolha} ${rg.sobreTexto}`}>
               {/* RASCUNHO (R5): benefício em vez de mitologia */}
               <p className={styles.sbP1}>
                 <strong>Clareira é o momento em que o caminho fica claro.</strong> É isso que a agência entrega: clareza
@@ -855,12 +795,12 @@ export default function Cartaz() {
               </p>
               <p className={styles.sbP2}>O lobo é o nosso jeito de trabalhar: observar o cenário antes de agir.</p>
             </div>
-            <Fita rasgoCss={R.fitaA} className={styles.sbFita} />
+            <Fita rasgo={crg.fita0} className={styles.sbFita} />
           </div>
 
           {agencia.fotoAlisson ? (
             <figure className={styles.sbFoto}>
-              <div className={styles.sbQuadro} style={v("--rasgo", SOBRE.quadro)}>
+              <div className={`${styles.sbQuadro} ${rg.sobreQuadro}`}>
                 <div className={styles.sbRetrato}>
                   <Image
                     src={agencia.fotoAlisson}
@@ -870,7 +810,7 @@ export default function Cartaz() {
                   />
                 </div>
               </div>
-              <Fita rasgoCss={R.fitaC} className={styles.sbFitaFoto} />
+              <Fita rasgo={crg.fita2} className={styles.sbFitaFoto} />
             </figure>
           ) : (
             /* sem foto: o visual do Sobre é o lobo, sem moldura vazia nem legenda de placeholder */
@@ -882,7 +822,7 @@ export default function Cartaz() {
 
           {/* RASCUNHO (R5): apresentação do Alisson */}
           <div className={styles.sbPessoa}>
-            <p className={styles.sbPessoaFolha} style={v("--rasgo", SOBRE.pessoa)}>
+            <p className={`${styles.sbPessoaFolha} ${rg.sobrePessoa}`}>
               À frente da agência está <strong>Alisson Barros Narloch</strong>.
               {agencia.historiaAlisson ? ` ${agencia.historiaAlisson}` : ""}
             </p>
@@ -890,7 +830,7 @@ export default function Cartaz() {
 
           <ul className={styles.pilares}>
             {PILARES.map((p, i) => (
-              <li key={p} className={`${styles.pilar} ${styles[`pilar${i}` as keyof typeof styles]}`} style={v("--rasgo", PILAR[i])}>
+              <li key={p} className={`${styles.pilar} ${styles[`pilar${i}` as keyof typeof styles]} ${serie(rg, "pilar", i)}`}>
                 <span>{p}</span>
               </li>
             ))}
@@ -900,9 +840,8 @@ export default function Cartaz() {
         {/* ───────── Perguntas ───────── */}
         <section
           id="perguntas"
-          className={`${styles.campo} ${styles.linho} ${styles.pg}`}
+          className={`${styles.campo} ${styles.linho} ${styles.pg} ${crg.bordaPerguntas}`}
           aria-labelledby="t-perguntas"
-          style={v("--rasgo", BORDA.perguntas)}
         >
           <div className={styles.pgTopo}>
             <span className={styles.pgInterr} aria-hidden>
@@ -917,7 +856,7 @@ export default function Cartaz() {
             {PERGUNTAS.map((p, i) => (
               <details key={p.q} name="perguntas" className={styles.pgItem} open={i === 0}>
                 <summary className={styles.pgResumo}>
-                  <span className={styles.pgFundo} style={v("--rasgo", PERG[i])} aria-hidden />
+                  <span className={`${styles.pgFundo} ${serie(crg, "pergunta", i)}`} aria-hidden />
                   <span className={styles.pgNum} aria-hidden>
                     {String(i + 1).padStart(2, "0")}
                   </span>
@@ -938,24 +877,23 @@ export default function Cartaz() {
 
         {/* ───────── Chamada final: a ponte ───────── */}
         <section
-          className={`${styles.campo} ${styles.laranja} ${styles.fim}`}
+          className={`${styles.campo} ${styles.laranja} ${styles.fim} ${crg.bordaChamada}`}
           aria-labelledby="t-fim"
-          style={v("--rasgo", BORDA.fim)}
           data-zap-esconde
         >
           <div className={styles.fimLuz} aria-hidden />
           <h2 id="t-fim" className={styles.fimH}>
             <span className={styles.fimH1}>O que o seu negócio precisa é de</span>
             <span className={styles.fimH2}>
-              <span className={styles.fimH2Fundo} style={v("--rasgo", FIM.marca)} />
+              <span className={`${styles.fimH2Fundo} ${rg.fimMarca}`} />
               <span className={styles.fimH2Txt}>uma ponte.</span>
             </span>
           </h2>
 
           <div className={styles.cena}>
             <div className={styles.arte}>
-            <div className={styles.penhascoE} style={v("--rasgo", FIM.penhascoE)} aria-hidden />
-            <div className={styles.penhascoD} style={v("--rasgo", FIM.penhascoD)} aria-hidden />
+            <div className={`${styles.penhascoE} ${rg.penhascoE}`} aria-hidden />
+            <div className={`${styles.penhascoD} ${rg.penhascoD}`} aria-hidden />
             <svg className={styles.ponte} viewBox="0 0 1000 250" preserveAspectRatio="none" aria-hidden focusable="false">
               <path className={styles.pendurais} d={PONTE.pendurais} />
               <path className={styles.cabo} d={PONTE.caboAlto} />

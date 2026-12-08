@@ -2,13 +2,13 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import s from "./pagina.module.css";
+import rg from "./rasgos.module.css";
 import { agencia, waLink } from "../agencia";
-import { rasgo } from "../rasgo";
 import { abs } from "../site";
 import { Cabeca, Chamada, Pagina } from "../_casca/Pagina";
 import { ID_AGENCIA, metaPagina } from "../_casca/seo";
 import { SERVICOS } from "../_casca/rotas";
-import { ADESIVO, Campo, Fita, Recorte, casca, fita, folha, tarja, v } from "../_casca/ui";
+import { ADESIVO, Campo, Fita, Recorte, casca, serie } from "../_casca/ui";
 
 /* RASCUNHO: title e description (o dono aprova depois). */
 export const metadata: Metadata = metaPagina({
@@ -24,27 +24,6 @@ const MIGALHAS = [
   { nome: "Sobre", href: CAMINHO },
 ];
 const MENSAGEM = "Olá, vim pelo site do Studio Clareira e quero conversar sobre a minha marca.";
-
-/* Seeds de rasgo desta página: 1600–1799. */
-const R = {
-  citacao: folha(1601),
-  missao: tarja(1603),
-  fitaCit: fita(1605),
-  lobo: folha(1607),
-  verbo: [1609, 1613, 1619].map((n) => tarja(n)),
-  post: rasgo(1621, { t: 1.4, b: 1.4, l: 1.8, r: 1.8, sx: 2.5, sy: 6 }),
-  legenda: rasgo(1623, { t: 12, b: 12, l: 2, r: 2, sx: 4, sy: 25 }),
-  fitaPost: fita(1625),
-  pessoa: folha(1627),
-  foto: rasgo(1629, { t: 1.4, b: 1.4, l: 1.8, r: 1.8, sx: 2.5, sy: 6 }),
-  fitaFoto: fita(1631),
-  pilar: [1633, 1637, 1639].map((n) => rasgo(n, { t: 6, b: 6, l: 2, r: 2, sx: 4, sy: 20 })),
-  passo: [1641, 1643, 1649].map((n) => folha(n)),
-  servico: [1651, 1657, 1663].map((n) => folha(n)),
-  fitaServ: [1667, 1669, 1671].map((n) => fita(n)),
-  onde: folha(1673),
-  fitaOnde: fita(1677),
-};
 
 /* RASCUNHO: frases curtas de cada pilar (os nomes dos pilares são do manual de marca). */
 const PILARES = [
@@ -106,13 +85,13 @@ export default function Sobre() {
       />
 
       {/* ───────── Por que clareira ───────── */}
-      <Campo cor="verde" seed={1602} id="clareira" titulo="t-clareira" className={s.clareira}>
+      <Campo cor="verde" rasgo={rg.bordaClareira} id="clareira" titulo="t-clareira" className={s.clareira}>
         <h2 id="t-clareira" className={s.h2}>
           Por que clareira
         </h2>
         <div className={s.citacaoWrap}>
           {/* RASCUNHO: texto do manual de marca, com ajuste de voz */}
-          <div className={`${casca.papel} ${s.citacao}`} style={v("--rasgo", R.citacao)}>
+          <div className={`${casca.papel} ${s.citacao} ${rg.citacao}`}>
             <p className={s.lead}>
               A clareira é um espaço na floresta onde a luz atravessa as árvores, a visão se amplia e o caminho se torna
               claro.
@@ -122,10 +101,10 @@ export default function Sobre() {
               as marcas. Quando o caminho fica claro, fica mais fácil decidir o que dizer, para quem e onde.
             </p>
           </div>
-          <Fita rasgoCss={R.fitaCit} className={s.fitaCit} />
+          <Fita rasgo={rg.fitaCit} className={s.fitaCit} />
         </div>
         {/* RASCUNHO: a missão é do manual de marca */}
-        <p className={s.missao} style={v("--rasgo", R.missao)}>
+        <p className={`${s.missao} ${rg.missao}`}>
           <span>Nossa missão</span>
           Transformar desafios em soluções visuais inteligentes, criando identidades que unem planejamento, design e
           posicionamento digital.
@@ -134,7 +113,7 @@ export default function Sobre() {
       </Campo>
 
       {/* ───────── O lobo ───────── */}
-      <Campo cor="noite" seed={1604} id="lobo" titulo="t-lobo" className={s.lobo}>
+      <Campo cor="noite" rasgo={rg.bordaLobo} id="lobo" titulo="t-lobo" className={s.lobo}>
         <div className={s.loboTexto}>
           <h2 id="t-lobo" className={s.h2}>
             O lobo é o nosso jeito de trabalhar
@@ -146,14 +125,14 @@ export default function Sobre() {
           </p>
           <ul className={s.verbos}>
             {["Compreender o cenário", "Identificar o melhor caminho", "Agir com precisão"].map((t, i) => (
-              <li key={t} className={`${s.verbo} ${s[`verbo${i}` as keyof typeof s]}`} style={v("--rasgo", R.verbo[i])}>
+              <li key={t} className={`${s.verbo} ${s[`verbo${i}` as keyof typeof s]} ${serie(rg, "verbo", i)}`}>
                 {t}
               </li>
             ))}
           </ul>
         </div>
         <figure className={s.postFig}>
-          <div className={`${casca.papel} ${s.post}`} style={v("--rasgo", R.post)}>
+          <div className={`${casca.papel} ${s.post} ${rg.post}`}>
             <Image
               src="/posts/post-quem-somos.jpg"
               alt="Post do feed da agência: Studio Clareira, quem somos, com o lobo em meio-tom diante de uma lua laranja"
@@ -162,20 +141,20 @@ export default function Sobre() {
               sizes="(min-width: 900px) 31vw, 66vw"
             />
           </div>
-          <Fita rasgoCss={R.fitaPost} className={s.fitaPost} />
-          <figcaption className={s.legenda} style={v("--rasgo", R.legenda)}>
+          <Fita rasgo={rg.fitaPost} className={s.fitaPost} />
+          <figcaption className={`${s.legenda} ${rg.legenda}`}>
             Post do feed da agência
           </figcaption>
         </figure>
       </Campo>
 
       {/* ───────── Quem está à frente ───────── */}
-      <Campo cor="linho" seed={1606} id="alisson" titulo="t-alisson" className={s.alisson}>
+      <Campo cor="linho" rasgo={rg.bordaAlisson} id="alisson" titulo="t-alisson" className={s.alisson}>
         <div className={s.alissonTopo}>
           <h2 id="t-alisson" className={s.h2}>
             Quem está à frente
           </h2>
-          <div className={`${casca.papel} ${s.pessoa}`} style={v("--rasgo", R.pessoa)}>
+          <div className={`${casca.papel} ${s.pessoa} ${rg.pessoa}`}>
             {/* RASCUNHO: apresentação; a história entra sozinha quando agencia.historiaAlisson for preenchida */}
             <p className={s.lead}>
               <strong>Alisson Barros Narloch</strong> é o designer à frente do Studio Clareira.
@@ -188,7 +167,7 @@ export default function Sobre() {
           </div>
           {agencia.fotoAlisson && (
             <figure className={s.foto}>
-              <div className={`${casca.papel} ${s.fotoQuadro}`} style={v("--rasgo", R.foto)}>
+              <div className={`${casca.papel} ${s.fotoQuadro} ${rg.foto}`}>
                 <div className={s.retrato}>
                   <Image
                     src={agencia.fotoAlisson}
@@ -198,7 +177,7 @@ export default function Sobre() {
                   />
                 </div>
               </div>
-              <Fita rasgoCss={R.fitaFoto} className={s.fitaFoto} />
+              <Fita rasgo={rg.fitaFoto} className={s.fitaFoto} />
             </figure>
           )}
         </div>
@@ -207,7 +186,7 @@ export default function Sobre() {
         <ul className={s.pilares}>
           {PILARES.map((p, i) => (
             <li key={p.nome} className={`${s.pilar} ${s[`pilar${i}` as keyof typeof s]}`}>
-              <span className={s.pilarFundo} style={v("--rasgo", R.pilar[i])} aria-hidden />
+              <span className={`${s.pilarFundo} ${serie(rg, "pilar", i)}`} aria-hidden />
               <span className={s.pilarNome}>{p.nome}</span>
               <span className={s.pilarTexto}>{p.texto}</span>
             </li>
@@ -216,7 +195,7 @@ export default function Sobre() {
       </Campo>
 
       {/* ───────── Como trabalha ───────── */}
-      <Campo cor="verde" seed={1608} id="metodo" titulo="t-metodo" className={s.metodo}>
+      <Campo cor="verde" rasgo={rg.bordaMetodo} id="metodo" titulo="t-metodo" className={s.metodo}>
         <h2 id="t-metodo" className={s.h2}>
           Como a agência trabalha
         </h2>
@@ -230,7 +209,7 @@ export default function Sobre() {
               <span className={s.passoN} aria-hidden>
                 {p.n}
               </span>
-              <div className={`${casca.papel} ${s.passoFolha}`} style={v("--rasgo", R.passo[i])}>
+              <div className={`${casca.papel} ${s.passoFolha} ${serie(rg, "passo", i)}`}>
                 <h3 className={s.passoNome}>{p.nome}</h3>
                 <p>{p.texto}</p>
               </div>
@@ -240,14 +219,14 @@ export default function Sobre() {
       </Campo>
 
       {/* ───────── O que faz ───────── */}
-      <Campo cor="linho" seed={1610} id="servicos" titulo="t-servicos" className={s.servicos}>
+      <Campo cor="linho" rasgo={rg.bordaServicos} id="servicos" titulo="t-servicos" className={s.servicos}>
         <h2 id="t-servicos" className={s.h2}>
           O que a agência faz
         </h2>
         <ul className={s.servList}>
           {SERVICOS.map((r, i) => (
             <li key={r.href} className={`${s.serv} ${s[`serv${i}` as keyof typeof s]}`}>
-              <div className={`${casca.papel} ${s.servFolha}`} style={v("--rasgo", R.servico[i])}>
+              <div className={`${casca.papel} ${s.servFolha} ${serie(rg, "servico", i)}`}>
                 <h3 className={s.servNome}>{SERVICO_NOME[i]}</h3>
                 <p>{SERVICO_TEXTO[i]}</p>
                 <Link href={r.href} className={s.servLink}>
@@ -256,7 +235,7 @@ export default function Sobre() {
                   {i === 2 && "Ver criação de landing page"}
                 </Link>
               </div>
-              <Fita rasgoCss={R.fitaServ[i]} className={s.fitaServ} />
+              <Fita rasgo={serie(rg, "fitaServ", i)} className={s.fitaServ} />
             </li>
           ))}
         </ul>
@@ -267,12 +246,12 @@ export default function Sobre() {
       </Campo>
 
       {/* ───────── Onde fica e como falar ───────── */}
-      <Campo cor="noite" seed={1612} id="contato" titulo="t-contato" className={s.onde}>
+      <Campo cor="noite" rasgo={rg.bordaContato} id="contato" titulo="t-contato" className={s.onde}>
         <h2 id="t-contato" className={s.h2}>
           Onde fica e como falar
         </h2>
         <div className={s.ondeGrade}>
-          <div className={`${casca.papel} ${s.ondeFolha}`} style={v("--rasgo", R.onde)}>
+          <div className={`${casca.papel} ${s.ondeFolha} ${rg.onde}`}>
             <p className={s.lead}>
               O Studio Clareira fica em <strong>Curitiba, PR</strong>.
             </p>
@@ -294,7 +273,7 @@ export default function Sobre() {
               </p>
             )}
           </div>
-          <Fita rasgoCss={R.fitaOnde} className={s.fitaOnde} />
+          <Fita rasgo={rg.fitaOnde} className={s.fitaOnde} />
           <Recorte src={ADESIVO.balao.src} caixa={ADESIVO.balao.caixa} className={s.adesivoBalao} />
         </div>
       </Campo>
@@ -305,7 +284,7 @@ export default function Sobre() {
         texto="Conte o momento da marca pelo WhatsApp. A gente entende o cenário e diz se e como pode ajudar."
         mensagem={MENSAGEM}
         botao="Conversar sobre a sua marca"
-        seed={1680}
+        rasgo={rg.bordaChamada}
       />
     </Pagina>
   );

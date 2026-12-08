@@ -39,3 +39,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# recortes de papel rasgado (gerados por scripts/gerar-rasgos.ts antes do dev/build)
+rasgos.module.css
+rasgos.module.css.d.ts

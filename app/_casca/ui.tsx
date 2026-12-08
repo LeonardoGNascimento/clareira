@@ -1,20 +1,24 @@
-import type { CSSProperties, ReactNode } from "react";
+import type { ReactNode } from "react";
 import c from "./casca.module.css";
-import { rasgo } from "../rasgo";
+import rg from "./rasgos.module.css";
 
-/* Peças da linguagem Cartaz para as páginas internas (mesmas da home). */
+/*
+ * Peças da linguagem Cartaz para as páginas internas (mesmas da home).
+ * Recortes de papel rasgado: cada pasta declara os seus em `rasgos.ts` e usa a classe gerada (ver app/rasgo.ts).
+ */
 
-/** Variável CSS inline, ex.: style={v("--rasgo", R.folha)}. */
-export const v = (name: string, value: string) => ({ [name]: value }) as CSSProperties;
+/**
+ * Classe `i` de uma lista do rasgos.ts (`nome0`, `nome1`...), voltando ao começo depois da última.
+ * Nome inexistente quebra o build (prerender), em vez de sair um elemento sem recorte.
+ */
+export function serie(rasgos: Readonly<Record<string, string>>, nome: string, i: number) {
+  const lista = Object.keys(rasgos).filter((k) => new RegExp(`^${nome}\\d+$`).test(k));
+  if (!lista.length) throw new Error(`rasgos: nenhuma classe "${nome}0, ${nome}1..."`);
+  return rasgos[`${nome}${i % lista.length}`];
+}
 
-/** Rasgos prontos. Para um rasgo novo, use `folha(seed)` / `fita(seed)` com uma seed que ninguém usa na página. */
-export const folha = (seed: number) => rasgo(seed, { t: 1.4, b: 1.4, l: 1.1, r: 1.1, sx: 2, sy: 6 });
-export const fita = (seed: number) => rasgo(seed, { l: 7, r: 7, sx: 50, sy: 12.5 });
-export const tarja = (seed: number) => rasgo(seed, { t: 9, b: 9, l: 2.4, r: 2.4, sx: 4, sy: 25 });
-/** Borda rasgada do topo de um campo (seção). */
-export const borda = (seed: number) => rasgo(seed, { t: 75, sx: 1.6, sy: 100 });
-
-export const FITAS = [fita(23), fita(29), fita(31)];
+/** As três fitas adesivas da casca (classes de recorte). */
+export const FITAS = [rg.fita0, rg.fita1, rg.fita2];
 
 /* O SVG do logo vem num quadro de 1080 com folga; o recorte mostra só a marca (813 x 294). */
 export function Logo({ className }: { className?: string }) {
@@ -26,8 +30,9 @@ export function Logo({ className }: { className?: string }) {
   );
 }
 
-export function Fita({ rasgoCss, className }: { rasgoCss: string; className: string }) {
-  return <span aria-hidden className={`${c.fita} ${className}`} style={v("--rasgo", rasgoCss)} />;
+/** Fita adesiva. `rasgo` é a classe do recorte (ex.: FITAS[0] ou rg.fitaX do rasgos.ts da página). */
+export function Fita({ rasgo, className }: { rasgo: string; className: string }) {
+  return <span aria-hidden className={`${c.fita} ${rasgo} ${className}`} />;
 }
 
 /* Recorte de um SVG da marca (quadro 1080 com folga): mostra só a área ocupada. */
@@ -71,11 +76,11 @@ type Cor = "linho" | "noite" | "verde" | "laranja";
 
 /**
  * Um campo (seção) do muro: fundo da cor, borda de papel rasgado no topo, respiro lateral (--m2).
- * `seed` define o rasgo da borda: use um número diferente por campo na mesma página.
+ * `rasgo` é a classe da borda rasgada (um `borda(seed)` no rasgos.ts da página, uma seed por campo).
  */
 export function Campo({
   cor,
-  seed,
+  rasgo,
   id,
   titulo,
   className,
@@ -83,7 +88,7 @@ export function Campo({
   children,
 }: {
   cor: Cor;
-  seed: number;
+  rasgo: string;
   id?: string;
   /** id do h2 que nomeia a seção (aria-labelledby). */
   titulo?: string;
@@ -95,9 +100,8 @@ export function Campo({
   return (
     <section
       id={id}
-      className={`${c.campo} ${c[cor]} ${className ?? ""}`}
+      className={`${c.campo} ${c[cor]} ${rasgo} ${className ?? ""}`}
       aria-labelledby={titulo}
-      style={v("--rasgo", borda(seed))}
       {...(zapEsconde ? { "data-zap-esconde": "" } : {})}
     >
       {children}

@@ -3,13 +3,13 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Cabeca, Chamada, Pagina } from "../../_casca/Pagina";
 import { ID_AGENCIA, metaPagina, type Migalha } from "../../_casca/seo";
-import { ADESIVO, Campo, Fita, FITAS, Recorte, casca, v } from "../../_casca/ui";
-import { rasgo } from "../../rasgo";
+import { ADESIVO, Campo, Fita, FITAS, Recorte, casca } from "../../_casca/ui";
 import { abs } from "../../site";
 import { agencia } from "../../agencia";
 import { artigos, type Artigo } from "../artigos";
 import { Corpo, dataExtenso } from "../comum";
 import s from "../conteudo.module.css";
+import rg from "../rasgos.module.css";
 
 /*
  * Rota dinâmica com cacheComponents: generateStaticParams devolve todos os slugs (a lista é um arquivo local,
@@ -27,9 +27,6 @@ export const instant = false;
 export function generateStaticParams() {
   return artigos.map((a) => ({ slug: a.slug }));
 }
-
-/* Folha longa: o rasgo é % da altura, então o recorte do topo e da base é bem fino. */
-const FOLHA = rasgo(1811, { t: 0.3, b: 0.3, l: 0.7, r: 0.7, sx: 2, sy: 2.5 });
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -134,9 +131,9 @@ export default async function ArtigoPagina({ params }: Props) {
           </>
         }
       />
-      <Campo cor="noite" seed={1810} className={s.muro}>
+      <Campo cor="noite" rasgo={rg.bordaMuro} className={s.muro}>
         <div className={s.folhaWrap}>
-          <article className={`${casca.papel} ${s.folha}`} style={v("--rasgo", FOLHA)}>
+          <article className={`${casca.papel} ${s.folha} ${rg.folhaArtigo}`}>
             <div className={s.texto}>
               <Corpo blocos={a.corpo} />
             </div>
@@ -150,8 +147,8 @@ export default async function ArtigoPagina({ params }: Props) {
               </Link>
             </aside>
           </article>
-          <Fita rasgoCss={FITAS[0]} className={s.fitaA} />
-          <Fita rasgoCss={FITAS[2]} className={s.fitaB} />
+          <Fita rasgo={FITAS[0]} className={s.fitaA} />
+          <Fita rasgo={FITAS[2]} className={s.fitaB} />
           <Recorte src={ADESIVO.balao.src} caixa={ADESIVO.balao.caixa} className={s.adesivo} />
         </div>
 
@@ -175,7 +172,7 @@ export default async function ArtigoPagina({ params }: Props) {
         titulo={saida.chamada}
         texto="Conte pelo WhatsApp o que está travando o seu negócio e a gente responde com o próximo passo."
         mensagem={a.mensagem}
-        seed={1820}
+        rasgo={rg.bordaChamada}
       />
     </Pagina>
   );

@@ -4,7 +4,8 @@ import { notFound } from "next/navigation";
 import s from "./projetos.module.css";
 import { agencia } from "../agencia";
 import { Cabeca, Chamada, Pagina } from "../_casca/Pagina";
-import { Campo, Fita, fita, folha, v } from "../_casca/ui";
+import { Campo, Fita, serie } from "../_casca/ui";
+import rg from "./rasgos.module.css";
 import { ID_AGENCIA, metaPagina } from "../_casca/seo";
 import { abs } from "../site";
 import { caminhoCase, urlCase } from "./dados";
@@ -25,10 +26,6 @@ const MIGALHAS = [
   { nome: "Início", href: "/" },
   { nome: "Projetos", href: CAMINHO },
 ];
-
-/* Rasgos (seeds 2000–2199): papel da foto e fitas, um jogo por posição na lista. */
-const PAPEIS = Array.from({ length: 6 }, (_, i) => folha(2010 + i));
-const FITAS = Array.from({ length: 3 }, (_, i) => fita(2030 + i));
 
 export default function Projetos() {
   const cases = agencia.cases;
@@ -71,7 +68,7 @@ export default function Projetos() {
         botao={{ texto: "Quero algo parecido", mensagem: MENSAGEM }}
       />
 
-      <Campo cor="linho" seed={2001} titulo="t-lista" className={s.lista}>
+      <Campo cor="linho" rasgo={rg.bordaLista} titulo="t-lista" className={s.lista}>
         <h2 id="t-lista" className={s.soLeitor}>
           Todos os projetos
         </h2>
@@ -79,12 +76,12 @@ export default function Projetos() {
           {cases.map((c, i) => (
             <li key={c.slug} className={`${s.item} ${i % 2 ? s.par : ""}`}>
               <figure className={s.foto}>
-                <div className={s.papel} style={v("--rasgo", PAPEIS[i % PAPEIS.length])}>
+                <div className={`${s.papel} ${serie(rg, "papelLista", i)}`}>
                   <div className={s.img}>
                     <Image src={c.imagem} alt={c.alt} fill sizes="(min-width: 900px) 56vw, 92vw" />
                   </div>
                 </div>
-                <Fita rasgoCss={FITAS[i % FITAS.length]} className={s.fita} />
+                <Fita rasgo={serie(rg, "fitaLista", i)} className={s.fita} />
               </figure>
               <div className={s.folha}>
                 <h2 className={s.cliente}>{c.cliente}</h2>
@@ -111,7 +108,7 @@ export default function Projetos() {
         titulo="Quer um projeto assim para a sua marca?"
         texto="Conte o momento do seu negócio pelo WhatsApp. A conversa é o primeiro passo."
         mensagem={MENSAGEM}
-        seed={2002}
+        rasgo={rg.bordaChamadaLista}
       />
     </Pagina>
   );

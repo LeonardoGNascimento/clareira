@@ -3,7 +3,6 @@
 import { useEffect, useRef } from "react";
 import Link from "next/link";
 import c from "./casca.module.css";
-import { v } from "./ui";
 
 /**
  * Menu do topo no celular (< 900px ou celular deitado). A base é um <details> nativo e funciona sem JavaScript;
@@ -45,10 +44,10 @@ export function MenuTopo({
 
   return (
     <details ref={ref} className={c.menu}>
-      <summary className={c.menuResumo} style={v("--rasgo", rasgoBotao)}>
+      <summary className={`${c.menuResumo} ${rasgoBotao}`}>
         Menu
       </summary>
-      <nav className={`${c.papel} ${c.menuPainel}`} style={v("--rasgo", rasgoPainel)} aria-label="Menu">
+      <nav className={`${c.papel} ${c.menuPainel} ${rasgoPainel}`} aria-label="Menu">
         <ul>
           {itens.map((l) => (
             <li key={l.href}>

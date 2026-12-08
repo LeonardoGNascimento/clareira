@@ -3,26 +3,16 @@ import Image from "next/image";
 import Link from "next/link";
 import c from "./casca.module.css";
 import { agencia, waLink } from "../agencia";
-import { rasgo } from "../rasgo";
 import { AGENCIA, PRIVACIDADE, PROJETOS, SERVICOS, TOPO } from "./rotas";
 import { breadcrumbLd, grafoLd, type Migalha } from "./seo";
-import { ADESIVO, CAIXA, Campo, Fita, FITAS, Logo, Recorte, folha, tarja, v } from "./ui";
+import rg from "./rasgos.module.css";
+import { ADESIVO, CAIXA, Campo, Fita, FITAS, Logo, Recorte, serie } from "./ui";
 import { MenuTopo } from "./MenuTopo";
 import { ZapFlutuante } from "./ZapFlutuante";
 
 /** Itens do menu do celular: início, serviços e agência (a página atual ganha aria-current). */
 const MENU = [{ href: "/", rotulo: "Início" }, ...SERVICOS, ...AGENCIA];
 
-const R = {
-  menuBotao: rasgo(61, { t: 6, b: 6, l: 2, r: 2, sx: 8, sy: 25 }),
-  menuPainel: folha(521),
-  tag: rasgo(47, { t: 3, b: 3, l: 1.5, r: 1.5, sx: 3, sy: 12 }),
-  navLinks: rasgo(83, { t: 5, b: 5, l: 1.2, r: 1.2, sx: 3, sy: 25 }),
-  rodape: rasgo(103, { t: 75, sx: 1.6, sy: 100 }),
-  cabeca: folha(401),
-  figura: rasgo(409, { t: 1.4, b: 1.4, l: 1.8, r: 1.8, sx: 2.5, sy: 6 }),
-  pergunta: Array.from({ length: 12 }, (_, i) => rasgo(241 + i * 2, { t: 14, b: 14, l: 0.6, r: 0.6, sx: 3, sy: 25 })),
-};
 
 /* ───────── Topo ───────── */
 
@@ -30,10 +20,10 @@ const R = {
 export function Topo({ atual, whats }: { atual?: string; whats: string }) {
   return (
     <header className={c.topo}>
-      <Link href="/" className={c.tag} style={v("--rasgo", R.tag)} aria-label="Studio Clareira, página inicial">
+      <Link href="/" className={`${c.tag} ${rg.tag}`} aria-label="Studio Clareira, página inicial">
         <Logo />
       </Link>
-      <nav className={c.navLinks} style={v("--rasgo", R.navLinks)} aria-label="Principal">
+      <nav className={`${c.navLinks} ${rg.navLinks}`} aria-label="Principal">
         <ul>
           {TOPO.map((l) => (
             <li key={l.href}>
@@ -45,7 +35,7 @@ export function Topo({ atual, whats }: { atual?: string; whats: string }) {
         </ul>
       </nav>
       <div className={c.topoAcoes}>
-        <MenuTopo itens={MENU} atual={atual} rasgoPainel={R.menuPainel} rasgoBotao={R.menuBotao} />
+        <MenuTopo itens={MENU} atual={atual} rasgoPainel={rg.menuPainel} rasgoBotao={rg.menuBotao} />
         <a className={c.botaoClaro} href={whats}>
           WhatsApp
         </a>
@@ -59,7 +49,7 @@ export function Topo({ atual, whats }: { atual?: string; whats: string }) {
 export function Rodape({ whats }: { whats: string }) {
   const agenciaLinks = [...AGENCIA, ...(agencia.cases.length ? [PROJETOS] : [])];
   return (
-    <footer className={c.rodape} aria-label="Rodapé" style={v("--rasgo", R.rodape)} data-zap-esconde>
+    <footer className={`${c.rodape} ${rg.rodape}`} aria-label="Rodapé" data-zap-esconde>
       <div className={c.rpGrade}>
         <div className={c.rpMarca}>
           <Recorte src="/brand/logo-vertical-branco.svg" caixa={CAIXA.vertical} className={c.rpLogo} />
@@ -178,7 +168,7 @@ export function Cabeca({
       <p className={c.cabecaGigante} aria-hidden data-t={gigante} />
       <div className={`${c.cabecaGrade} ${figura ? "" : c.cabecaSemFigura}`}>
         <div className={c.cabecaFolhaWrap}>
-          <div className={`${c.papel} ${c.cabecaFolha}`} style={v("--rasgo", R.cabeca)}>
+          <div className={`${c.papel} ${c.cabecaFolha} ${rg.cabeca}`}>
             <nav className={c.trilha} aria-label="Você está em">
               <ol>
                 {migalhas.map((m, i) =>
@@ -205,12 +195,12 @@ export function Cabeca({
             )}
             {micro && <p className={c.cabecaMicro}>{micro}</p>}
           </div>
-          <Fita rasgoCss={FITAS[0]} className={c.cabecaFitaA} />
-          <Fita rasgoCss={FITAS[1]} className={c.cabecaFitaB} />
+          <Fita rasgo={FITAS[0]} className={c.cabecaFitaA} />
+          <Fita rasgo={FITAS[1]} className={c.cabecaFitaB} />
         </div>
         {figura && (
           <figure className={c.cabecaFigura}>
-            <div className={`${c.papel} ${c.cabecaPrint}`} style={v("--rasgo", R.figura)}>
+            <div className={`${c.papel} ${c.cabecaPrint} ${rg.figura}`}>
               <Image
                 src={figura.src}
                 alt={figura.alt}
@@ -221,7 +211,7 @@ export function Cabeca({
                 loading="eager"
               />
             </div>
-            <Fita rasgoCss={FITAS[2]} className={c.cabecaFitaFig} />
+            <Fita rasgo={FITAS[2]} className={c.cabecaFitaFig} />
           </figure>
         )}
       </div>
@@ -235,14 +225,15 @@ export function Cabeca({
 export function Perguntas({
   itens,
   titulo = "Perguntas",
-  seed = 97,
+  rasgo = rg.bordaPerguntas,
 }: {
   itens: { q: string; a: string }[];
   titulo?: string;
-  seed?: number;
+  /** Classe da borda rasgada do campo (borda(seed) no rasgos.ts da página). */
+  rasgo?: string;
 }) {
   return (
-    <Campo cor="linho" seed={seed} id="perguntas" titulo="t-perguntas" className={c.pg}>
+    <Campo cor="linho" rasgo={rasgo} id="perguntas" titulo="t-perguntas" className={c.pg}>
       <div className={c.pgTopo}>
         <span className={c.pgInterr} aria-hidden>
           ?
@@ -255,7 +246,7 @@ export function Perguntas({
         {itens.map((p, i) => (
           <details key={p.q} name="perguntas" className={c.pgItem} open={i === 0}>
             <summary className={c.pgResumo}>
-              <span className={c.pgFundo} style={v("--rasgo", R.pergunta[i % R.pergunta.length])} aria-hidden />
+              <span className={`${c.pgFundo} ${serie(rg, "pergunta", i)}`} aria-hidden />
               <span className={c.pgNum} aria-hidden>
                 {String(i + 1).padStart(2, "0")}
               </span>
@@ -280,16 +271,17 @@ export function Chamada({
   texto,
   mensagem,
   botao = "Chamar no WhatsApp",
-  seed = 101,
+  rasgo = rg.bordaChamada,
 }: {
   titulo: ReactNode;
   texto?: ReactNode;
   mensagem?: string;
   botao?: string;
-  seed?: number;
+  /** Classe da borda rasgada do campo (borda(seed) no rasgos.ts da página). */
+  rasgo?: string;
 }) {
   return (
-    <Campo cor="laranja" seed={seed} titulo="t-chamada" className={c.chamada} zapEsconde>
+    <Campo cor="laranja" rasgo={rasgo} titulo="t-chamada" className={c.chamada} zapEsconde>
       <div className={c.chamadaCorpo}>
         <h2 id="t-chamada" className={c.chamadaH}>
           {titulo}
@@ -309,4 +301,3 @@ export function Chamada({
   );
 }
 
-export { tarja };

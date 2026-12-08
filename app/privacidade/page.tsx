@@ -1,7 +1,8 @@
 import s from "./pagina.module.css";
 import { agencia, waLink } from "../agencia";
 import { Pagina, Cabeca } from "../_casca/Pagina";
-import { Campo, Fita, casca, fita, folha, v } from "../_casca/ui";
+import { Campo, Fita, casca } from "../_casca/ui";
+import rg from "./rasgos.module.css";
 import { metaPagina } from "../_casca/seo";
 import { abs } from "../site";
 
@@ -21,13 +22,6 @@ const MIGALHAS = [
   { nome: "Início", href: "/" },
   { nome: "Política de privacidade", href: CAMINHO },
 ];
-
-/* Rasgos da página (seeds 2200–2399). */
-const R = {
-  folha: folha(2201),
-  fita: fita(2203),
-  fitaB: fita(2205),
-};
 
 const webPageLd = {
   "@type": "WebPage",
@@ -51,9 +45,9 @@ export default function Page() {
         micro={`Última atualização: ${ATUALIZADO}.`}
       />
 
-      <Campo cor="verde" seed={2211} className={s.campo}>
+      <Campo cor="verde" rasgo={rg.borda} className={s.campo}>
         <div className={s.folhaWrap}>
-          <article className={`${casca.papel} ${s.folha}`} style={v("--rasgo", R.folha)}>
+          <article className={`${casca.papel} ${s.folha} ${rg.folha}`}>
             <div className={s.resumo}>
               <p className={s.resumoTitulo}>Em resumo</p>
               <ul>
@@ -180,8 +174,8 @@ export default function Page() {
               Última atualização: <time dateTime={ATUALIZADO_ISO}>{ATUALIZADO}</time>.
             </p>
           </article>
-          <Fita rasgoCss={R.fita} className={s.fitaA} />
-          <Fita rasgoCss={R.fitaB} className={s.fitaB} />
+          <Fita rasgo={rg.fitaA} className={s.fitaA} />
+          <Fita rasgo={rg.fitaB} className={s.fitaB} />
         </div>
       </Campo>
     </Pagina>

@@ -5,7 +5,8 @@ import { notFound } from "next/navigation";
 import s from "../projetos.module.css";
 import { agencia } from "../../agencia";
 import { Cabeca, Chamada, Pagina } from "../../_casca/Pagina";
-import { Campo, Fita, fita, folha, tarja, v } from "../../_casca/ui";
+import { Campo, Fita } from "../../_casca/ui";
+import rg from "../rasgos.module.css";
 import { ID_AGENCIA, metaPagina } from "../../_casca/seo";
 import { abs } from "../../site";
 import {
@@ -50,12 +51,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return metaPagina({ caminho: caminhoCase(c), titulo: tituloCase(c), descricao: descricaoCase(c) });
 }
 
-/* Rasgos (seeds 2100–2199). */
-const PAPEL = folha(2101);
-const FITA_A = fita(2102);
-const FITA_B = fita(2103);
-const RESULTADO = tarja(2104);
-
 export default async function Case({ params }: Props) {
   const { slug } = await params;
   const c = achar(slug);
@@ -96,15 +91,15 @@ export default async function Case({ params }: Props) {
         botao={{ texto: "Quero algo parecido", mensagem }}
       />
 
-      <Campo cor="linho" seed={2100} titulo="t-feito" className={s.caso}>
+      <Campo cor="linho" rasgo={rg.bordaCaso} titulo="t-feito" className={s.caso}>
         <figure className={s.casoFoto}>
-          <div className={s.papel} style={v("--rasgo", PAPEL)}>
+          <div className={`${s.papel} ${rg.papelCaso}`}>
             <div className={s.casoImg}>
               <Image src={c.imagem} alt={c.alt} fill sizes="(min-width: 900px) 84vw, 92vw" />
             </div>
           </div>
-          <Fita rasgoCss={FITA_A} className={s.casoFitaA} />
-          <Fita rasgoCss={FITA_B} className={s.casoFitaB} />
+          <Fita rasgo={rg.fitaCasoA} className={s.casoFitaA} />
+          <Fita rasgo={rg.fitaCasoB} className={s.casoFitaB} />
         </figure>
 
         <div className={s.casoCorpo}>
@@ -114,7 +109,7 @@ export default async function Case({ params }: Props) {
             </h2>
             <p className={s.casoFeito}>{c.feito}</p>
             {c.resultado && (
-              <p className={s.resultado} style={v("--rasgo", RESULTADO)}>
+              <p className={`${s.resultado} ${rg.resultado}`}>
                 <strong>Resultado:</strong> {c.resultado}
               </p>
             )}
@@ -153,7 +148,7 @@ export default async function Case({ params }: Props) {
         titulo="Quer algo parecido para a sua marca?"
         texto={`Conte o momento do seu negócio pelo WhatsApp e a conversa começa a partir do projeto ${c.cliente}.`}
         mensagem={mensagem}
-        seed={2105}
+        rasgo={rg.bordaChamadaCaso}
       />
     </Pagina>
   );

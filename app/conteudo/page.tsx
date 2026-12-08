@@ -6,6 +6,7 @@ import { abs } from "../site";
 import { artigos } from "./artigos";
 import { dataExtenso } from "./comum";
 import s from "./conteudo.module.css";
+import rg from "./rasgos.module.css";
 
 const CAMINHO = "/conteudo";
 const TITULO = "Conteúdo sobre marketing digital, marca e landing page";
@@ -25,7 +26,6 @@ const MIGALHAS: Migalha[] = [
 ];
 
 /* Rasgo da borda do campo da lista. Seeds 1800 a 1999 são desta seção. */
-const FUNDO = 1801;
 
 export default function Conteudo() {
   const colecao = {
@@ -49,7 +49,7 @@ export default function Conteudo() {
   return (
     <Pagina caminho={CAMINHO} migalhas={MIGALHAS} ld={[colecao]}>
       <Cabeca migalhas={MIGALHAS} h1={TITULO} lide={LIDE} gigante="Ideias" />
-      <Campo cor="linho" seed={FUNDO} titulo="t-artigos">
+      <Campo cor="linho" rasgo={rg.bordaLista} titulo="t-artigos">
         <h2 id="t-artigos" style={SR}>
           Todos os artigos
         </h2>

@@ -9,18 +9,19 @@ import { Campo } from "./ui";
  */
 export function ArtigosDoServico({
   servico,
-  seed,
+  rasgo,
   cor = "verde",
 }: {
   servico: Artigo["servico"];
-  seed: number;
+  /** Classe da borda rasgada do campo (borda(seed) no rasgos.ts da página). */
+  rasgo: string;
   /** Cor do campo: escolha uma diferente das seções vizinhas para a borda rasgada aparecer. */
   cor?: "verde" | "noite" | "linho";
 }) {
   const lista = artigos.filter((a) => a.servico === servico);
   if (!lista.length) return null;
   return (
-    <Campo cor={cor} seed={seed} titulo="t-artigos" className={c.artigos}>
+    <Campo cor={cor} rasgo={rasgo} titulo="t-artigos" className={c.artigos}>
       <h2 id="t-artigos" className={c.artigosH}>
         Para ler antes de decidir
       </h2>

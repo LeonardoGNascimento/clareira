@@ -3,7 +3,10 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "rasgos": "node --experimental-strip-types --no-warnings=ExperimentalWarning scripts/gerar-rasgos.ts",
+    "predev": "npm run rasgos",
     "dev": "next dev",
+    "prebuild": "npm run rasgos",
     "build": "next build",
     "start": "next start",
     "lint": "eslint"

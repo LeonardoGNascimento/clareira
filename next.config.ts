@@ -6,6 +6,11 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   cacheComponents: true,
   partialPrefetching: true,
+  experimental: {
+    // Agrupa o CSS por custo (bytes x requisições) em vez de fundir o que der: com o padrão, o CSS da página de
+    // redes sociais (com os recortes dela) ia num bloco compartilhado que carregava em todas as páginas.
+    cssChunking: "graph",
+  },
   images: {
     // WebP (padrão): a doc do Next ainda recomenda WebP; AVIF codifica ~50% mais devagar e o cache de imagens
     // some a cada deploy (container novo), então o 1º visitante pagaria a codificação.

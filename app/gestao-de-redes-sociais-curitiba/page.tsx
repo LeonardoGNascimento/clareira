@@ -22,15 +22,11 @@ const MIGALHAS = [
   { nome: "Gestão de redes sociais", href: CAMINHO },
 ];
 
-/* RASCUNHO: as sete perguntas e respostas (aparecem na página e no JSON-LD de FAQ). */
+/* RASCUNHO: as cinco perguntas e respostas (aparecem na página e no JSON-LD de FAQ). */
 const PERGUNTAS: { q: string; a: string }[] = [
   {
     q: "O que está incluído na gestão de redes sociais?",
     a: "Planejamento e estratégia, calendário de publicações, criação de posts, carrosséis, stories e reels, textos e legendas e produção contínua. O que entra para a sua marca é definido na proposta, depois da primeira conversa.",
-  },
-  {
-    q: "Eu mesmo posto. Por que contratar?",
-    a: "Postar não é o problema; postar sem saber para quê é. A agência define o que dizer, para quem e com que frequência, e produz no ritmo certo enquanto você cuida do negócio.",
   },
   {
     q: "Dá para continuar postando e contratar só a estratégia e o design?",
@@ -49,11 +45,6 @@ const PERGUNTAS: { q: string; a: string }[] = [
     a:
       "Depende do que a marca precisa. O valor sai na proposta, depois da primeira conversa." +
       (agencia.precoReferencia ? ` ${agencia.precoReferencia}.` : ""),
-  },
-  {
-    q: "Vocês atendem empresas fora de Curitiba?",
-    /* RASCUNHO: hipótese, confirmar com o dono. */
-    a: "Sim, o trabalho é feito online, com conversas por vídeo e WhatsApp.",
   },
 ];
 
@@ -97,27 +88,27 @@ const DORES = [
 const ENTREGAS = [
   {
     t: "Planejamento e estratégia",
-    d: "Antes de qualquer post, a agência define quem a marca quer alcançar, o que ela diz e qual é o papel de cada conteúdo. É o que separa um feed com direção de um feed apenas cheio.",
+    d: "Define quem a marca quer alcançar, o que ela diz e o papel de cada conteúdo.",
   },
   {
     t: "Gestão do perfil",
-    d: "O perfil segue um plano em vez do improviso. A agência cuida da gestão das redes sociais da marca para o que vai ao ar ter começo, meio e fim.",
+    d: "O perfil segue um plano em vez do improviso, com começo, meio e fim.",
   },
   {
     t: "Calendário de publicações",
-    d: "O que vai ao ar, quando e com que objetivo, combinado antes. Você sabe o que vem pela frente e o perfil ganha ritmo.",
+    d: "O que vai ao ar, quando e com que objetivo, combinado antes.",
   },
   {
     t: "Posts, carrosséis, stories e reels",
-    d: "O formato certo para cada mensagem, sempre no visual da marca. O mesmo cuidado de design vale para o post fixo e para o story do dia.",
+    d: "O formato certo para cada mensagem, sempre no visual da marca.",
   },
   {
     t: "Textos e legendas",
-    d: "A legenda é onde a marca fala. Ela é escrita na voz da marca, sem frase genérica que serviria para qualquer empresa.",
+    d: "Escritas na voz da marca, sem frase genérica que serviria para qualquer empresa.",
   },
   {
     t: "Produção contínua",
-    d: "Para o perfil não parar quando falta tempo. A agência segue produzindo no ritmo combinado enquanto você cuida do negócio.",
+    d: "A agência segue produzindo no ritmo combinado enquanto você cuida do negócio.",
   },
 ];
 

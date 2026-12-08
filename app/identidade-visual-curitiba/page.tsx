@@ -49,10 +49,6 @@ const PERGUNTAS = [
     a: "O logotipo é uma peça: o desenho que assina a marca. A identidade visual é o sistema em volta dele: símbolo, paleta de cores, tipografia, elementos de apoio e as regras para usar tudo junto. Sem o sistema, cada peça nova vira um recomeço.",
   },
   {
-    q: "O que vem no manual de marca?",
-    a: "O manual de marca reúne as regras de uso da identidade: o logotipo e como aplicá-lo, a paleta, a tipografia, os elementos de apoio e o que não fazer com a marca. É o documento que mantém tudo igual em qualquer peça, seja quem for que a produza. O conteúdo exato de cada manual entra na proposta, conforme a marca.",
-  },
-  {
     q: "Dá para fazer só o logotipo?",
     a: "Cada caso entra na proposta. Na primeira conversa a agência entende o momento da marca e o que ela já tem, e diz o que faz sentido contratar: só o logotipo ou a identidade completa, com paleta, tipografia e manual.",
   },
@@ -78,19 +74,19 @@ const ENTREGAS = [
   },
   {
     t: "Paleta de cores",
-    d: "As cores da marca, com nome e código, e o papel de cada uma: qual é de destaque, qual é de apoio, qual é de fundo.",
+    d: "As cores da marca, com nome, código e o papel de cada uma.",
   },
   {
     t: "Tipografia",
-    d: "As fontes que falam pela marca: uma para os títulos, outra para o texto corrido, e como combinar as duas.",
+    d: "Uma fonte para os títulos, outra para o texto corrido, e como combinar as duas.",
   },
   {
     t: "Manual de marca",
-    d: "O documento com as regras de uso: como aplicar o logotipo, as cores e as fontes, e o que evitar.",
+    d: "As regras de uso: como aplicar logotipo, cores e fontes, e o que evitar.",
   },
   {
     t: "Peças para redes sociais",
-    d: "Os modelos visuais do perfil e dos posts, para a marca ser reconhecida antes de alguém ler a legenda.",
+    d: "Modelos visuais do perfil e dos posts, para a marca ser reconhecida antes da legenda.",
   },
   {
     t: "Impressos e papelaria",
@@ -102,7 +98,7 @@ const ENTREGAS = [
   },
   {
     t: "Aplicações",
-    d: "A marca em embalagem, brindes e sinalização: onde a identidade encontra o mundo físico.",
+    d: "A marca em embalagem, brindes e sinalização.",
   },
 ];
 

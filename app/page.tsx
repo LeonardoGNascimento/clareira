@@ -905,6 +905,10 @@ export default function Cartaz() {
                 </div>
               </details>
             ))}
+            {/* RASCUNHO: ponte das perguntas para os artigos (link interno para /conteudo) */}
+            <p className={styles.pgArtigos}>
+              Mais respostas nos <Link href="/conteudo">artigos sobre marketing digital, marca e landing page</Link>.
+            </p>
           </div>
         </section>
 

@@ -19,7 +19,7 @@ const poppins = Poppins({
   display: "swap",
 });
 
-const TITULO = "Studio Clareira · Agência de marketing digital em Curitiba";
+const TITULO = "Agência de marketing digital em Curitiba | Studio Clareira";
 const DESCRICAO =
   "Agência de marketing digital em Curitiba. Marketing digital, design gráfico e design de landing pages para marcas que querem ser encontradas e lembradas.";
 

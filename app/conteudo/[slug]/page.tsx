@@ -6,6 +6,7 @@ import { ID_AGENCIA, metaPagina, type Migalha } from "../../_casca/seo";
 import { ADESIVO, Campo, Fita, FITAS, Recorte, casca, v } from "../../_casca/ui";
 import { rasgo } from "../../rasgo";
 import { abs } from "../../site";
+import { agencia } from "../../agencia";
 import { artigos, type Artigo } from "../artigos";
 import { Corpo, dataExtenso } from "../comum";
 import s from "../conteudo.module.css";
@@ -106,7 +107,9 @@ export default async function ArtigoPagina({ params }: Props) {
     dateModified: a.atualizado ?? a.publicado,
     inLanguage: "pt-BR",
     ...(url ? { mainEntityOfPage: { "@type": "WebPage", "@id": url }, url } : {}),
-    author: { "@id": ID_AGENCIA },
+    author: agencia.alissonAssinaArtigos
+      ? { "@type": "Person", "@id": (abs("/sobre") ?? "/sobre") + "#alisson", name: "Alisson Barros Narloch", url: abs("/sobre") ?? undefined }
+      : { "@id": ID_AGENCIA },
     publisher: { "@id": ID_AGENCIA },
     ...(imagem ? { image: imagem } : {}),
   };
@@ -120,7 +123,14 @@ export default async function ArtigoPagina({ params }: Props) {
         gigante={saida.gigante}
         micro={
           <>
-            <time dateTime={a.publicado}>{dataExtenso(a.publicado)}</time> · por Studio Clareira
+            <time dateTime={a.publicado}>{dataExtenso(a.publicado)}</time> · por{" "}
+            {agencia.alissonAssinaArtigos ? (
+              <Link href="/sobre" rel="author">
+                Alisson Barros Narloch
+              </Link>
+            ) : (
+              "Studio Clareira"
+            )}
           </>
         }
       />

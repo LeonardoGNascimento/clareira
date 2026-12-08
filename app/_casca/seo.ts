@@ -22,6 +22,13 @@ type MetaPagina = {
   atualizado?: string;
 };
 
+/* Imagem de compartilhamento (WhatsApp, Instagram, LinkedIn, X). O app/opengraph-image.jpg da raiz só vale para a home:
+   quando a página define o próprio openGraph, a imagem herdada some, então ela é repetida aqui. */
+const ALT_IMAGEM =
+  "Studio Clareira, agência de marketing digital em Curitiba: “Presença não é só postar, é ser lembrado”, com o lobo diante da lua laranja";
+const IMAGEM_OG = { url: "/opengraph-image.jpg", width: 1200, height: 630, alt: ALT_IMAGEM, type: "image/jpeg" };
+const IMAGEM_X = { url: "/twitter-image.jpg", width: 1200, height: 630, alt: ALT_IMAGEM };
+
 /**
  * Metadata completa de uma página interna. O openGraph é refeito inteiro porque o Next faz merge raso
  * (o openGraph da página substitui o do layout). A imagem de compartilhamento vem do app/opengraph-image.jpg.
@@ -39,8 +46,15 @@ export function metaPagina({ caminho, titulo, descricao, tipo = "website", publi
       description: descricao,
       ...(siteUrl ? { url: caminho } : {}),
       ...(tipo === "article" && publicado ? { publishedTime: publicado, modifiedTime: atualizado ?? publicado } : {}),
+      // Sem domínio a URL ficaria relativa (inválida para og:image): só entra com SITE_URL.
+      ...(siteUrl ? { images: [IMAGEM_OG] } : {}),
     },
-    twitter: { card: "summary_large_image", title: titulo, description: descricao },
+    twitter: {
+      card: "summary_large_image",
+      title: titulo,
+      description: descricao,
+      ...(siteUrl ? { images: [IMAGEM_X] } : {}),
+    },
   };
 }
 

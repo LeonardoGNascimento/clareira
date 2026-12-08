@@ -5,6 +5,7 @@ import { Cabeca, Chamada, Pagina, Perguntas } from "../_casca/Pagina";
 import { faqLd, metaPagina, servicoLd } from "../_casca/seo";
 import { ADESIVO, Campo, Fita, Recorte, casca, fita, folha, tarja, v } from "../_casca/ui";
 import s from "./pagina.module.css";
+import { ArtigosDoServico } from "../_casca/Artigos";
 
 const CAMINHO = "/criacao-de-landing-page";
 const MENSAGEM = "Olá, vim pelo site do Studio Clareira e quero falar sobre uma landing page.";
@@ -344,6 +345,8 @@ export default function Page() {
       </Campo>
 
       <Perguntas itens={PERGUNTAS} seed={1510} titulo="Perguntas sobre landing page" />
+
+      <ArtigosDoServico servico="/criacao-de-landing-page" seed={1515} />
 
       <Chamada
         seed={1520}

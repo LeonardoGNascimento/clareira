@@ -45,6 +45,12 @@ export const agencia = {
   precoReferencia: null as string | null,
   /** true se o Alisson topar oferecer um diagnóstico gratuito do perfil (bloco de oferta + chamada própria). */
   diagnosticoGratuito: false,
+  /**
+   * true quando o Alisson confirmar que assina os artigos de /conteudo (depois de revisá-los). Aí o artigo mostra
+   * "por Alisson Barros Narloch" com link para /sobre e o JSON-LD passa a ter o autor pessoa (sinal de E-E-A-T).
+   * Enquanto false, o autor é o Studio Clareira.
+   */
+  alissonAssinaArtigos: false,
   /** Cases reais, com autorização. Com 1 ou mais, a seção "Projetos" aparece. */
   cases: [] as Case[],
 };

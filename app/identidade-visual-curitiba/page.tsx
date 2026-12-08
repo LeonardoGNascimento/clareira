@@ -6,6 +6,7 @@ import s from "./pagina.module.css";
 import { Chamada, Pagina, Perguntas, Cabeca } from "../_casca/Pagina";
 import { faqLd, metaPagina, servicoLd, type Migalha } from "../_casca/seo";
 import { SERVICOS } from "../_casca/rotas";
+import { ArtigosDoServico } from "../_casca/Artigos";
 import {
   ADESIVO,
   CAIXA,
@@ -661,6 +662,8 @@ export default function IdentidadeVisualCuritiba() {
         titulo="Perguntas sobre identidade visual"
         seed={1291}
       />
+
+      <ArtigosDoServico servico="/identidade-visual-curitiba" seed={1295} />
 
       {/* RASCUNHO: chamada final */}
       <Chamada

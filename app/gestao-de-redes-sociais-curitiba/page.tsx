@@ -5,6 +5,7 @@ import { agencia, quiz, waLink } from "../agencia";
 import { Pagina, Cabeca, Perguntas, Chamada } from "../_casca/Pagina";
 import { ADESIVO, Campo, Fita, Recorte, casca, fita, folha, tarja, v } from "../_casca/ui";
 import { faqLd, metaPagina, servicoLd } from "../_casca/seo";
+import { ArtigosDoServico } from "../_casca/Artigos";
 
 const CAMINHO = "/gestao-de-redes-sociais-curitiba";
 const MENSAGEM = "Olá, vim pelo site do Studio Clareira e quero falar sobre gestão de redes sociais.";
@@ -389,6 +390,8 @@ export default function Page() {
       </Campo>
 
       <Perguntas itens={PERGUNTAS} titulo="Perguntas sobre gestão de redes sociais" seed={1113} />
+
+      <ArtigosDoServico servico="/gestao-de-redes-sociais-curitiba" seed={1117} />
 
       {/* RASCUNHO: título e texto da chamada final. */}
       <Chamada

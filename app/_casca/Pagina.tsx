@@ -7,9 +7,15 @@ import { rasgo } from "../rasgo";
 import { AGENCIA, PRIVACIDADE, PROJETOS, SERVICOS, TOPO } from "./rotas";
 import { breadcrumbLd, grafoLd, type Migalha } from "./seo";
 import { ADESIVO, CAIXA, Campo, Fita, FITAS, Logo, Recorte, folha, tarja, v } from "./ui";
+import { MenuTopo } from "./MenuTopo";
 import { ZapFlutuante } from "./ZapFlutuante";
 
+/** Itens do menu do celular: início, serviços e agência (a página atual ganha aria-current). */
+const MENU = [{ href: "/", rotulo: "Início" }, ...SERVICOS, ...AGENCIA];
+
 const R = {
+  menuBotao: rasgo(61, { t: 6, b: 6, l: 2, r: 2, sx: 8, sy: 25 }),
+  menuPainel: folha(521),
   tag: rasgo(47, { t: 3, b: 3, l: 1.5, r: 1.5, sx: 3, sy: 12 }),
   navLinks: rasgo(83, { t: 5, b: 5, l: 1.2, r: 1.2, sx: 3, sy: 25 }),
   rodape: rasgo(103, { t: 75, sx: 1.6, sy: 100 }),
@@ -38,9 +44,12 @@ export function Topo({ atual, whats }: { atual?: string; whats: string }) {
           ))}
         </ul>
       </nav>
-      <a className={c.botaoClaro} href={whats}>
-        WhatsApp
-      </a>
+      <div className={c.topoAcoes}>
+        <MenuTopo itens={MENU} atual={atual} rasgoPainel={R.menuPainel} rasgoBotao={R.menuBotao} />
+        <a className={c.botaoClaro} href={whats}>
+          WhatsApp
+        </a>
+      </div>
     </header>
   );
 }

@@ -277,7 +277,7 @@
 .passos {
   display: grid;
   gap: 20px;
-  margin: 36px 0 0;
+  margin: 48px 0 0;
   padding: 0;
   list-style: none;
 }
@@ -547,7 +547,7 @@
   .passos {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 2.4vw;
-    margin-top: 4vw;
+    margin-top: 6vw;
     align-items: start;
   }
   .passoN {

@@ -280,8 +280,8 @@
 }
 .etapa {
   position: relative;
-  padding-left: 20px;
-  border-left: 3px solid var(--noite);
+  padding-top: 16px;
+  border-top: 2px solid var(--noite);
 }
 .etapaNum {
   display: block;
@@ -437,9 +437,6 @@
   }
   .etapa:nth-child(3) {
     margin-top: 6vw;
-  }
-  .etapa {
-    padding-left: 1.6vw;
   }
   .etapaNum {
     font-size: 6.4vw;

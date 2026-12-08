@@ -29,6 +29,15 @@ type Props = { params: Promise<{ slug: string }> };
  * vira dado de runtime e o notFound() ficaria atrás de um Suspense (status 200, soft 404). Então: um param por case e,
  * com a lista vazia, um slug de reserva que a página trata com notFound() (404 de verdade, já pré-renderizado).
  */
+/*
+ * Aviso de dev "params accessed outside of <Suspense> may prevent the navigation from being instant": a validação de
+ * navegação instantânea trata `params` como dado de URL fora do shell. Aqui todo slug é pré-renderizado no build
+ * (generateStaticParams) e o HTML sai completo, então não há o que streamar; um <Suspense> só trocaria o texto do
+ * artigo por fallback no HTML inicial (ruim para SEO). `instant = false` é o opt-out documentado da validação
+ * (docs/01-app/03-api-reference/03-file-conventions/02-route-segment-config/instant.md); não muda o que é renderizado.
+ */
+export const instant = false;
+
 export function generateStaticParams() {
   return agencia.cases.length ? agencia.cases.map((c) => ({ slug: c.slug })) : [{ slug: SLUG_RESERVA }];
 }

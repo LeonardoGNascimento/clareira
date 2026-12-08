@@ -14,6 +14,15 @@ import s from "../conteudo.module.css";
  * Rota dinâmica com cacheComponents: generateStaticParams devolve todos os slugs (a lista é um arquivo local,
  * sem dado de runtime), então cada artigo é pré-renderizado no build. Slug fora da lista cai em notFound() (404).
  */
+/*
+ * Aviso de dev "params accessed outside of <Suspense> may prevent the navigation from being instant": a validação de
+ * navegação instantânea trata `params` como dado de URL fora do shell. Aqui todo slug é pré-renderizado no build
+ * (generateStaticParams) e o HTML sai completo, então não há o que streamar; um <Suspense> só trocaria o texto do
+ * artigo por fallback no HTML inicial (ruim para SEO). `instant = false` é o opt-out documentado da validação
+ * (docs/01-app/03-api-reference/03-file-conventions/02-route-segment-config/instant.md); não muda o que é renderizado.
+ */
+export const instant = false;
+
 export function generateStaticParams() {
   return artigos.map((a) => ({ slug: a.slug }));
 }

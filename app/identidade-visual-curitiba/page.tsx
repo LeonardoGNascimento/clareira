@@ -106,22 +106,31 @@ const ENTREGAS = [
   },
 ];
 
-/* RASCUNHO: passos do método (compreender, planejar, construir) aplicados à criação da marca. */
-const PASSOS = [
+/* RASCUNHO: as partes de um manual de marca, descritas a partir do manual da própria agência. Sem páginas, prazos ou formatos. */
+const MANUAL = [
   {
-    n: "01",
-    t: "Compreender",
-    d: "Ler o cenário antes de desenhar: quem é a marca, para quem ela fala, onde ela aparece e o que já existe ao redor dela.",
+    t: "Versões do logotipo",
+    d: "A versão horizontal, a vertical e a que usa só o símbolo, para fundo claro e para fundo escuro. O manual diz quando usar cada uma.",
   },
   {
-    n: "02",
-    t: "Planejar",
-    d: "Escolher o caminho: o posicionamento e a direção visual, antes de desenhar o logotipo. O que a marca diz, com que tom e com quais referências.",
+    t: "Paleta e o papel de cada cor",
+    d: "Cada cor com nome e código, e a hierarquia entre elas: o laranja nos pontos de atenção, o verde de apoio, o azul-escuro nos fundos e no texto, o bege como respiro.",
   },
   {
-    n: "03",
-    t: "Construir",
-    d: "Desenhar o logotipo, a paleta e a tipografia, reunir tudo no manual de marca e testar o sistema nas aplicações reais: perfil, impresso e embalagem.",
+    t: "Tipografia",
+    d: "Qual fonte entra nos títulos e chamadas, qual entra no texto corrido, e onde nunca misturar.",
+  },
+  {
+    t: "Elementos de apoio",
+    d: "Os desenhos que acompanham o logotipo, como o balão de conversa, o cursor em seta e o selo, e as formas inspiradas no símbolo.",
+  },
+  {
+    t: "Regras de uso e o que evitar",
+    d: "Não mudar a cor do logotipo, distorcer, girar, aplicar sobre fundo de baixo contraste, adicionar efeito nem trocar a tipografia.",
+  },
+  {
+    t: "Aplicações",
+    d: "A marca aplicada em peças reais, como perfil, impresso e embalagem, para quem produzir a próxima peça ter referência.",
   },
 ];
 
@@ -177,7 +186,7 @@ const R = {
   tipo: folha(1231),
   apoio: tarja(1233),
   app: [folha(1241), folha(1243), folha(1245)],
-  passo: [folha(1251), folha(1253), folha(1255)],
+  manual: [folha(1301), folha(1303), folha(1305), folha(1307), folha(1309), folha(1311)],
   sinal: [
     tarja(1261),
     tarja(1263),
@@ -189,8 +198,6 @@ const R = {
   depois: [folha(1281), folha(1283)],
   fitas: [fita(1291), fita(1293), fita(1295), fita(1297)],
 };
-
-const PASSO_CLASSE = [s.passo1, s.passo2, s.passo3];
 
 const LD = [
   servicoLd({
@@ -531,38 +538,35 @@ export default function IdentidadeVisualCuritiba() {
         </div>
       </Campo>
 
-      {/* ───── 4. Como funciona ───── */}
+      {/* ───── 4. O que vem no manual de marca ───── */}
       <Campo
         cor="verde"
         seed={1213}
-        id="como-funciona"
-        titulo="t-como"
-        className={s.como}
+        id="manual-de-marca"
+        titulo="t-manual"
+        className={s.manual}
       >
-        <div className={s.comoTopo}>
-          <h2 id="t-como" className={s.h2}>
-            Como a agência cria uma identidade visual
+        <div className={s.manualTopo}>
+          <h2 id="t-manual" className={s.h2}>
+            O que vem no manual de marca
           </h2>
-          {/* RASCUNHO: método do manual de marca aplicado à criação de marca */}
-          <p className={s.comoLide}>
-            Compreender, planejar e construir. É assim que a agência conduz cada
-            projeto, e na criação de marca isso significa pensar antes de
-            desenhar.
+          {/* RASCUNHO: o manual da própria agência como referência, sem prometer formato nem tamanho. */}
+          <p className={s.manualLide}>
+            O manual é o que mantém a marca igual em qualquer peça. A agência
+            segue o dela, e o seu reúne estas partes.
           </p>
         </div>
-        <ol className={s.passos}>
-          {PASSOS.map((p, i) => (
-            <li key={p.n} className={`${s.passo} ${PASSO_CLASSE[i]}`}>
-              <div className={s.passoFolha} style={v("--rasgo", R.passo[i])}>
-                <span className={s.passoN} aria-hidden>
-                  {p.n}
-                </span>
-                <h3 className={s.h3}>{p.t}</h3>
-                <p>{p.d}</p>
+        <ul className={s.manualLista}>
+          {MANUAL.map((m, i) => (
+            <li key={m.t} className={s.manualItem}>
+              <div className={s.manualFolha} style={v("--rasgo", R.manual[i])}>
+                {/* RASCUNHO: descrição de cada parte do manual. */}
+                <h3 className={s.h3}>{m.t}</h3>
+                <p>{m.d}</p>
               </div>
             </li>
           ))}
-        </ol>
+        </ul>
       </Campo>
 
       {/* ───── 5. Sinais ───── */}

@@ -121,34 +121,6 @@ const ENTREGAS = [
   },
 ];
 
-/* RASCUNHO: o método (compreender, planejar, construir) aplicado às redes sociais, com "Você recebe". */
-const PASSOS = [
-  {
-    n: "00",
-    t: "Começa com uma conversa",
-    d: "Pelo WhatsApp. Você conta o momento da marca e o que está travando o perfil. A gente entende se e como pode ajudar.",
-    r: "Você sai com: uma leitura do que trava o seu perfil e se faz sentido seguir.",
-  },
-  {
-    n: "01",
-    t: "Compreender",
-    d: "Ler o cenário antes de produzir: quem é a marca, para quem ela fala e onde precisa ser encontrada. No perfil, isso começa pelo que já existe no feed.",
-    r: "Você recebe: o diagnóstico da marca e do perfil.",
-  },
-  {
-    n: "02",
-    t: "Planejar",
-    d: "Escolher o caminho: o que a marca diz, com que cara e com que frequência, antes de produzir qualquer peça.",
-    r: "Você recebe: a proposta com a estratégia, o calendário e o que vai ser produzido.",
-  },
-  {
-    n: "03",
-    t: "Construir",
-    d: "Conteúdo e identidade no mesmo fio. Posts, carrosséis, stories e reels saem no visual da marca e no ritmo combinado.",
-    r: "Você recebe: as peças e os posts, prontos para publicar.",
-  },
-];
-
 /* Rasgos da página (seeds 1000–1199, fora das da home). */
 const R = {
   intro: folha(1001),
@@ -158,7 +130,6 @@ const R = {
   dor: [folha(1021), folha(1023), folha(1025), folha(1027)],
   dorFita: [fita(1031), fita(1033)],
   entregaFundo: tarja(1041),
-  passo: [folha(1051), folha(1053), folha(1055), folha(1057)],
   peca: [folha(1061), folha(1063), folha(1065)],
   pecaFita: [fita(1071), fita(1073), fita(1075)],
   nota: folha(1081),
@@ -303,29 +274,20 @@ export default function Page() {
         </div>
       </Campo>
 
-      {/* ───────── Como funciona ───────── */}
-      <Campo cor="noite" seed={1107} id="como-funciona" titulo="t-como" className={s.como}>
-        <h2 id="t-como" className={`${s.h2} ${s.h2Claro}`}>
-          Como funciona: primeiro o cenário, depois o caminho
+      {/* ───────── Método da agência ───────── */}
+      <Campo cor="noite" seed={1107} id="metodo" titulo="t-metodo" className={s.metodo}>
+        <h2 id="t-metodo" className={`${s.h2} ${s.h2Claro}`}>
+          O mesmo método em todo projeto
         </h2>
-        {/* RASCUNHO: abertura da seção (frase do método da marca). */}
-        <p className={s.comoLide}>Compreender, planejar e construir. É assim que a agência conduz a gestão do seu perfil.</p>
-        <ol className={s.passos}>
-          {PASSOS.map((p, i) => (
-            <li key={p.n} className={`${s.passo} ${s[`passo_${i}` as keyof typeof s]}`}>
-              <span className={s.passoNum} aria-hidden>
-                {p.n}
-              </span>
-              <div className={s.passoTexto}>
-                <h3 className={`${s.h3} ${s.h3Claro}`}>{p.t}</h3>
-                <p className={s.corpoClaro}>{p.d}</p>
-              </div>
-              <p className={`${casca.papel} ${s.passoRecebe}`} style={v("--rasgo", R.passo[i])}>
-                {p.r}
-              </p>
-            </li>
-          ))}
-        </ol>
+        {/* RASCUNHO: remete ao método da agência na página Sobre, sem repetir as etapas aqui. */}
+        <p className={`${s.corpoClaro} ${s.metodoTexto}`}>
+          A gestão do perfil segue o mesmo caminho de três passos que a agência usa em qualquer projeto: compreender,
+          planejar e construir. Veja{" "}
+          <Link className={s.linkClaro} href="/sobre">
+            como a agência trabalha
+          </Link>
+          .
+        </p>
       </Campo>
 
       {/* ───────── Peças reais do feed ───────── */}

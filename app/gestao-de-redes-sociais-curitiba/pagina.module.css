@@ -252,77 +252,11 @@
   color: var(--linho);
 }
 
-/* ───────── como funciona ───────── */
+/* ───────── método ───────── */
 
-.comoLide {
-  margin: 16px 0 0;
-  max-width: 44ch;
-  font-size: var(--t-lead);
-  line-height: 1.5;
-  font-weight: 500;
-  color: var(--linho);
-}
-.passos {
-  position: relative;
-  list-style: none;
-  margin: 48px 0 0;
-  padding: 0;
-  display: grid;
-  gap: 40px;
-}
-.passos::before {
-  content: "";
-  position: absolute;
-  left: 28px;
-  top: 8px;
-  bottom: 8px;
-  width: 3px;
-  background: var(--brasa);
-}
-.passo {
-  position: relative;
-  display: grid;
-  grid-template-columns: 56px 1fr;
-  column-gap: 16px;
-  row-gap: 16px;
-}
-.passoNum {
-  position: relative;
-  z-index: 1;
-  align-self: start;
-  padding-bottom: 4px;
-  background: var(--noite);
-  font-family: var(--font-display);
-  font-weight: 400;
-  font-size: 40px;
-  line-height: 1;
-  text-align: center;
-  color: var(--brasa);
-}
-.passoTexto {
+.metodoTexto {
   max-width: 52ch;
-}
-.passoRecebe {
-  --papel: var(--linho);
-  grid-column: 2;
-  margin: 0;
-  padding: 20px;
-  font-size: var(--t-body);
-  line-height: 1.5;
-  font-weight: 600;
-  color: var(--noite);
-}
-.passo_0 .passoRecebe {
-  rotate: -0.8deg;
-}
-.passo_1 .passoRecebe {
-  rotate: 0.6deg;
-}
-.passo_2 .passoRecebe {
-  rotate: -0.5deg;
-}
-.passo_3 .passoRecebe {
-  rotate: 0.9deg;
+  margin: 20px 0 0;
 }
 
 /* ───────── feed ───────── */
@@ -584,28 +518,8 @@
     margin-left: 5vw;
   }
 
-  .como .h2 {
-    max-width: 18ch;
-  }
-  .passos {
-    margin-top: 4vw;
-    gap: 3.4vw;
-  }
-  .passos::before {
-    left: 3.5vw;
-  }
-  .passo {
-    grid-template-columns: 7vw minmax(0, 1fr) 24vw;
-    column-gap: 2.4vw;
-    align-items: start;
-  }
-  .passoNum {
-    font-size: max(48px, 4.6vw);
-  }
-  .passoRecebe {
-    grid-column: 3;
-    padding: 1.6vw 1.6vw 1.4vw;
-    margin-top: 0.6vw;
+  .metodoTexto {
+    margin-top: 1.6vw;
   }
 
   .feedGrade {

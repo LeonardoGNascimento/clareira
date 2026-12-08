@@ -244,32 +244,6 @@
   border-top: 0;
 }
 
-/* ───────── como funciona ───────── */
-.comoLide {
-  margin-bottom: 40px;
-}
-.etapas {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  gap: 40px;
-}
-.etapa {
-  position: relative;
-  padding-top: 16px;
-  border-top: 2px solid var(--noite);
-}
-.etapaNum {
-  display: block;
-  margin-bottom: 4px;
-  font-family: var(--font-display);
-  font-weight: 400;
-  font-size: 72px;
-  line-height: 0.9;
-  color: var(--brasa);
-}
-
 /* ───────── largo ───────── */
 @media (min-width: 900px) and (min-height: 501px) {
   .campo {
@@ -386,24 +360,5 @@
   }
   .parte {
     padding-block: 1.2vw;
-  }
-
-  .comoLide {
-    margin-bottom: 4vw;
-    max-width: 52vw;
-  }
-  .etapas {
-    grid-template-columns: repeat(3, 1fr);
-    gap: 3vw;
-    align-items: start;
-  }
-  .etapa:nth-child(2) {
-    margin-top: 3vw;
-  }
-  .etapa:nth-child(3) {
-    margin-top: 6vw;
-  }
-  .etapaNum {
-    font-size: 6.4vw;
   }
 }

@@ -140,27 +140,6 @@ const PARTES = [
   },
 ];
 
-/* RASCUNHO: método aplicado à landing page. */
-const ETAPAS = [
-  {
-    n: "01",
-    nome: "Compreender",
-    texto:
-      "Entender o que a marca vende, para quem e o que a pessoa precisa saber para chamar. É aqui que se escolhe o único objetivo da página.",
-  },
-  {
-    n: "02",
-    nome: "Planejar",
-    texto: "Definir a ordem das seções, o texto e a direção visual antes de construir qualquer coisa.",
-  },
-  {
-    n: "03",
-    nome: "Construir",
-    texto:
-      "Desenhar, escrever e montar a página, conferir em vários tamanhos de tela e colocá-la no ar com o botão de WhatsApp e o formulário funcionando.",
-  },
-];
-
 /* Moldura de navegador desenhada em CSS, com o print da landing page da própria agência. */
 function Navegador() {
   return (
@@ -317,27 +296,20 @@ export default function Page() {
         </div>
       </Campo>
 
-      {/* ───────── Como funciona ───────── */}
-      <Campo cor="linho" seed={1490} titulo="t-como" className={s.campo}>
-        <h2 id="t-como" className={s.h2}>
-          Como a landing page sai do papel
+      {/* ───────── Método da agência ───────── */}
+      <Campo cor="linho" seed={1490} titulo="t-metodo" className={s.campo}>
+        <h2 id="t-metodo" className={s.h2}>
+          O mesmo método em todo projeto
         </h2>
-        {/* RASCUNHO: método aplicado à landing page */}
-        <p className={`${s.p} ${s.comoLide}`}>
-          O método da agência é compreender, planejar e construir. Aplicado à landing page, fica assim. E começa com uma
-          conversa pelo WhatsApp, em que você conta o momento da marca e a gente entende se e como pode ajudar.
+        {/* RASCUNHO: remete ao método da agência na página Sobre, sem repetir as etapas aqui. */}
+        <p className={s.p}>
+          A landing page segue o mesmo caminho de três passos que a agência usa em qualquer projeto: compreender,
+          planejar e construir. Veja{" "}
+          <Link className={s.link} href="/sobre">
+            como a agência trabalha
+          </Link>
+          .
         </p>
-        <ol className={s.etapas}>
-          {ETAPAS.map((e) => (
-            <li key={e.n} className={s.etapa}>
-              <span className={s.etapaNum} aria-hidden>
-                {e.n}
-              </span>
-              <h3 className={s.h3}>{e.nome}</h3>
-              <p className={s.p}>{e.texto}</p>
-            </li>
-          ))}
-        </ol>
       </Campo>
 
       {/* ───────── Antes e depois ───────── */}

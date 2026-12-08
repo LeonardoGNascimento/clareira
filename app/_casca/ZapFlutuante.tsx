@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import styles from "./page.module.css";
+import styles from "./casca.module.css";
 
 /* Botão redondo de WhatsApp (celular e tablet). Sem JS fica sempre visível; com JS some enquanto
    o hero, o quiz, a chamada final ou o rodapé estão na tela (já têm o seu próprio botão ou a alternativa

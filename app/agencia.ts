@@ -6,6 +6,7 @@
  */
 
 export type Case = {
+  slug: string; // endereço da página do projeto: /projetos/{slug}, ex.: "versatil-dedetizadora"
   cliente: string; // nome do cliente, com autorização
   segmento: string; // ex.: "Dedetizadora em Curitiba"
   servicos: Array<"Marketing digital" | "Design gráfico" | "Design de landing pages">;

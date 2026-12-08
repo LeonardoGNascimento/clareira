@@ -2,7 +2,10 @@ import { Fragment, type CSSProperties } from "react";
 import Image from "next/image";
 import styles from "./page.module.css";
 import { rasgo } from "./rasgo";
-import { ZapFlutuante } from "./ZapFlutuante";
+import Link from "next/link";
+import { ZapFlutuante } from "./_casca/ZapFlutuante";
+import { Rodape, Topo } from "./_casca/Pagina";
+import { SERVICOS as PAGINAS_SERVICO } from "./_casca/rotas";
 import { agencia, quiz, waLink } from "./agencia";
 import { abs } from "./site";
 
@@ -22,8 +25,6 @@ const R = {
   card: rasgo(37, { t: 1.2, b: 1.2, l: 1.2, r: 1.2, sx: 2, sy: 6 }),
   opcoes: rasgo(41, { t: 1.8, b: 2.4, l: 0.8, r: 0.8, sx: 1.6, sy: 8 }),
   resposta: rasgo(43, { t: 2, b: 2, l: 0.8, r: 0.8, sx: 1.6, sy: 8 }),
-  tag: rasgo(47, { t: 3, b: 3, l: 1.5, r: 1.5, sx: 3, sy: 12 }),
-  navLinks: rasgo(83, { t: 5, b: 5, l: 1.2, r: 1.2, sx: 3, sy: 25 }),
 };
 /* Borda rasgada de cada campo novo (só o topo entra; os lados e a base são retos). */
 const BORDA = {
@@ -34,7 +35,6 @@ const BORDA = {
   diagnostico: rasgo(93, { t: 75, sx: 1.6, sy: 100 }),
   perguntas: rasgo(97, { t: 75, sx: 1.6, sy: 100 }),
   fim: rasgo(101, { t: 75, sx: 1.6, sy: 100 }),
-  rodape: rasgo(103, { t: 75, sx: 1.6, sy: 100 }),
 };
 const FOLHA = (seed: number) => rasgo(seed, { t: 1.4, b: 1.4, l: 1.1, r: 1.1, sx: 2, sy: 6 });
 const SV = [FOLHA(107), FOLHA(109), FOLHA(113)];
@@ -185,6 +185,7 @@ const SERVICOS = [
     id: "a",
     n: "01",
     nome: "Marketing digital",
+    pagina: { href: PAGINAS_SERVICO[0].href, texto: "Gestão de redes sociais em Curitiba" },
     frase: "Estratégia antes do post: cada conteúdo sabe o que está fazendo no feed.",
     entregas: [
       "Planejamento e estratégia",
@@ -201,6 +202,7 @@ const SERVICOS = [
     id: "b",
     n: "02",
     nome: "Design gráfico",
+    pagina: { href: PAGINAS_SERVICO[1].href, texto: "Identidade visual em Curitiba" },
     frase: "Uma marca que dá para reconhecer de longe e que funciona em qualquer lugar.",
     entregas: [
       "Identidade visual: logotipo, paleta, tipografia e manual de marca",
@@ -216,6 +218,7 @@ const SERVICOS = [
     id: "c",
     n: "03",
     nome: "Design de landing pages",
+    pagina: { href: PAGINAS_SERVICO[2].href, texto: "Criação de landing page" },
     frase: "Uma página feita para transformar visita em conversa.",
     entregas: [
       "Estrutura e texto da página",
@@ -365,12 +368,6 @@ const PERGUNTAS = [
   },
 ];
 
-const LINKS = [
-  { href: "#servicos", rotulo: "Serviços" },
-  { href: "#metodo", rotulo: "Método" },
-  { href: "#sobre", rotulo: "Sobre" },
-  { href: "#perguntas", rotulo: "Perguntas" },
-];
 
 
 /* Dados estruturados (schema.org): negócio local + perguntas. Só usa o que está confirmado em agencia.ts. */
@@ -425,23 +422,7 @@ export default function Cartaz() {
   return (
     <div className={styles.root}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd() }} />
-      <header className={styles.topo}>
-        <a href="#titulo" className={styles.tag} style={v("--rasgo", R.tag)} aria-label="Studio Clareira, início">
-          <Logo />
-        </a>
-        <nav className={styles.navLinks} style={v("--rasgo", R.navLinks)} aria-label="Principal">
-          <ul>
-            {LINKS.map((l) => (
-              <li key={l.href}>
-                <a href={l.href}>{l.rotulo}</a>
-              </li>
-            ))}
-          </ul>
-        </nav>
-        <a className={styles.botaoClaro} href={WHATS}>
-          WhatsApp
-        </a>
-      </header>
+      <Topo whats={WHATS} />
 
       <main>
         {/* ───────── Hero: o cartaz ───────── */}
@@ -632,6 +613,9 @@ export default function Cartaz() {
                       <li key={e}>{e}</li>
                     ))}
                   </ul>
+                  <Link className={styles.svMais} href={s.pagina.href}>
+                    {s.pagina.texto}
+                  </Link>
                 </div>
                 <figure className={styles.svFoto}>
                   <div className={styles.svPrint} style={v("--rasgo", SVFOTO[i])}>
@@ -968,35 +952,7 @@ export default function Cartaz() {
         </section>
       </main>
 
-      <footer className={styles.rodape} aria-label="Rodapé" style={v("--rasgo", BORDA.rodape)} data-zap-esconde>
-        <div className={styles.rpGrade}>
-          <div className={styles.rpMarca}>
-            <Recorte src="/brand/logo-vertical-branco.svg" caixa={CAIXA.vertical} className={styles.rpLogo} />
-            <p className={styles.rpLinha}>Agência de marketing digital, design gráfico e landing pages.</p>
-          </div>
-          <nav className={styles.rpNav} aria-label="Rodapé">
-            <ul>
-              {LINKS.map((l) => (
-                <li key={l.href}>
-                  <a href={l.href}>{l.rotulo}</a>
-                </li>
-              ))}
-            </ul>
-          </nav>
-          <address className={styles.rpContato}>
-            <span>Curitiba, PR</span>
-            <a href={WHATS}>WhatsApp {FONE}</a>
-            {agencia.email && <a href={`mailto:${agencia.email}`}>{agencia.email}</a>}
-            {agencia.instagram && (
-              <a href={agencia.instagram} target="_blank" rel="noopener noreferrer">
-                Instagram {agencia.instagramArroba ?? ""}
-              </a>
-            )}
-          </address>
-        </div>
-        <p className={styles.rpCopy}>© 2026 Studio Clareira</p>
-        <p className={styles.rpGig} aria-hidden data-t="Clareira" />
-      </footer>
+      <Rodape whats={WHATS} />
 
       <ZapFlutuante href={WHATS} />
     </div>

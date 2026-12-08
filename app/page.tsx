@@ -12,7 +12,6 @@ import { agencia, quiz, waLink } from "./agencia";
 import { abs } from "./site";
 
 const WHATS = waLink();
-const FONE = agencia.whatsappVisivel;
 const DIAGNOSTICO = waLink("Olá, vim pelo site do Studio Clareira e quero o diagnóstico gratuito do meu perfil. Meu @ é: ");
 
 /* Pontes de corda: cabos e pendurais calculados uma vez (curva quadrática, x linear). */
@@ -879,7 +878,6 @@ export default function Cartaz() {
         <section
           className={`${styles.campo} ${styles.laranja} ${styles.fim} ${crg.bordaChamada}`}
           aria-labelledby="t-fim"
-          data-zap-esconde
         >
           <div className={styles.fimLuz} aria-hidden />
           <h2 id="t-fim" className={styles.fimH}>
@@ -899,21 +897,11 @@ export default function Cartaz() {
               <path className={styles.cabo} d={PONTE.caboAlto} />
               <path className={styles.cabo} d={PONTE.caboBaixo} />
             </svg>
-            <Recorte src="/brand/selo-lobo.svg" caixa={CAIXA.selo} className={styles.fimSelo} />
             </div>
             <p className={styles.fimSub}>
               <span className={styles.fimSubE}>Entre quem você é</span>{" "}
               <span className={styles.fimSubD}>e quem precisa te encontrar.</span>
             </p>
-          </div>
-
-          <div className={styles.fimAcao}>
-            <a className={styles.botao} href={WHATS}>
-              Chamar no WhatsApp
-            </a>
-            <a className={styles.fimFone} href="tel:+5541984079112">
-              {FONE}
-            </a>
           </div>
         </section>
       </main>

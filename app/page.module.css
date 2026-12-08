@@ -1160,8 +1160,7 @@
 
 /* Marca de papel + sombra dos adesivos */
 .svAdesivo,
-.svSelo,
-.fimSelo {
+.svSelo {
   filter: drop-shadow(0 4px 6px rgb(0 14 28 / 0.32));
 }
 
@@ -1983,9 +1982,10 @@
 
 /* ───────── Chamada final ───────── */
 
+/* A ponte fecha a página: os penhascos encostam na base do campo e emendam no rodapé escuro. */
 .fim {
   padding-top: 88px;
-  padding-bottom: 56px;
+  padding-bottom: 0;
 }
 .fimLuz {
   position: absolute;
@@ -1995,8 +1995,7 @@
   pointer-events: none;
 }
 .fim h2,
-.cena,
-.fimAcao {
+.cena {
   position: relative;
   z-index: 1;
 }
@@ -2039,7 +2038,7 @@
 }
 .arte {
   position: relative;
-  grid-area: 1 / 1;
+  grid-area: 2 / 1;
   height: 190px;
 }
 .penhascoE,
@@ -2079,19 +2078,11 @@
 .pendurais {
   stroke-width: 2px;
 }
-.fimSelo {
-  position: absolute;
-  left: 50%;
-  top: 64%;
-  width: 78px;
-  translate: -50% -84%;
-  rotate: -6deg;
-}
 .fimSub {
-  grid-area: 2 / 1;
+  grid-area: 1 / 1;
   display: grid;
   gap: 2px;
-  margin: 20px 0 0;
+  margin: 0 0 20px;
   font-weight: 600;
   font-size: var(--t-lead);
   line-height: 1.35;
@@ -2099,39 +2090,6 @@
 .fimSub span {
   display: block;
   text-wrap: balance; /* sem palavra sozinha na 2ª linha ("Entre quem você / é") */
-}
-.fimAcao {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  margin-top: 36px;
-}
-/* Última conversão da página: o botão tem o peso do fechamento, não de um link. */
-.fimAcao .botao {
-  min-height: 56px;
-  font-size: var(--t-lead);
-}
-.fimFone {
-  display: inline-flex;
-  align-items: center;
-  min-height: 48px;
-  width: fit-content;
-  font-weight: 700;
-  font-size: var(--t-h3);
-  letter-spacing: -0.01em;
-  text-decoration: none;
-  color: var(--noite);
-}
-.fimFone:focus-visible {
-  outline: 3px solid var(--noite);
-  outline-offset: 3px;
-}
-@media (hover: hover) and (pointer: fine) {
-  .fimFone:hover {
-    text-decoration: underline;
-    text-decoration-thickness: 3px;
-    text-underline-offset: 5px;
-  }
 }
 
 /* ───────── Rodapé ───────── */
@@ -2413,8 +2371,7 @@
     height: 4.8vw;
   }
   .svAdesivo,
-  .svSelo,
-  .fimSelo {
+  .svSelo {
     filter: drop-shadow(0 0.4vw 0.5vw rgb(0 14 28 / 0.32));
   }
 
@@ -2950,7 +2907,7 @@
   /* — Chamada final — */
   .fim {
     padding-top: 9vw;
-    padding-bottom: 8vw;
+    padding-bottom: 0;
   }
   .fimLuz {
     clip-path: polygon(38% 0, 100% 0, 100% 100%, 0 100%);
@@ -2970,6 +2927,7 @@
     margin-top: 3vw;
   }
   .arte {
+    grid-area: 1 / 1;
     height: 21vw;
   }
   .ponte {
@@ -2988,9 +2946,6 @@
   }
   .penhascoD {
     width: calc(23% + var(--m2));
-  }
-  .fimSelo {
-    width: 8vw;
   }
   .fimSub {
     grid-area: 1 / 1;
@@ -3013,20 +2968,6 @@
   }
   .fimSubD {
     text-align: right;
-  }
-  .fimAcao {
-    flex-direction: row;
-    justify-content: center;
-    align-items: center;
-    gap: 2.6vw;
-    margin-top: 4vw;
-  }
-  .fimFone {
-    font-size: var(--t-h3);
-  }
-  .fimAcao .botao {
-    min-height: max(56px, 4vw);
-    padding: 0 max(32px, 2.4vw);
   }
 
   /* — Rodapé — */

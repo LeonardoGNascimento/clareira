@@ -1,5 +1,5 @@
 import { Fragment, type CSSProperties } from "react";
-import Image from "next/image";
+import Image, { getImageProps } from "next/image";
 import styles from "./page.module.css";
 import { rasgo } from "./rasgo";
 import Link from "next/link";
@@ -86,6 +86,25 @@ const CASE_PAPEL = [307, 311, 313, 317].map((sd) => rasgo(sd, { t: 1.2, b: 1.2, 
 const DIAG_FOLHA = FOLHA(353);
 
 const v = (name: string, value: string) => ({ [name]: value }) as CSSProperties;
+
+/* Lobo do hero com direção de arte: no celular em pé a moldura é uma faixa 16:10 no rosto (CSS em .foto), então
+   o celular baixa lobo-lua-faixa.jpg (recorte 1076x717 do mesmo cartaz, centrado no rosto) e não o cartaz vertical
+   inteiro. Tablet e desktop seguem com o cartaz. Ao trocar o enquadramento no CSS, refazer o recorte. */
+const LOBO = (() => {
+  const comum = {
+    alt: "Lobo em meio-tom diante de uma lua laranja, arte-chave do Studio Clareira",
+    fill: true,
+    quality: 70,
+    loading: "eager" as const,
+  };
+  const faixa = getImageProps({ ...comum, src: "/posts/lobo-lua-faixa.jpg", sizes: "86vw" }).props.srcSet;
+  const { props: img } = getImageProps({
+    ...comum,
+    src: "/posts/lobo-lua.jpg",
+    sizes: "(min-width: 900px) 31vw, (min-width: 600px) 44vw, 86vw",
+  });
+  return { faixa, img, faixaMedia: "(max-width: 599px) and (min-height: 501px)" };
+})();
 
 /* O SVG do logo vem num quadro de 1080 com folga; o recorte mostra só a marca (813 x 294). */
 function Logo({ className }: { className?: string }) {
@@ -474,14 +493,11 @@ export default function Cartaz() {
           <figure className={styles.printWrap}>
             <div className={styles.print} style={v("--rasgo", R.papelPrint)}>
               <div className={styles.foto} style={v("--rasgo", R.foto)}>
-                <Image
-                  src="/posts/lobo-lua.jpg"
-                  alt="Lobo em meio-tom diante de uma lua laranja, arte-chave do Studio Clareira"
-                  fill
-                  sizes="(min-width: 900px) 31vw, (min-width: 600px) 44vw, 86vw"
-                  quality={70}
-                  loading="eager"
-                />
+                {/* Celular em pé mostra só uma faixa 16:10 no rosto: baixa o recorte da faixa, não o cartaz inteiro. */}
+                <picture>
+                  <source media={LOBO.faixaMedia} srcSet={LOBO.faixa} sizes="86vw" />
+                  <img {...LOBO.img} alt={LOBO.img.alt} />
+                </picture>
               </div>
             </div>
             <Fita rasgoCss={R.fitaC} className={styles.fitaPrint} />

@@ -222,7 +222,7 @@ export default function Page() {
                 <a
                   className={casca.botao}
                   href={waLink(d.q.mensagem)}
-                  aria-label={`Falar no WhatsApp sobre: ${d.q.opcao.toLowerCase()}`}
+                  aria-label={`Falar sobre isso no WhatsApp: ${d.q.opcao.toLowerCase()}`}
                 >
                   Falar sobre isso no WhatsApp
                 </a>

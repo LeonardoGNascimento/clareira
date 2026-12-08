@@ -326,9 +326,6 @@
   .entrega {
     padding-block: 2vw;
   }
-  .entrega:nth-child(even) {
-    margin-left: 6vw;
-  }
   .anat {
     grid-template-columns: 1.15fr 1fr;
     column-gap: 4vw;

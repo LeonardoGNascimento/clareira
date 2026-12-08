@@ -342,6 +342,10 @@
   gap: 48px;
   margin-top: 64px;
 }
+.cabecaFolhaWrap,
+.cabecaFigura {
+  min-width: 0;
+}
 .cabecaFolhaWrap {
   position: relative;
   rotate: -1deg;
@@ -772,6 +776,18 @@
     visibility 0s 200ms;
 }
 
+/* ───────── Celular estreito (até 399) ───────── */
+
+/* Em 320 o texto do botão não cabe numa linha: sem a quebra, ele alarga a folha e o texto sai pelo rasgo. */
+@media (max-width: 399px) {
+  .botao {
+    white-space: normal;
+    text-align: left;
+    line-height: 1.25;
+    padding-block: 12px;
+  }
+}
+
 /* ───────── Tablet (600 a 899) ───────── */
 
 @media (min-width: 600px) {
@@ -940,11 +956,19 @@
   .pgTopo {
     padding-right: 0;
   }
+  /* No largo o "?" sai do absoluto e fica abaixo do título: título de três linhas não fica coberto. */
+  .pgTopo {
+    display: flex;
+    flex-direction: column;
+  }
   .pgInterr {
-    top: auto;
-    bottom: 0;
-    right: 3vw;
-    font-size: 14vw;
+    order: 1;
+    position: static;
+    display: block;
+    width: fit-content;
+    margin: 1vw 0 0 auto;
+    margin-right: 3vw;
+    font-size: 12vw;
   }
   .pgLista {
     grid-column: 6 / 13;

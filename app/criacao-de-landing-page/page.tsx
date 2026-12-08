@@ -176,7 +176,8 @@ export default function Page() {
             Criação de landing page que transforma visita em conversa
           </>
         }
-        lide="Uma página com um assunto e um próximo passo: levar quem chegou até o seu WhatsApp. A agência cria a landing page com estrutura, texto e design no visual da sua marca, em Curitiba e para quem trabalha online."
+        /* RASCUNHO: atendimento online fora de Curitiba ainda não confirmado, fora do lide. */
+        lide="Uma página com um assunto e um próximo passo: levar quem chegou até o seu WhatsApp. A agência cria a landing page com estrutura, texto e design no visual da sua marca, em Curitiba."
         botao={{ texto: "Falar sobre a minha landing page", mensagem: MENSAGEM }}
         micro="A primeira conversa é pelo WhatsApp."
         figura={{

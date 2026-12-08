@@ -154,14 +154,14 @@ export default function Page() {
         faqLd(PERGUNTAS, CAMINHO),
       ]}
     >
-      {/* RASCUNHO: h1, lide e micro da primeira dobra. */}
+      {/* RASCUNHO: h1, lide e micro da primeira dobra (sem promessa de custo, a confirmar com o dono). */}
       <Cabeca
         migalhas={MIGALHAS}
         gigante="Feed"
         h1="Gestão de redes sociais em Curitiba"
         lide="Estratégia, calendário e conteúdo produzido para o seu perfil não parar quando falta tempo. A agência define o que dizer, para quem e com que frequência."
         botao={{ texto: "Falar sobre redes sociais", mensagem: MENSAGEM }}
-        micro="A primeira conversa é pelo WhatsApp e não tem custo."
+        micro="A primeira conversa é pelo WhatsApp."
         figura={{
           src: "/posts/post-presenca.jpg",
           w: 1080,

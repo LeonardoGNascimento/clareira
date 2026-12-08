@@ -150,21 +150,11 @@
   padding: 0;
 }
 .entrega {
-  display: grid;
-  grid-template-columns: 64px 1fr;
-  gap: 16px;
   padding-block: 24px;
   border-top: 2px solid var(--noite);
 }
 .entrega:last-child {
   border-bottom: 2px solid var(--noite);
-}
-.entregaNum {
-  font-family: var(--font-display);
-  font-weight: 400;
-  font-size: 56px;
-  line-height: 0.9;
-  color: var(--brasa);
 }
 
 /* ───────── anatomia ───────── */
@@ -244,27 +234,14 @@
   margin: 0;
   padding: 28px 24px 32px;
   color: var(--noite);
-  display: grid;
-  gap: 20px;
 }
 .parte {
-  display: grid;
-  grid-template-columns: 40px 1fr;
-  gap: 12px;
-  align-items: start;
+  padding-block: 16px;
+  border-top: 2px solid var(--noite);
 }
-.parteNum {
-  display: grid;
-  place-items: center;
-  width: 36px;
-  height: 36px;
-  background: var(--noite);
-  color: var(--linho);
-  font-family: var(--font-display);
-  font-weight: 400;
-  font-size: 20px;
-  line-height: 1;
-  clip-path: polygon(0 6%, 6% 0, 100% 4%, 96% 100%, 4% 94%);
+.parte:first-child {
+  padding-top: 0;
+  border-top: 0;
 }
 
 /* ───────── como funciona ───────── */
@@ -373,17 +350,11 @@
     margin-left: 12vw;
   }
   .entrega {
-    grid-template-columns: 9vw 1fr;
-    gap: 2vw;
     padding-block: 2vw;
   }
   .entrega:nth-child(even) {
     margin-left: 6vw;
   }
-  .entregaNum {
-    font-size: 6.4vw;
-  }
-
   .anat {
     grid-template-columns: 1.15fr 1fr;
     column-gap: 4vw;
@@ -414,13 +385,7 @@
     rotate: 0.8deg;
   }
   .parte {
-    grid-template-columns: 3vw 1fr;
-    gap: 1vw;
-  }
-  .parteNum {
-    width: max(36px, 2.6vw);
-    height: max(36px, 2.6vw);
-    font-size: max(20px, 1.5vw);
+    padding-block: 1.2vw;
   }
 
   .comoLide {

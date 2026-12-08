@@ -54,20 +54,15 @@ export default function Conteudo() {
           Todos os artigos
         </h2>
         <ol className={s.lista}>
-          {artigos.map((a, i) => (
+          {artigos.map((a) => (
             <li key={a.slug} className={s.item}>
-              <span className={s.num} aria-hidden>
-                {String(i + 1).padStart(2, "0")}
-              </span>
-              <div>
-                <h3 className={s.itemTitulo}>
-                  <Link href={`${CAMINHO}/${a.slug}`}>{a.titulo}</Link>
-                </h3>
-                <p className={s.itemResumo}>{a.resumo}</p>
-                <p className={s.itemMeta}>
-                  <time dateTime={a.publicado}>{dataExtenso(a.publicado)}</time>
-                </p>
-              </div>
+              <h3 className={s.itemTitulo}>
+                <Link href={`${CAMINHO}/${a.slug}`}>{a.titulo}</Link>
+              </h3>
+              <p className={s.itemResumo}>{a.resumo}</p>
+              <p className={s.itemMeta}>
+                <time dateTime={a.publicado}>{dataExtenso(a.publicado)}</time>
+              </p>
             </li>
           ))}
         </ol>

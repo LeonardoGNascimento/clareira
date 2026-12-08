@@ -290,15 +290,10 @@ export default function IdentidadeVisualCuritiba() {
           />
         </div>
         <ol className={s.entregas}>
-          {ENTREGAS.map((e, i) => (
+          {ENTREGAS.map((e) => (
             <li key={e.t} className={s.entrega}>
-              <span className={s.entregaN} aria-hidden>
-                {String(i + 1).padStart(2, "0")}
-              </span>
-              <div>
-                <h3 className={s.h3}>{e.t}</h3>
-                <p>{e.d}</p>
-              </div>
+              <h3 className={s.h3}>{e.t}</h3>
+              <p>{e.d}</p>
             </li>
           ))}
         </ol>

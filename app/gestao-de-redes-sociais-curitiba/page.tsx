@@ -292,12 +292,9 @@ export default function Page() {
             </figure>
           </div>
           <ol className={s.entregas}>
-            {ENTREGAS.map((e, i) => (
+            {ENTREGAS.map((e) => (
               <li key={e.t} className={s.entrega}>
                 <span className={s.entregaFundo} style={v("--rasgo", R.entregaFundo)} aria-hidden />
-                <span className={s.entregaNum} aria-hidden>
-                  {String(i + 1).padStart(2, "0")}
-                </span>
                 <h3 className={s.entregaT}>{e.t}</h3>
                 <p className={s.entregaD}>{e.d}</p>
               </li>
